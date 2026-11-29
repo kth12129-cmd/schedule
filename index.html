@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v279">
+<meta name="app-ver" content="v280">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -499,6 +499,17 @@ textarea.memo{flex:1;min-height:0;width:100%;resize:none;background:var(--field)
  transition:transform .32s cubic-bezier(.32,.72,0,1);overflow-y:auto;
  padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 .sheet.open{transform:translateY(0)}
+/* 분류 설정: 화면 전체가 아니라 가운데 작은 창으로 */
+#catSheet{inset:auto;top:50%;left:50%;width:min(600px,94vw);height:min(82vh,760px);padding-top:0;padding-bottom:12px;
+ border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 60px rgba(0,0,0,.28);transform:translate(-50%,calc(-50% + 110vh));z-index:61}
+#catSheet.open{transform:translate(-50%,-50%)}
+#catBack{position:fixed;inset:0;z-index:60;background:rgba(15,20,35,.38);display:none}
+#catBack.on{display:block}
+.catmenu .cdx{margin-left:4px;font-style:normal;font-size:15px;line-height:1;color:var(--ink-3);padding:2px 7px;border-radius:6px;opacity:0;cursor:pointer}
+.catmenu button:hover .cdx,.catmenu button.cur .cdx{opacity:1}
+.catmenu .cdx:hover{color:#c0392b;background:var(--field)}
+.catmenu .cdx+.csm{margin-left:0}
+@media (hover:none){.catmenu .cdx{opacity:.7}}
 .sheet-bar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--page) 88%,transparent);
  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;align-items:center;
  justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--hair)}
@@ -6502,7 +6513,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='분류를 끌어서 원하는 폴더 칸에 놓으면 옮겨져요. 분류·폴더 이름을 고치다가 엔터를 치면 바로 입력이 확정되고, 완료 버튼을 눌러도 일정이 아래로 자동 정렬되지 않아요.';
+const RELNOTE='분류 선택창에서 분류 옆 × 로 바로 삭제할 수 있어요. 분류 설정은 화면 전체가 아니라 가운데 작은 창으로 열려요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9517,7 +9528,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v279';
+const APPVER=/*ver*/'v280';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -9878,7 +9889,7 @@ function paintCatMenu(){
   const rows=(catTarget?'':`<button data-c="__all" class="${allMode()?'on':''}${nav[catIdx]==='__all'?' cur':''}"><i style="background:#8a8f9e"></i><b>전체</b><span class="ck">${allMode()?'✓':''}</span></button>`)+catRows(sel2).map(r=>r.t==='head'
     ?`<div class="fhd${r.ended?' end':''}"${r.ended?` data-fh="${r.f.id}"`:''}><span class="fcar">${r.ended?(r.open?'▾':'▸'):''}</span><b>${esc(r.f.name)}</b><em>${r.n}</em>${r.ended&&!catTarget?`<button data-fsel="${r.f.id}" class="fsel">모두 보기</button>`:''}</div>`
     :(c=>`<button data-c="${c.id}" class="${sel2.includes(c.id)?'on':''}${nav[catIdx]===c.id?' cur':''}${isEnded(c)?' endc':''}">
-      <i style="background:${cCol(c)}"></i><b>${esc(c.name)}</b><em class="csm${c.share?' on':''}" data-csm="${c.id}" title="누르면 ${c.share?'비공개':'팀에 공개'}로 바뀜">${c.share?'공유':'비공개'}</em><span class="ck">${sel2.includes(c.id)?'✓':''}</span></button>`)(r.c)).join('');
+      <i style="background:${cCol(c)}"></i><b>${esc(c.name)}</b><em class="csm${c.share?' on':''}" data-csm="${c.id}" title="누르면 ${c.share?'비공개':'팀에 공개'}로 바뀜">${c.share?'공유':'비공개'}</em><span class="ck">${sel2.includes(c.id)?'✓':''}</span><em class="cdx" data-cdx="${c.id}" title="이 분류 삭제" aria-label="이 분류 삭제">×</em></button>`)(r.c)).join('');
   $('catMenu').innerHTML=`<div class="clist">${rows}</div><div class="cfoot"><button data-c="__multi" class="${multiCat?'on':''}"><span class="mk">${multiCat?'☑':'☐'}</span>다중 선택</button><button data-c="__edit">분류 설정</button><button data-c="__close" class="ok">완료</button></div><div class="kbd">↑ ↓ 로 옮기고 Enter 로 선택</div>`;
   const _n=$('catMenu').querySelector('.clist');if(_n&&_st)_n.scrollTop=_st;
 }
@@ -9939,7 +9950,25 @@ $('catBtn').onclick=()=>openCatMenu(null,true);
     if(dy>h0*0.5&&dy>60){p.style.maxHeight='';p.classList.remove('big');closeFind();return;}
     p.classList.add('big');},{passive:true});
   g.addEventListener('click',()=>{if(moved){moved=false;return;}if(p.style.maxHeight){p.style.maxHeight='';p.classList.remove('big');}else p.classList.toggle('big');});})();
+/* 분류 삭제 (설정창·분류 선택창 공용) */
+function delCatAt(i){
+  if(store.cats.length<=2){alert('분류는 최소 2개가 필요합니다.');return false;}
+  const gone=store.cats[i].id;
+  const used=store.items.filter(x=>x.cat===gone).length;
+  if(used&&!confirm(`'${store.cats[i].name}' 분류를 삭제하면 이 분류의 일정 ${used}건이 '${store.cats[0].id===gone?store.cats[1].name:store.cats[0].name}'으로 옮겨집니다. 계속할까요?`))return false;
+  if(!used&&!confirm(`'${store.cats[i].name}' 분류를 삭제할까요?`))return false;
+  store.cats.splice(i,1);store.catsMt=NOW();
+  const fb=store.cats[0].id;
+  store.items.forEach(it=>{
+    let a=(it.cats||[it.cat]).filter(x=>x!==gone);
+    if(!a.length)a=[fb];
+    if(a.join()!==(it.cats||[it.cat]).join()){it.cats=a;it.cat=a[0];touch(it);}});
+  curCats=curCats.filter(x=>x!==gone);if(!curCats.length)curCats=['__all'];saveCurCats();
+  save();paintCatBtn();renderDay();renderMonth();return true;}
 $('catMenu').onclick=e=>{
+  const dx=e.target.closest('[data-cdx]');
+  if(dx){e.stopPropagation();const i=store.cats.findIndex(x=>x.id===dx.dataset.cdx);if(i<0)return;
+    const nm=store.cats[i].name;if(delCatAt(i)){catIdx=0;paintCatMenu();toastMsg(`'${nm}' 분류를 삭제했어요`);}return;}
   const fs0=e.target.closest('[data-fsel]');
   if(fs0){e.stopPropagation();const ids=store.cats.filter(c=>folderOf(c).id===fs0.dataset.fsel).map(c=>c.id);if(ids.length){curCats=ids;saveCurCats();paintCatBtn();try{renderMonth();renderDay();}catch(_){}paintCatMenu();}return;}
   const fh=e.target.closest('[data-fh]');
@@ -10077,6 +10106,12 @@ $('catList').onclick=e=>{
     if(a.join()!==(it.cats||[it.cat]).join()){it.cats=a;it.cat=a[0];touch(it);}});
   curCats=curCats.filter(x=>x!==gone);if(!curCats.length)curCats=['__all'];saveCurCats();
   save();renderCats();paintCatBtn();renderDay();renderMonth();};
+/* 분류 설정 창: 뒷배경 + 바깥을 누르면 닫힘 */
+(function(){const sh=$('catSheet');if(!sh)return;const bk=document.createElement('div');bk.id='catBack';document.body.appendChild(bk);
+  const sync=()=>bk.classList.toggle('on',sh.classList.contains('open'));
+  new MutationObserver(sync).observe(sh,{attributes:true,attributeFilter:['class']});
+  bk.addEventListener('click',()=>sh.classList.remove('open'));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('open')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))sh.classList.remove('open');});sync();})();
 $('addCat').onclick=()=>{
   store.cats.push({id:'c'+Date.now().toString(36),name:'새 분류',color:nextColor()});
   store.catsMt=NOW();save();renderCats();
