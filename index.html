@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v282">
+<meta name="app-ver" content="v283">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -5936,7 +5936,9 @@ let showMine=(()=>{try{return localStorage.getItem('showMine')!=='0';}catch(e){r
 let hidePri=(()=>{try{return localStorage.getItem('hidePri')==='1';}catch(e){return false;}})(),showHid=false;
 const inView=i=>(showHid||!i.hid)&&!(hidePri&&i.pri)&&!(store.settings&&store.settings.endHide&&catsOf(i).every(isEnded))&&showMine&&(allMode()||catsOf(i).some(c=>curCats.includes(c.id)))&&(!lgTeam||isShared(i));
 const saveCurCats=()=>localStorage.setItem('cur-cats',curCats.join(','));
-const catOf=id=>store.cats.find(c=>c.id===id)||store.cats[store.cats.length-1];
+/* 지워진(없는) 분류를 가진 일정은 '목록 맨 끝 분류'가 아니라 고정된 '기타'로 보여준다.
+   (예전에는 분류를 추가할 때마다 새 분류가 맨 끝이 되어, 없는 분류의 일정이 전부 그 분류로 바뀌어 보였음) */
+const catOf=id=>store.cats.find(c=>c.id===id)||store.cats.find(c=>c.id==='c5')||store.cats[0];
 const catsOf=i=>{const a=(Array.isArray(i.cats)&&i.cats.length?i.cats:[i.cat]).map(catOf);
   const seen=new Set();return a.filter(c=>c&&!seen.has(c.id)&&seen.add(c.id));};
 /* 분류 폴더 · 종료 현장은 색을 한 가지로 통일 */
@@ -6513,7 +6515,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='분류 설정에서 "분류 추가"를 누르면, 방금 만든 새 분류의 이름칸이 바로 편집돼요.';
+const RELNOTE='분류를 새로 추가해도, 이미 지워진 분류에 있던 일정이 새 분류로 바뀌어 보이지 않아요. (분류가 없는 일정은 고정으로 "기타"로 보여요)';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9528,7 +9530,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v282';
+const APPVER=/*ver*/'v283';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
