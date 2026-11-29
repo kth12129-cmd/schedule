@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v276">
+<meta name="app-ver" content="v277">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6034,7 +6034,7 @@ function caseState(c){
 const deadlinesOn=day=>{const o=[];store.cases.forEach(c=>{const s=caseState(c);
   if(!s.complete&&s.deadline===day)o.push({label:c.label,stage:s.stage.name,level:s.level});});return o;};
 const ordAll=day=>store.items.filter(i=>i.date===day||(i.endDate&&i.date<=day&&day<=i.endDate)).sort((a,b)=>
-  (a.done-b.done)||((a.time||'99:99')<(b.time||'99:99')?-1:1)||(a.id<b.id?-1:1));
+  ((a.time||'99:99')<(b.time||'99:99')?-1:1)||(a.id<b.id?-1:1));
 const ordItems=day=>ordAll(day).filter(inView);
 const isShared=i=>i.share!==undefined&&i.share!==null?!!i.share:catsOf(i).some(c=>c.share);
 let otherItems=[],myShares=[],inShares=[];
@@ -6500,7 +6500,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='서버에 저장되지 않은 변경이 있는 채로 로그아웃되거나 로그인이 풀려도, 변경 내용을 이 기기에 보관했다가 다시 로그인하면 자동으로 복구해요. 로그아웃할 때는 저장 안 된 변경이 있으면 한 번 더 물어봐요.';
+const RELNOTE='완료 버튼을 눌러도 일정이 아래로 자동 정렬되지 않고 제자리에 그대로 있어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9515,7 +9515,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v276';
+const APPVER=/*ver*/'v277';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
