@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v281">
+<meta name="app-ver" content="v282">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6513,7 +6513,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='특정 분류를 골라 보면, 그 분류에 일정이 없는 날에는 달력(연간·월간)에 표시가 남지 않아요. 날짜별 메모는 전체 보기에서만 표시돼요.';
+const RELNOTE='분류 설정에서 "분류 추가"를 누르면, 방금 만든 새 분류의 이름칸이 바로 편집돼요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9528,7 +9528,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v281';
+const APPVER=/*ver*/'v282';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -10115,8 +10115,9 @@ $('catList').onclick=e=>{
 $('addCat').onclick=()=>{
   store.cats.push({id:'c'+Date.now().toString(36),name:'새 분류',color:nextColor()});
   store.catsMt=NOW();save();renderCats();
-  const rows=$('catList').querySelectorAll('input[data-name]');
-  const last=rows[rows.length-1];if(last){last.focus();last.select();}};
+  /* 새 분류는 첫 진행 폴더에 들어가므로, 화면상 마지막 줄이 아니라 방금 만든 분류의 입력칸을 찾는다 */
+  const nw=$('catList').querySelector(`input[data-name="${store.cats.length-1}"]`);
+  if(nw){try{nw.scrollIntoView({block:'center'});}catch(_){}nw.focus();nw.select();}};
 $('addFolder').onclick=()=>{const fl=ensureFolders();fl.push({id:'f'+Date.now().toString(36),name:'새 폴더'});folderSave();catSetFO={};renderCats();
   const ins=[...$('catList').querySelectorAll('.cfname')];const l=ins[ins.length-1];if(l){l.focus();l.select();}};
 $('setVoc').onclick=()=>{closeFind();$('vocBtn').click();};
