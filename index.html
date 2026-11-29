@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v278">
+<meta name="app-ver" content="v279">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -206,6 +206,8 @@ body[data-zoom="memo"] textarea.memo{font-size:16px;line-height:1.7;padding:16px
 .cfd .cfn{font-size:12px;font-weight:700;color:var(--ink-3)}
 .cfd .cfend{font-size:11.5px;font-weight:800;color:var(--ink-3);background:none;border:1px solid var(--line);border-radius:999px;padding:2px 0;text-align:center;cursor:pointer}
 .cfd .cfend.on{background:#9aa3b2;border-color:#9aa3b2;color:#fff}
+#catList .crow[data-ci]{cursor:grab}#catList .crow.dragging{opacity:.4}
+#catList .cfd.dro,#catList .crow.dro,#catList .cfempty.dro{background:rgba(75,85,200,.12);outline:2px dashed var(--indigo);outline-offset:-2px}
 .cfempty{padding:9px 22px;font-size:12.5px;color:var(--ink-3);border-bottom:1px solid var(--hair)}
 .cfhide{display:flex;align-items:center;gap:8px;padding:12px 14px 4px;font-size:12.5px;color:var(--ink-2)}
 #catSheet .hint-txt{font-size:12px;line-height:1.6;padding:2px 14px 10px}
@@ -3413,7 +3415,7 @@ html.noauth:has(#authSheet.open) .logintop{display:none}
 <div class="sheet" id="catSheet">
   <div class="sheet-bar"><h2>분류 설정</h2><button data-close="catSheet">완료</button></div>
   <div class="sheet-body"><div class="card" style="margin-top:12px">
-    <div class="hint-txt">분류마다 <b>공유 / 비공개</b>를 정하면 그 분류의 일정이 자동으로 따릅니다. 공사가 끝난 현장은 <b>종료</b>를 눌러 종료 폴더로 보내세요. 색이 한 가지로 통일되고 목록에서 접힙니다.</div>
+    <div class="hint-txt">분류마다 <b>공유 / 비공개</b>를 정하면 그 분류의 일정이 자동으로 따릅니다. 공사가 끝난 현장은 <b>종료</b>를 눌러 종료 폴더로 보내세요. 색이 한 가지로 통일되고 목록에서 접힙니다. 분류의 <b>색 점이나 빈 곳을 끌어서</b> 원하는 폴더 칸에 놓아도 옮겨져요.</div>
     <div id="catList"></div>
     <div class="crow"><button id="addCat" style="color:var(--indigo);font-size:14.5px;font-weight:600">분류 추가</button><button id="addFolder" style="color:var(--indigo);font-size:14.5px;font-weight:600;margin-left:auto">폴더 추가</button></div>
   </div></div>
@@ -6500,7 +6502,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='분류·폴더 이름을 고치다가 엔터를 치면 바로 입력이 확정돼요. 완료 버튼을 눌러도 일정이 아래로 자동 정렬되지 않아요.';
+const RELNOTE='분류를 끌어서 원하는 폴더 칸에 놓으면 옮겨져요. 분류·폴더 이름을 고치다가 엔터를 치면 바로 입력이 확정되고, 완료 버튼을 눌러도 일정이 아래로 자동 정렬되지 않아요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9515,7 +9517,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v278';
+const APPVER=/*ver*/'v279';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -9970,7 +9972,7 @@ let catSetFO={};
 function renderCats(){
   const fs=foldersOf();const nAct=fs.filter(f=>!f.ended).length,hasEnd=fs.some(f=>f.ended);
   const hs=fs.length>2?' hs':'';
-  const row=([c,i])=>{const en=isEnded(c);return `<div class="crow${en?' endc':''}${hs}">
+  const row=([c,i])=>{const en=isEnded(c);return `<div class="crow${en?' endc':''}${hs}" data-ci="${i}" data-fid="${folderOf(c).id}" draggable="false">
     <input type="color" value="${cCol(c)}" data-i="${i}" data-f="color" title="${en?'종료 현장은 폴더의 공통 색을 씁니다':'색 바꾸기'}"${en?' disabled':''}>
     <input type="text" value="${esc(c.name)}" data-i="${i}" data-f="name" data-name="${i}" aria-label="분류 이름">
     <button class="cshare${c.share?' on':''}" data-csh="${i}" title="${c.share?'팀에 공유 중 · 누르면 비공개':'비공개 · 누르면 팀에 공유'}">${c.share?'공유':'비공개'}</button>
@@ -9982,12 +9984,12 @@ function renderCats(){
   let h='';
   fs.forEach(f=>{const idx=store.cats.map((c,i)=>[c,i]).filter(([c])=>folderOf(c).id===f.id);
     const open=catSetFO[f.id]!==undefined?catSetFO[f.id]:!f.ended;
-    h+=`<div class="cfd${f.ended?' end':''}"><button class="cfcar" data-fcar="${f.id}" aria-label="펼치기·접기">${open?'▾':'▸'}</button>
+    h+=`<div class="cfd${f.ended?' end':''}" data-fid="${f.id}"><button class="cfcar" data-fcar="${f.id}" aria-label="펼치기·접기">${open?'▾':'▸'}</button>
       <input type="text" class="cfname" value="${esc(f.name)}" data-fname="${f.id}" aria-label="폴더 이름"><span class="cfn">${idx.length}</span>
       ${f.ended?`<input type="color" class="cfcol" value="${endColor()}" data-endcol title="종료 현장 공통 색 (모두 이 한 가지 색)">`:'<span></span>'}
       <button class="cfend${f.ended?' on':''}" data-fend="${f.id}" title="${f.ended?'종료 폴더 · 누르면 진행 폴더로':'진행 폴더 · 누르면 종료 폴더로'}">${f.ended?'종료':'진행'}</button>
       <button class="cic del" data-fdel="${f.id}" title="폴더 삭제" aria-label="폴더 삭제">×</button></div>`;
-    if(open)h+=idx.length?idx.map(row).join(''):`<div class="cfempty">비어 있습니다</div>`;});
+    if(open)h+=idx.length?idx.map(row).join(''):`<div class="cfempty" data-fid="${f.id}">비어 있습니다</div>`;});
   if(hasEnd)h+=`<label class="cfhide"><input type="checkbox" id="endHide"${store.settings&&store.settings.endHide?' checked':''}> 종료 현장 일정은 달력·목록에서 숨기기</label>`;
   $('catList').innerHTML=h;
 }
@@ -9998,6 +10000,28 @@ $('catList').oninput=e=>{const t=e.target;
   const c=store.cats[+t.dataset.i];
   if(t.dataset.f==='name')c.name=t.value;else c.color=t.value;
   store.catsMt=NOW();save();paintCatBtn();};
+/* 분류를 끌어서 폴더 칸(머리글·안의 분류·빈 칸)에 놓으면 그 폴더로 이동 */
+let dragCat=null;
+const dragClr=()=>$('catList').querySelectorAll('.dro,.dragging').forEach(x=>x.classList.remove('dro','dragging'));
+$('catList').addEventListener('mousedown',e=>{const r=e.target.closest('.crow[data-ci]');if(!r)return;
+  r.draggable=!e.target.closest('select,button,input[type=text]');});
+$('catList').addEventListener('dragstart',e=>{const r=e.target.closest&&e.target.closest('.crow[data-ci]');
+  if(!r||!r.draggable){return;}
+  dragCat=+r.dataset.ci;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(dragCat));}catch(_){}
+  setTimeout(()=>r.classList.add('dragging'),0);});
+$('catList').addEventListener('dragover',e=>{if(dragCat===null)return;
+  const z=e.target.closest('[data-fid]');if(!z)return;
+  e.preventDefault();e.dataTransfer.dropEffect='move';
+  $('catList').querySelectorAll('.dro').forEach(x=>x.classList.remove('dro'));z.classList.add('dro');});
+$('catList').addEventListener('drop',e=>{if(dragCat===null)return;
+  const z=e.target.closest('[data-fid]');if(!z)return;e.preventDefault();
+  const c=store.cats[dragCat],fid=z.dataset.fid;dragCat=null;dragClr();
+  if(!c)return;const f=ensureFolders().find(x=>x.id===fid);if(!f)return;
+  if(folderOf(c).id===fid){return;}
+  c.folder=fid;store.catsMt=NOW();save();
+  catSetFO[fid]=true;renderCats();paintCatBtn();try{redrawAll();}catch(_){}
+  toastMsg(f.ended?`'${c.name}' 을(를) '${f.name}' 폴더로 옮겼어요 · 색은 한 가지로 통일`:`'${c.name}' 을(를) '${f.name}' 폴더로 옮겼어요`);});
+$('catList').addEventListener('dragend',()=>{dragCat=null;dragClr();});
 /* 분류·폴더 이름: 엔터를 치면 입력을 확정(저장)하고 입력칸에서 빠져나옴 */
 $('catList').addEventListener('keydown',e=>{const t=e.target;
   if(e.key!=='Enter'||e.isComposing||!t||t.type!=='text')return;
