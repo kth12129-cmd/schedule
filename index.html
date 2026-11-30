@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v297">
+<meta name="app-ver" content="v298">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6632,7 +6632,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='팀 그룹 순서를 저장해요. 건설사업본부 아래에 건설솔루션팀 · 프리콘팀 · CM팀이 같은 단계로 들어갔어요. 그룹 ⠿ 손잡이를 끌 때 항목의 위쪽·아래쪽에 놓으면 그 앞·뒤로 순서가 바뀌고(운영자), 가운데에 놓으면 그 그룹 아래로 들어가요.';
+const RELNOTE='조직도 구성원의 메일·연락처 입력칸에서 엔터를 누르면 저장되고 입력칸이 닫혀요(이전에는 입력칸에 그대로 남아 있었어요).';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -7723,6 +7723,7 @@ $('tmBody').addEventListener('change',e=>{if(e.target.id==='orgSub'){orgSub=e.ta
     if(r.error){toastMsg(String(r.error.message||'연락처를 저장하지 못했습니다').replace(/^.*?:\s*/,''));return;}
     const p=orgD.people.find(x=>x.id===id);if(p)p.phone=pi.value.replace(/\D/g,'');pi.value=p&&p.phone?fmtPh(p.phone):'';toastMsg('연락처를 저장했습니다');
     const bar=document.querySelector('.omh');if(bar){bar.outerHTML=orgHead();orgIndet();}});}});
+$('tmBody').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;const i=e.target.closest&&e.target.closest('[data-emid],[data-phid]');if(!i)return;e.preventDefault();i.blur();});
 function orgIndet(){const h=$('osmAll');if(h&&h.dataset.part)h.indeterminate=true;}
 async function tmOpen(){closeFind();tmView='board';tmDay=TODAY;$('tmSheet').classList.add('open');tmRender();await loadTeam();}
 $('tmBtn').onclick=tmOpen;
@@ -9926,7 +9927,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v297';
+const APPVER=/*ver*/'v298';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
