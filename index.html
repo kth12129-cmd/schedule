@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v286">
+<meta name="app-ver" content="v287">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -527,6 +527,16 @@ textarea.memo{flex:1;min-height:0;width:100%;resize:none;background:var(--field)
 .dbr:last-child{border-bottom:0}
 .dbn{font-weight:650}.dbn small,.dbnm small{font-size:11px;color:var(--ink-3);margin-left:4px;font-weight:500}
 .dbt{color:var(--ink-2);font-size:12.5px}.dbp2{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oa-g{margin-bottom:4px}
+.oa-uh{display:flex;align-items:center;justify-content:space-between;width:100%;padding:7px 4px;font-size:13px;font-weight:700;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left}
+.oa-uh em{font-style:normal;font-size:12px;font-weight:600;color:var(--ink-3)}
+.oa-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 28px;gap:8px;align-items:center;padding:7px 6px;border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer}
+.oa-row:hover{background:var(--field)}
+.oa-row .n{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.oa-row .n small{font-weight:500;color:var(--ink-3);margin-left:5px;font-size:12px}
+.oa-row .n .jn{font-style:normal;margin-left:6px;font-size:11px;font-weight:700;color:#1f7a4d;background:#e2f3ea;padding:1px 6px;border-radius:999px}
+.oa-row .e{color:var(--ink-3);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oa-row.on .n{color:var(--ink)}.oa-row:not(.on) .n{color:var(--ink-3)}
+.oa-sw{width:18px;height:18px;accent-color:#1f7a4d;cursor:pointer}
 .dbtl{margin-top:8px}.dbax,.dbtrow{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center}
 .dbtr{position:relative;height:26px;background:color-mix(in srgb,var(--ink-3) 7%,transparent);border-radius:6px}.dbax .dbtr{height:14px;background:none}
 .dbax .dbtr span{position:absolute;transform:translateX(-50%);font-size:10.5px;color:var(--ink-3)}
@@ -6540,7 +6550,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='휴가·외근은 달력 칸에 "휴가 2 · 외근 1"처럼 요약되고, 날짜를 누르면 오른쪽에 종류별 목록과 시간별 막대로 보여요. 11월 이전 기록도 모두 표시돼요. "팀 일정"을 켜면 팀원이 공개한 일정이 달력에 함께 보이고, 옆의 "팀 일정 ↗"로 팀 현황 창을 따로 열 수 있어요. 현황 탭은 선택한 날짜의 주로 바뀌어요.';
+const RELNOTE='[운영자] 조직도 화면 아래 "사용 허용 관리"에서 전체 조직의 사람별 앱 사용 허용을 켜고 끌 수 있어요. 휴가·외근은 달력 칸에 "휴가 2 · 외근 1"처럼 요약되고, 날짜를 누르면 오른쪽에 종류별 목록과 시간별 막대로 보여요. 11월 이전 기록도 모두 표시돼요. "팀 일정"을 켜면 팀원이 공개한 일정이 달력에 함께 보이고, 옆의 "팀 일정 ↗"로 팀 현황 창을 따로 열 수 있어요. 현황 탭은 선택한 날짜의 주로 바뀌어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -7480,6 +7490,41 @@ document.addEventListener('contextmenu',e=>{const r=e.target.closest&&e.target.c
  const cx=()=>{if(lp){clearTimeout(lp);lp=null;}};
  document.addEventListener('touchmove',e=>{const t=e.touches[0];if(lp&&(Math.abs(t.clientX-lx)>10||Math.abs(t.clientY-ly)>10))cx();},{passive:true});
  document.addEventListener('touchend',cx);document.addEventListener('touchcancel',cx);}
+/* ── 운영자 · 사용 허용 관리: 전체 조직도에서 사람별로 앱 사용 허용(active)을 켜고 끔 ── */
+var orgActD=null,orgActQ='',orgActOpen=false,orgActU=new Set(),orgActErr='';
+async function orgActLoad(){
+  try{const r=await SB.rpc('org_admin_people');if(r.error)throw r.error;orgActD=r.data||[];orgActErr='';
+    const had=new Set(orgActD.filter(x=>x.active).map(x=>x.unit_id));had.forEach(u=>orgActU.add(u));}
+  catch(e){orgActErr='불러오지 못했어요: '+String((e&&e.message)||e).replace(/^.*?:\s*/,'');}
+  const b=$('orgActBody');if(b)b.innerHTML=orgActHTML();}
+function orgActListHTML(){
+  if(!orgActD)return '';
+  const q=orgActQ.replace(/\s/g,''),by=new Map();
+  orgActD.forEach(p=>{if(q&&!p.name.replace(/\s/g,'').includes(q))return;const k=p.unit_id==null?0:p.unit_id;(by.get(k)||by.set(k,{n:p.unit||'소속 없음',rows:[]}).get(k)).rows.push(p);});
+  if(!by.size)return '<div class="org-s">찾는 사람이 없어요.</div>';
+  return [...by.entries()].map(([uid,g])=>{
+    const all=orgActD.filter(p=>(p.unit_id==null?0:p.unit_id)===uid),on=all.filter(p=>p.active).length,open=q?true:orgActU.has(uid);
+    return `<div class="oa-g"><button type="button" class="oa-uh" data-actu="${uid}"><span>${open?'▾':'▸'} ${esc(g.n)}</span><em>허용 ${on} / 전체 ${all.length}</em></button>`+
+      (open?g.rows.map(p=>`<label class="oa-row${p.active?' on':''}"><span class="n">${esc(p.name)}<small>${esc(p.title||'')}</small>${p.joined?'<i class="jn">가입</i>':''}</span><span class="e">${esc(String(p.email||'').split('@')[0])}</span><input type="checkbox" class="oa-sw" data-actpid="${p.id}"${p.active?' checked':''} aria-label="${esc(p.name)} 사용 허용"></label>`).join(''):'')+'</div>';}).join('');}
+function orgActHTML(){
+  if(orgActErr)return `<div class="org-s">${esc(orgActErr)}</div>`;
+  if(!orgActD)return '<div class="org-s">'+(orgActOpen?'불러오는 중…':'열면 전체 조직도가 나와요.')+'</div>';
+  const on=orgActD.filter(p=>p.active).length;
+  return `<div class="org-s" style="margin-bottom:6px">허용 ${on}명 / 전체 ${orgActD.length}명 · 켜면 그 사람이 앱에 가입하고 팀 일정·휴가·외근 표를 볼 수 있어요. 끄면 가입과 접근이 막혀요.</div>
+    <input class="org-q" id="orgActQ" type="search" placeholder="이름 검색" value="${esc(orgActQ)}" autocomplete="off" style="margin-bottom:8px"><div id="orgActList">${orgActListHTML()}</div>`;}
+$('tmBody').addEventListener('toggle',e=>{if(e.target&&e.target.id==='orgActBox'){orgActOpen=e.target.open;if(orgActOpen&&!orgActD)orgActLoad();}},true);
+$('tmBody').addEventListener('input',e=>{if(e.target.id!=='orgActQ')return;orgActQ=e.target.value;const l=$('orgActList');if(l)l.innerHTML=orgActListHTML();});
+$('tmBody').addEventListener('click',e=>{const u=e.target.closest&&e.target.closest('[data-actu]');if(!u)return;
+  const id=+u.dataset.actu;orgActU.has(id)?orgActU.delete(id):orgActU.add(id);const l=$('orgActList');if(l)l.innerHTML=orgActListHTML();});
+$('tmBody').addEventListener('change',async e=>{const c=e.target.closest&&e.target.closest('[data-actpid]');if(!c)return;
+  const pid=+c.dataset.actpid,on=c.checked,r=orgActD&&orgActD.find(x=>x.id===pid);if(!r)return;
+  if(!on&&r.joined&&!confirm(`${r.name} 님은 이미 앱에 가입했어요.\n사용 허용을 끄면 팀 기능과 휴가·외근 표를 볼 수 없게 돼요.\n\n끌까요?`)){c.checked=true;return;}
+  c.disabled=true;
+  try{const x=await SB.rpc('org_set_active',{p_pid:pid,p_active:on});if(x.error)throw x.error;
+    r.active=on;toastMsg(`${r.name} 사용 허용 ${on?'켬':'끔'}`);
+    const own=orgD&&orgD.units&&orgD.units.some(u=>u.id===r.unit_id);
+    if(own){await orgLoad();orgRender();}else{const b=$('orgActBody');if(b)b.innerHTML=orgActHTML();}}
+  catch(err){c.checked=!on;c.disabled=false;toastMsg('바꾸지 못했어요: '+String((err&&err.message)||err).replace(/^.*?:\s*/,''));}});
 function orgRender(){
   const box=$('tmBody');
   orgSoft();
@@ -7509,6 +7554,7 @@ function orgRender(){
        <p class="org-s" style="margin:8px 0 0">아이디를 적어 두면 그 사람이 앱에 가입할 때 이 팀에 자동으로 들어옵니다. 다른 팀의 구성원은 서로 협의해 열기 전까지 보이지 않습니다.</p></div></details>`:''}
      ${orgAdmin?`<details class="adv"><summary>운영자 · 이메일 등록</summary><div class="adv-b"><textarea id="orgEm" class="org-ta" placeholder="이름,이메일 (한 줄에 한 명)&#10;예: 홍길동,hong@tongyanginc.co.kr"></textarea>
         <button class="vbtn sm" id="orgEmSave">저장</button><span id="orgEmMsg" class="org-s"></span></div></details>`:''}
+     ${orgAdmin?`<details class="adv" id="orgActBox"${orgActOpen?' open':''}><summary>운영자 · 사용 허용 관리</summary><div class="adv-b" id="orgActBody">${orgActHTML()}</div></details>`:''}
      ${gid&&g0?`<div class="tmcode" style="margin-top:14px">그룹 코드 <b>${esc(g0.code||'')}</b> <button class="vbtn alt sm" id="orgGCopy" style="margin-left:6px">코드 복사</button></div>`:''}
      ${!gid&&team&&orgTab==='mem'?`<div class="tmcode" style="margin-top:14px">팀 코드 <b>${esc(team.code)}</b> <button class="vbtn alt sm" id="tmCopyCode" style="margin-left:6px">코드 복사</button></div>`:''}
    </section></div>`;
@@ -9716,7 +9762,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v286';
+const APPVER=/*ver*/'v287';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
