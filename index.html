@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v296">
+<meta name="app-ver" content="v297">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3308,6 +3308,7 @@ html.noauth:has(#authSheet.open) .logintop{display:none}
 .ot-r .grip{width:20px;height:28px;font-size:14px}.ot-r.on .grip{color:var(--page)}
 .om.dragging{opacity:.6;background:var(--field);box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .ot-r.dzp{outline:2px solid var(--ink);outline-offset:-2px;background:var(--field)}.ot-r.on.dzp .ot-l{color:var(--ink)}
+.ot-r.dzb{box-shadow:inset 0 2px 0 var(--ink)}.ot-r.dza{box-shadow:inset 0 -2px 0 var(--ink)}
 .og-top{margin:6px 0;padding:8px;border:1.5px dashed var(--line);border-radius:8px;text-align:center;font-size:12.5px;color:var(--ink-3)}.og-top.dzp{border-color:var(--ink);color:var(--ink);background:var(--field)}
 .og-ghost{position:fixed;z-index:9999;pointer-events:none;padding:5px 10px;border-radius:8px;background:var(--ink);color:var(--page);font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
 body.pdrag-on{user-select:none;-webkit-user-select:none}
@@ -6631,7 +6632,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='조직도에서 구성원 이름 왼쪽 ⠿ 손잡이를 끌어 순서를 바꿀 수 있어요(저장되어 팀원 모두에게 같은 순서로 보여요). 팀 그룹도 ⠿ 손잡이를 끌어 다른 그룹 아래로 옮기거나 최상위로 뺄 수 있어요(운영자가 아니면 운영자에게 요청이 가요).';
+const RELNOTE='팀 그룹 순서를 저장해요. 건설사업본부 아래에 건설솔루션팀 · 프리콘팀 · CM팀이 같은 단계로 들어갔어요. 그룹 ⠿ 손잡이를 끌 때 항목의 위쪽·아래쪽에 놓으면 그 앞·뒤로 순서가 바뀌고(운영자), 가운데에 놓으면 그 그룹 아래로 들어가요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9717,7 +9718,7 @@ async function tsLoadGroups(){
   if(backend!=='sb'||!SB||!session)return;
   try{if(!window._gsynced){window._gsynced=1;try{await SB.rpc('group_sync_me');}catch(_){}}
     const my=++window._tlg;
-    const g=await SB.from('groups').select('*').order('created_at');
+    const g=await SB.from('groups').select('*').order('sort').order('created_at');
     const m=await SB.from('group_members').select('*').eq('active',true);
     const gmem={},gpl={};(m.data||[]).forEach(x=>(gmem[x.group_id]=gmem[x.group_id]||[]).push(x));
     try{const gp=await SB.rpc('group_people_list');(gp.data||[]).forEach(x=>(gpl[x.group_id]=gpl[x.group_id]||[]).push(x));}catch(_){}
@@ -9820,12 +9821,15 @@ document.addEventListener('drop',e=>{const g=e.target.closest&&e.target.closest(
         if(ref!==D.row)row.parentNode.insertBefore(D.row,ref);if(moveEd)D.row.after(moveEd);}
       const bx=document.querySelector('.org-list');if(bx){const br=bx.getBoundingClientRect();if(e.clientY>innerHeight-50)scrollBy(0,12);else if(e.clientY<60)scrollBy(0,-12);}}
     else{D.gh.style.left=(e.clientX+12)+'px';D.gh.style.top=(e.clientY+8)+'px';
-      document.querySelectorAll('.dzp').forEach(x=>x.classList.remove('dzp'));D.tgt=undefined;
+      document.querySelectorAll('.dzp,.dzb,.dza').forEach(x=>x.classList.remove('dzp','dzb','dza'));D.tgt=undefined;
       const el=rowAt(e.clientX,e.clientY),r=el&&el.closest('.ot-r[data-gid]'),t=el&&el.closest('.og-top');
-      if(r&&!D.ex.has(r.dataset.gid)){r.classList.add('dzp');D.tgt=r.dataset.gid;}else if(t){t.classList.add('dzp');D.tgt=null;}}
+      D.pos='in';
+      if(r&&!D.ex.has(r.dataset.gid)){const rc=r.getBoundingClientRect(),f=(e.clientY-rc.top)/rc.height;
+        D.pos=f<.28?'before':f>.72?'after':'in';r.classList.add(D.pos==='in'?'dzp':D.pos==='before'?'dzb':'dza');D.tgt=r.dataset.gid;}
+      else if(t){t.classList.add('dzp');D.tgt=null;}}
   },{passive:false});
   const end=async e=>{if(!D||(e&&e.pointerId!==undefined&&e.pointerId!==D.id))return;const d=D;D=null;
-    document.body.classList.remove('pdrag-on');document.querySelectorAll('.dzp').forEach(x=>x.classList.remove('dzp'));
+    document.body.classList.remove('pdrag-on');document.querySelectorAll('.dzp,.dzb,.dza').forEach(x=>x.classList.remove('dzp','dzb','dza'));
     try{d.h.releasePointerCapture(d.id);}catch(_){}
     if(d.gh)d.gh.remove();if(d.top)d.top.remove();
     const done=()=>{setTimeout(()=>{window._orgDrag=false;},300);};
@@ -9840,6 +9844,16 @@ document.addEventListener('drop',e=>{const g=e.target.closest&&e.target.closest(
     // group
     if(!d.moved||d.tgt===undefined||!(e&&e.type==='pointerup')){window._orgDrag=false;return;}
     const g=TS2.groups.find(x=>x.id===d.gid);if(!g){window._orgDrag=false;return;}
+    const tg=d.tgt?TS2.groups.find(x=>x.id===d.tgt):null;
+    if(tg&&d.pos&&d.pos!=='in'){ /* 같은 단계에서 앞/뒤로 끼워 넣기 (운영자) */
+      if(!orgAdmin){toastMsg('순서는 운영자만 바꿀 수 있어요');window._orgDrag=false;return;}
+      const par=tg.parent_id||null;
+      try{if((g.parent_id||null)!==par){const r=await SB.rpc('group_edit',{p_gid:g.id,p_name:g.name,p_parent:par});if(r.error)throw r.error;g.parent_id=par;}
+        const sib=orgGKids(par).filter(x=>x.id!==g.id),i=sib.findIndex(x=>x.id===tg.id);sib.splice(d.pos==='before'?i:i+1,0,g);
+        const r2=await SB.rpc('group_reorder',{p_ids:sib.map(x=>x.id)});if(r2.error)throw r2.error;
+        if(par)orgOpen.add('g'+par);await tsLoadGroups();toastMsg('순서를 저장했어요');}
+      catch(err){toastMsg(String((err&&err.message)||'옮기지 못했어요').replace(/^.*?:\s*/,''));}
+      window._orgDrag=false;orgRender();return;}
     if((g.parent_id||null)===d.tgt){window._orgDrag=false;return;}
     const pn=d.tgt?((TS2.groups.find(x=>x.id===d.tgt)||{}).name||''):'최상위';
     try{
@@ -9912,7 +9926,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v296';
+const APPVER=/*ver*/'v297';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
