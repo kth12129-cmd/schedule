@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v289">
+<meta name="app-ver" content="v290">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -1568,7 +1568,6 @@ a.hbtn{text-decoration:none;display:inline-flex;align-items:center;justify-conte
     border-radius:17px!important;background:var(--surface)!important;font-size:13px;font-weight:600}
   .hsec-memo .hbtn.seg svg{display:none}
   .hsec-memo .hbtn.seg:first-child{border-left:1px solid var(--line)!important}
-  #lgLink,#lgTeamGo{display:none}
 }
 /* v99 설정·계정 디자인 */
 .pop-title{font-size:10.5px!important;font-weight:700!important;letter-spacing:.12em!important;color:var(--ink-3)!important;text-transform:uppercase}
@@ -2352,7 +2351,6 @@ textarea.memo{margin:0!important}
     border-radius:17px!important;background:var(--surface)!important;font-size:13px;font-weight:600}
   .hsec-memo .hbtn.seg svg{display:none}
   .hsec-memo .hbtn.seg:first-child{border-left:1px solid var(--line)!important}
-  #lgLink,#lgTeamGo{display:none}
 }
 /* v99 설정·계정 디자인 */
 .pop-title{font-size:10.5px!important;font-weight:700!important;letter-spacing:.12em!important;color:var(--ink-3)!important;text-transform:uppercase}
@@ -3406,7 +3404,7 @@ html.noauth:has(#authSheet.open) .logintop{display:none}
   </div>
 </div>
 <div id="cropBox" style="display:none">
-  <div class="cr-top"><button id="crCancel">취소</button><b>읽을 부분을 끌어서 선택하세요</b><button id="crReset">전체</button></div>
+  <div class="cr-top"><button id="crCancel">취소</button><b>테두리 점을 끌어 읽을 범위를 맞추세요</b><button id="crReset">전체</button></div>
   <div class="cr-stage" id="crStage"><div class="cr-wrap" id="crWrap"><img id="crImg" alt="" draggable="false">
     <div class="cr-rect" id="crRect"><i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i><i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i></div></div></div>
   <div class="cr-bot"><button class="alt3" id="crSave">이미지로 저장</button><button id="crOk">이 부분으로 일정 만들기</button></div>
@@ -6550,7 +6548,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='캡처: 사진을 고르면 AI가 바로 읽어요. 달력 사진은 날짜별 일정이 채워진 달력으로, 메일·공지는 일정 목록으로 보여 주고, 읽을 일정이 없을 때만 "다시 캡처"가 나와요. "팀 일정"을 켜면 "개인 일정"을 꺼 두어도 내가 공개한 일정은 달력에 보이고, 팀 일정을 보는 동안은 날짜 메모가 미리보기에 나오지 않아요. [운영자] 조직도 화면 아래 "사용 허용 관리"에서 전체 조직의 사람별 앱 사용 허용을 켜고 끌 수 있어요. 휴가·외근은 달력 칸에 "휴가 2 · 외근 1"처럼 요약되고, 날짜를 누르면 오른쪽에 종류별 목록과 시간별 막대로 보여요. 11월 이전 기록도 모두 표시돼요. "팀 일정"을 켜면 팀원이 공개한 일정이 달력에 함께 보이고, 옆의 "팀 일정 ↗"로 팀 현황 창을 따로 열 수 있어요. 현황 탭은 선택한 날짜의 주로 바뀌어요.';
+const RELNOTE='폰에서도 범례 줄을 옆으로 밀면 "휴가ㆍ외근 ↗", "팀 일정 ↗"가 보여요. 캡처 자르기 창은 처음부터 범위 틀이 떠 있고, 테두리 점으로 위·아래·좌·우만 조절해요. 캡처: 사진을 고르면 AI가 바로 읽어요. 달력 사진은 날짜별 일정이 채워진 달력으로, 메일·공지는 일정 목록으로 보여 주고, 읽을 일정이 없을 때만 "다시 캡처"가 나와요. "팀 일정"을 켜면 "개인 일정"을 꺼 두어도 내가 공개한 일정은 달력에 보이고, 팀 일정을 보는 동안은 날짜 메모가 미리보기에 나오지 않아요. [운영자] 조직도 화면 아래 "사용 허용 관리"에서 전체 조직의 사람별 앱 사용 허용을 켜고 끌 수 있어요. 휴가·외근은 달력 칸에 "휴가 2 · 외근 1"처럼 요약되고, 날짜를 누르면 오른쪽에 종류별 목록과 시간별 막대로 보여요. 11월 이전 기록도 모두 표시돼요. "팀 일정"을 켜면 팀원이 공개한 일정이 달력에 함께 보이고, 옆의 "팀 일정 ↗"로 팀 현황 창을 따로 열 수 있어요. 현황 탭은 선택한 날짜의 주로 바뀌어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9762,7 +9760,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v289';
+const APPVER=/*ver*/'v290';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -11275,7 +11273,7 @@ capUI();
 let crFile=null,cr={x:0,y:0,w:0,h:0},crDrag=null,crUrl=null;
 const crImg=$('crImg'),crRect=$('crRect'),crWrap=$('crWrap');
 function crPaint(){crRect.style.left=cr.x+'px';crRect.style.top=cr.y+'px';crRect.style.width=cr.w+'px';crRect.style.height=cr.h+'px';}
-function crFull(){cr={x:0,y:0,w:crImg.clientWidth,h:crImg.clientHeight};crPaint();}
+function crFull(){const W=crImg.clientWidth,H=crImg.clientHeight,mx=Math.round(W*.06),my=Math.round(H*.06);cr={x:mx,y:my,w:W-2*mx,h:H-2*my};crPaint();}
 function openCrop(file){
   if(!file||!/^image\//.test(file.type||''))return;
   crFile=file;if(crUrl)URL.revokeObjectURL(crUrl);crUrl=URL.createObjectURL(file);
@@ -11290,11 +11288,10 @@ crWrap.addEventListener('pointerdown',e=>{
   const fullR=cr.w>=crImg.clientWidth-2&&cr.h>=crImg.clientHeight-2;
   if(e.target===crRect&&!fullR)crDrag={h:'mv',sx:e.clientX,sy:e.clientY,o:{...cr}};
   else if(h)crDrag={h,sx:e.clientX,sy:e.clientY,o:{...cr}};
-  else{const p=crPos(e);cr={x:p.x,y:p.y,w:1,h:1};crDrag={h:'new',ox:p.x,oy:p.y};crPaint();}
+  else return;
   try{crWrap.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();});
 crWrap.addEventListener('pointermove',e=>{
   if(!crDrag)return;const W=crImg.clientWidth,H=crImg.clientHeight,M=24,cl=(v,a,b)=>Math.min(Math.max(v,a),b);
-  if(crDrag.h==='new'){const p=crPos(e);cr={x:Math.min(crDrag.ox,p.x),y:Math.min(crDrag.oy,p.y),w:Math.abs(p.x-crDrag.ox),h:Math.abs(p.y-crDrag.oy)};crPaint();return;}
   const dx=e.clientX-crDrag.sx,dy=e.clientY-crDrag.sy;let{x,y,w,h}=crDrag.o;
   if(crDrag.h==='mv'){x=cl(x+dx,0,W-w);y=cl(y+dy,0,H-h);}
   else{let x2=x+w,y2=y+h;const k=crDrag.h;
@@ -11304,7 +11301,7 @@ crWrap.addEventListener('pointermove',e=>{
   cr={x,y,w,h};crPaint();});
 ['pointerup','pointercancel'].forEach(t=>crWrap.addEventListener(t,()=>{
   crDrag=null;if(cr.w<24||cr.h<24)crFull();}));
-$('crCancel').onclick=closeCrop;$('crReset').onclick=crFull;
+$('crCancel').onclick=closeCrop;$('crReset').onclick=()=>{cr={x:0,y:0,w:crImg.clientWidth,h:crImg.clientHeight};crPaint();};
 async function crOut(){
   const im=crImg,k=im.naturalWidth/im.clientWidth,c=document.createElement('canvas');
   c.width=Math.max(1,Math.round(cr.w*k));c.height=Math.max(1,Math.round(cr.h*k));
