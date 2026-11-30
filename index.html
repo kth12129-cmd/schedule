@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v292">
+<meta name="app-ver" content="v294">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -500,6 +500,10 @@ textarea.memo{flex:1;min-height:0;width:100%;resize:none;background:var(--field)
  padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 .sheet.open{transform:translateY(0)}
 /* 분류 설정: 화면 전체가 아니라 가운데 작은 창으로 */
+.tsd3{margin:0 0 14px}.tsd3 .tsd3h{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;padding:0 0 5px;border-bottom:1.5px solid var(--line);font-size:13px}
+.tsd3 .tsd3h b{font-weight:700;color:var(--ink-2)}.tsd3 .tsd3h span{color:var(--ink-3);font-size:12px}
+.tsd3.cur .tsd3h{border-bottom-color:var(--ink,#1d2330)}.tsd3.cur .tsd3h b{color:var(--ink,#1d2330);font-size:14.5px}
+.tsd3:not(.cur){opacity:.82}
 #catSheet{inset:auto;top:50%;left:50%;width:min(600px,94vw);height:min(82vh,760px);padding-top:0;padding-bottom:12px;
  border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 60px rgba(0,0,0,.28);transform:translate(-50%,calc(-50% + 110vh));z-index:61}
 #catSheet.open{transform:translate(-50%,-50%)}
@@ -6604,7 +6608,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='알림 설정을 새로 만들었어요. 알림 시간을 시간·분 다이얼로 고르고, 진동을 1회·2회·연속·무음에서 고르고, 5분마다 반복할 수 있어요. 팀원에게 보낼 때는 받을 팀원을 직접 골라요. 반복 알림은 알림을 누르면 멈춰요.';
+const RELNOTE='팀 업무 현황 창 탭이 당일 일정 → 달력 → 시간표 → 메모 순으로 바뀌고, 당일 일정에 전일·명일이 함께 나와요. 시간표에는 시간이 정해진 일정만 보여요. 알림 설정도 새로 바뀌었어요(시간·분 다이얼, 진동 선택, 5분마다 반복).';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9545,12 +9549,19 @@ const tsMeId=()=>session&&session.user&&session.user.id;
 const tsIsGrp=()=>TS2.gid!=='team';
 const tsMembers=()=>tsIsGrp()?(TS2.gmem[TS2.gid]||[]):(tmMembers||[]);
 const tsSrc=()=>tsIsGrp()?TS2.gitems:(teamItems||[]);
-const tsNameOf=uid=>{const m=tsMembers().find(x=>x.user_id===uid)||(tmMembers||[]).find(x=>x.user_id===uid);return m?(m.name||'이름 없음'):'팀원';};
+/* 이름 찾기: 팀 구성원 → 조직도 가입자 → 일정에 적힌 작성자 이름 순. 끝까지 못 찾을 때만 '팀원' */
+const tsNameOf=(uid,o)=>{const m=tsMembers().find(x=>x.user_id===uid)||(tmMembers||[]).find(x=>x.user_id===uid);
+  if(m&&m.name)return m.name;
+  try{const p=orgD&&orgD.people&&orgD.people.find(x=>x.user_id===uid);if(p&&p.name)return p.name;}catch(_){}
+  if(o&&(o.owner_name||o.owner_label))return o.owner_name||o.owner_label;
+  try{const x=[...(otherItems||[]),...(teamItems||[]),...(TS2.gitems||[])].find(z=>z.owner===uid&&(z.owner_name||z.owner_label));if(x)return x.owner_name||x.owner_label;}catch(_){}
+  try{const s=(inShares||[]).find(z=>z.owner_id===uid&&z.owner_name);if(s)return s.owner_name;}catch(_){}
+  return m?'이름 없음':'팀원';};
 const tsTid=()=>tsIsGrp()?TS2.gid:(team&&team.id);
 const tsOn=(o,k)=>o.date===k||(o.endDate&&o.date<=k&&k<=o.endDate);
 function tsTeam(k){
   const me=tsMeId(),L=[];
-  tsSrc().forEach(o=>{if(tsOn(o,k))L.push({uid:o.owner,who:tsNameOf(o.owner),time:o.time||'',end:o.endTime||'',title:o.title||'',done:!!o.done,span:!!o.endDate&&o.endDate>o.date});});
+  tsSrc().forEach(o=>{if(tsOn(o,k))L.push({uid:o.owner,who:tsNameOf(o.owner,o),time:o.time||'',end:o.endTime||'',title:o.title||'',done:!!o.done,span:!!o.endDate&&o.endDate>o.date});});
   const iAm=!tsIsGrp()||(TS2.gmem[TS2.gid]||[]).some(m=>m.user_id===me);
   store.items.forEach(i=>{if(iAm&&!i.wk&&isShared(i)&&shVis(shTo(i),tsIsGrp()?TS2.gid:'team')&&tsOn(i,k))L.push({uid:me,who:tsNameOf(me)||'나',mine:true,time:i.time||'',end:i.endTime||'',title:i.title,done:!!i.done,span:!!i.endDate&&i.endDate>i.date});});
   return L.sort((a,b)=>(a.time||'99:99')<(b.time||'99:99')?-1:(a.time||'99:99')>(b.time||'99:99')?1:a.who<b.who?-1:1);}
@@ -9594,16 +9605,21 @@ function tsTable(k){
     const g=[];arr.forEach(x=>{const k=x.who||'';let o=g.find(y=>y.k===k);if(!o)g.push(o={k,l:[]});o.l.push(x);});
     return g.map(o=>`<div class="tsug${cls||''}">${o.k?`<b class="tsw">${esc(o.k)}</b>`:''}${o.l.map((x,n)=>`<div class="tsu${cls||''}"><i>${n+1}</i><span>${esc(x.title)}</span></div>`).join('')}</div>`).join('');};
   const pT=plain.filter(x=>!x.mine||!TS2.ovMe),pM=TS2.ovMe?mine.filter(x=>!x.time):[];
-  const chips=(pT.length||pM.length)?`<div class="tsun${TS2.ovMe?' two':''}"><div><em>시간 미정 · 팀</em>${un(pT)}</div>${TS2.ovMe?`<div><em>시간 미정 · 내 일정</em>${un(pM,' pv')}</div>`:''}</div>`:'';
+  const chips='';/* 시간표에는 시간이 정해진 일정만 표시 (시간 미정 일정은 '당일 일정' 탭에서 확인) */
   const vac=TS2.ovVac?tsVac(k).map(v=>`<span class="tsk vc"><b>${esc(v.name)}</b> ${esc(v.kind)}</span>`).join(''):'';
   const verdict=TS2.ovMe?(T.length?(nCf?`<div class="tsv bad"><b>겹침 ${nCf}건</b><span>내 일정과 시간이 겹치는 팀 일정이 있습니다</span></div>`:`<div class="tsv ok"><b>참석 가능</b><span>내 일정과 겹치는 팀 일정이 없습니다</span></div>`):`<div class="tsv"><b>팀 일정 없음</b><span>이 날 시간이 정해진 팀 일정이 없습니다</span></div>`):'';
   const two=TS2.ovMe;
   return `${verdict}${vac?`<div class="tsk-row">${vac}</div>`:''}${chips}${two?`<div class="tsh2"><span>팀 일정</span><span>내 일정</span></div>`:''}<div class="tsscr" data-st="${Math.round(st*H)}"><div class="tst" style="height:${(E-S)*H+2}px">${rows}<div class="tscols${two?' two':''}"><div class="tsbody">${lay(T)}</div>${two?`<div class="tsbody">${lay(M)}</div>`:''}</div></div></div>`;}
-function tsDay(k){
+/* 당일 일정 탭: 전일 · 당일 · 명일을 함께 표시 */
+function tsDay3(k){
+  const fm=x=>{const d=fromYmd(x);return `${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})`;};
+  const sec=(x,lab,cur)=>`<section class="tsd3${cur?' cur':''}"><h4 class="tsd3h"><b>${lab}</b><span>${fm(x)}</span></h4>${tsDay(x,!cur)}</section>`;
+  return sec(addDays(k,-1),'전일',false)+sec(k,'당일 일정',true)+sec(addDays(k,1),'명일',false);}
+function tsDay(k,lite){
   const tl=tsTeam(k),by={};tl.forEach(x=>(by[x.uid]=by[x.uid]||{who:x.who,uid:x.uid,rows:[]}).rows.push(x));
   let h=Object.values(by).map(g=>`<div class="tsp"><div class="tsph"><i style="background:${ownerCol(g.uid)}"></i><b>${esc(g.who)}</b><em>${g.rows.length}건</em></div>${g.rows.map(x=>`<div class="tspr${x.done?' dn':''}"><span>${x.time?x.time+(x.end?'~'+x.end:''):'종일'}</span><span>${esc(x.title)}</span></div>`).join('')}</div>`).join('')||'<div class="an2e">이 날 공개된 팀 일정이 없습니다.</div>';
   if(TS2.ovVac){const v=tsVac(k);if(v.length)h+=`<div class="tsp"><div class="tsph"><i style="background:#d9822b"></i><b>휴가 · 외근</b><em>${v.length}명</em></div>${v.map(x=>`<div class="tspr"><span>${esc(x.kind)}</span><span>${esc(x.name)}</span></div>`).join('')}</div>`;}
-  if(TS2.ovMe){const my=tsMineAll(k),ov=[];
+  if(TS2.ovMe&&!lite){const my=tsMineAll(k),ov=[];
     tl.filter(x=>x.time&&!x.mine).forEach(t=>{const a=toMin(t.time),b=t.end&&toMin(t.end)>a?toMin(t.end):a+60;
       my.filter(i=>i.time).forEach(i=>{const c=toMin(i.time),d=i.endTime&&toMin(i.endTime)>c?toMin(i.endTime):c+60;if(a<d&&c<b)ov.push(`${t.time} ${esc(t.who)} ${esc(t.title)} ↔ 내 ${i.time} ${esc(i.title)}`);});});
     h+=`<div class="tsp me"><div class="tsph"><i style="background:#6b7280"></i><b>내 일정과 비교</b><em>내 일정 ${my.length}건</em></div>${ov.length?ov.slice(0,4).map(x=>`<div class="tspr"><span>겹침</span><span>${x}</span></div>`).join(''):`<div class="tspr"><span>확인</span><span>${my.length?'시간이 겹치는 팀 일정이 없습니다.':'이 날 내 일정이 없습니다.'}</span></div>`}</div>`;}
@@ -9653,17 +9669,17 @@ function tsRender(){
     ${TS2.form==='join'?`<div class="tsgf"><input id="tsGcode" maxlength="12" placeholder="초대 코드 6자리" autocomplete="off"><button id="tsGjoin">참여</button></div>`:''}
     ${g0?`<div class="tsgi"><span>구성원 ${(TS2.gmem[g0.id]||[]).length}명 · ${(TS2.gmem[g0.id]||[]).map(m=>esc(m.name||'이름 없음')).join(', ')}</span><span class="cd">초대 코드 <b>${esc(g0.code)}</b></span><button data-tsg="__send" class="sd">코드 보내기</button><button data-tsg="__leave">나가기</button></div>`:''}${g0&&TS2.send?tsSendHtml(g0):''}${(TS2.inv||[]).map(v=>`<div class="tsiv"><span><b>${esc(v.from_name||'팀원')}</b>님이 <b>${esc(v.group_name)}</b> 그룹에 초대했습니다</span><button data-tsiv="${v.id}" data-y="1">참여</button><button data-tsiv="${v.id}" data-y="0" class="no">거절</button></div>`).join('')}`;
   const tog=`<div class="tsov"><span>함께 보기</span><button data-tso="me" class="${TS2.ovMe?'on':''}">내 일정</button><button data-tso="vac" class="${TS2.ovVac?'on':''}">휴가 일정</button></div>`;
-  el.innerHTML=gbar+`<div class="tstabs">${['시간표','달력','당일','메모'].map((t,i)=>`<button data-tspg="${i}" class="${TS2.pg===i?'on':''}">${t}</button>`).join('')}</div>
+  el.innerHTML=gbar+`<div class="tstabs">${['당일 일정','달력','시간표','메모'].map((t,i)=>`<button data-tspg="${i}" class="${TS2.pg===i?'on':''}">${t}</button>`).join('')}</div>
     ${TS2.pg===1?`<div class="tsctl"><div class="tsnav"><button data-tsn="-1">‹</button><span>${y}년 ${m+1}월</span><button data-tsn="1">›</button><button data-tsn="0" class="tb">오늘</button></div>${tog}</div>`
      :`<div class="tsctl"><div class="tsnav"><button data-tsdn="-1">‹</button><span>${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})</span><button data-tsdn="1">›</button><button data-tsdn="0" class="tb">오늘</button></div>${tog}</div>`}
     <div class="tsvp" id="tsVp"><div class="tstrack" style="transform:translateX(${-25*TS2.pg}%)">
-     <div class="tspg ${TS2.pg===0?'on':''}"><div class="card an2c" id="tsTable">${tsTable(TS2.day)}</div></div>
-     <div class="tspg ${TS2.pg===1?'on':''}"><div class="tscal card">${tsCal()}<div class="mono"><span>건수 = 공개된 팀 일정</span><span>점 = 기록한 사람</span><span>날짜를 누르면 그 날 시간표로 이동합니다</span></div></div></div>
-     <div class="tspg ${TS2.pg===2?'on':''}"><div class="card an2c" id="tsDay">${tsDay(TS2.day)}</div></div>
+     <div class="tspg ${TS2.pg===0?'on':''}"><div class="card an2c" id="tsDay">${tsDay3(TS2.day)}</div></div>
+     <div class="tspg ${TS2.pg===1?'on':''}"><div class="tscal card">${tsCal()}<div class="mono"><span>건수 = 공개된 팀 일정</span><span>점 = 기록한 사람</span><span>날짜를 누르면 그 날 당일 일정으로 이동합니다</span></div></div></div>
+     <div class="tspg ${TS2.pg===2?'on':''}"><div class="card an2c" id="tsTable">${tsTable(TS2.day)}</div></div>
      <div class="tspg ${TS2.pg===3?'on':''}"><div class="card an2c" id="tsMemo">${hasTeam?tsMemoHtml():'<div class="an2e">팀에 참여하면 메모를 남길 수 있습니다.</div>'}</div></div>
     </div></div>`;tsScr();}
 function tsScr(){document.querySelectorAll('.tsscr').forEach(e=>{e.scrollTop=window._tsKeep!=null?window._tsKeep:(+e.dataset.st||0);});window._tsKeep=null;try{tsFit();}catch(_){}}
-function tsFit(){const sh=$('tsSheet');if(!sh)return;sh.classList.toggle('pg0',TS2.pg===0);
+function tsFit(){const sh=$('tsSheet');if(!sh)return;sh.classList.toggle('pg0',TS2.pg===2);
   const sc=sh.querySelector('#tsTable .tsscr');if(!sc||!sh.classList.contains('open'))return;
   sc.style.maxHeight='none';const r=sc.getBoundingClientRect();if(r.top<=0)return;
   sc.style.maxHeight=Math.max(240,Math.floor(innerHeight-r.top-18))+'px';}
@@ -9816,7 +9832,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v293';
+const APPVER=/*ver*/'v294';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
