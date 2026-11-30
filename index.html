@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v294">
+<meta name="app-ver" content="v295">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -500,6 +500,16 @@ textarea.memo{flex:1;min-height:0;width:100%;resize:none;background:var(--field)
  padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 .sheet.open{transform:translateY(0)}
 /* 분류 설정: 화면 전체가 아니라 가운데 작은 창으로 */
+.capmo{margin:8px 0 12px}.capmoh{font-size:13px;font-weight:700;margin:0 0 5px}
+.capgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;font-size:11px}
+.capgrid .cch{font-style:normal;text-align:center;color:var(--ink-3);padding:2px 0}
+.ccd{min-height:54px;border:1px solid var(--line);border-radius:6px;padding:2px;background:var(--surface,#fff);overflow:hidden}.ccd.has{border-color:var(--navy,#1d2a6b)}
+.ccn{display:block;font-size:10.5px;color:var(--ink-3)}
+.ccc{display:block;width:100%;margin-top:1px;padding:1px 3px;border:0;border-radius:4px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink);font-size:10.5px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--c);cursor:pointer}
+.ccc:not(.on){opacity:.45;text-decoration:line-through}
+.ccd em{font-style:normal;font-size:10px;color:var(--ink-3)}
+.capbulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;font-size:13px}
+.capbulk select{flex:1;min-width:120px}
 .tsd3{margin:0 0 14px}.tsd3 .tsd3h{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;padding:0 0 5px;border-bottom:1.5px solid var(--line);font-size:13px}
 .tsd3 .tsd3h b{font-weight:700;color:var(--ink-2)}.tsd3 .tsd3h span{color:var(--ink-3);font-size:12px}
 .tsd3.cur .tsd3h{border-bottom-color:var(--ink,#1d2330)}.tsd3.cur .tsd3h b{color:var(--ink,#1d2330);font-size:14.5px}
@@ -5977,6 +5987,9 @@ function wipeLocal(){
   safeSnap('wipe');
   store.items=[];store.memos={};store.memoMeta={};store.memoMt={};store.tomb={};store.cases=[];store.casesMt={};store.caseTomb={};
   store.notified={};store.cats=JSON.parse(JSON.stringify(DEFAULT_CATS));store.catsMt=0;store.owner=null;
+  /* 다른 사람이 이 기기에 로그인해도 이전 사용자의 분류 폴더 트리·설정이 기본값으로 따라가지 않게 함 */
+  store.settings={alertH:20};store.settingsMt=0;
+  try{localStorage.removeItem('cur-cats');localStorage.removeItem('cur-cat');curCats=['__all'];}catch(e){}
   try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 let curCats=(localStorage.getItem('cur-cats')||localStorage.getItem('cur-cat')||'').split(',').filter(Boolean);
 if(!curCats.length)curCats=['__all'];
@@ -6608,7 +6621,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='팀 업무 현황 창 탭이 당일 일정 → 달력 → 시간표 → 메모 순으로 바뀌고, 당일 일정에 전일·명일이 함께 나와요. 시간표에는 시간이 정해진 일정만 보여요. 알림 설정도 새로 바뀌었어요(시간·분 다이얼, 진동 선택, 5분마다 반복).';
+const RELNOTE='캡처 결과가 달력으로도 보이고, 분류를 전체에 한 번에 지정하거나 새 분류를 바로 만들 수 있어요. 다른 사람이 같은 기기에 로그인해도 이전 사람의 분류 폴더 트리가 기본값으로 따라오지 않아요. 팀 업무 현황 창 탭 순서와 알림 설정도 바뀌었어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9832,7 +9845,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v294';
+const APPVER=/*ver*/'v295';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -10870,7 +10883,7 @@ async function buildCaps(data,allowUndated){
   let res=null;
   try{
     const nm=(()=>{try{const u=session&&session.user.id,q=orgD&&orgD.people.find(x=>x.user_id===u);return (store.settings&&store.settings.name)||(q&&q.name)||'';}catch(_){return '';}})();
-    const call=SB.functions.invoke('cap-ai',{body:{text:clean,today:sel||ymd(new Date()),name:nm,sites:'가마지천, 산포처리구역, 중곡-1 소구역, 일산수질복원센터, 주촌선천2초등학교, 운정3고, 용인 정수장'}});
+    const call=SB.functions.invoke('cap-ai',{body:{text:clean,today:sel||ymd(new Date()),name:nm,sites:capSites()}});
     res=await Promise.race([call,new Promise(r=>setTimeout(()=>r({data:null,error:'timeout'}),14000))]);
   }catch(_){res=null;}
   try{capSay('');}catch(_){}
@@ -10915,8 +10928,17 @@ function renderCaps(){
   if(!capCands.length){
     box.innerHTML=(capNone?'<div class="caphead"><b>읽을 수 있는 일정이 없어요</b></div>':'')+'<div class="caphead2" style="justify-content:center;padding:14px 0"><button id="capAgain">다시 캡처</button></div>';
     $('capBar').style.display='none';return;}
-  const opts=c=>store.cats.map(x=>`<option value="${x.id}"${x.id===c?' selected':''}>${esc(x.name)}</option>`).join('');
-  box.innerHTML='<div class="caphead"><b>일정 '+capCands.length+'건을 찾았어요</b></div>'+capCands.map((c,i)=>`<div class="capcard${c.on?' on':''}" data-i="${i}">
+  const opts=c=>store.cats.map(x=>`<option value="${x.id}"${x.id===c?' selected':''}>${esc(x.name)}</option>`).join('')+'<option value="__new">＋ 새 분류 만들기…</option>';
+  /* 달력으로 한눈에: 찾은 일정이 있는 달마다 달력을 그려 날짜 칸에 표시 (칩을 누르면 선택/해제) */
+  const calHtml=(()=>{const by={};capCands.forEach((c,i)=>{if(c.date)(by[c.date]=by[c.date]||[]).push([c,i]);});
+    const months=[...new Set(Object.keys(by).map(d=>d.slice(0,7)))].sort().slice(0,4);if(!months.length)return '';
+    return months.map(ym=>{const y=+ym.slice(0,4),m=+ym.slice(5,7)-1,f=new Date(y,m,1),last=new Date(y,m+1,0).getDate();let g=WD.map(w=>`<i class="cch">${w}</i>`).join('');
+      for(let k=0;k<f.getDay();k++)g+='<i class="ccx0"></i>';
+      for(let d=1;d<=last;d++){const key=ym+'-'+String(d).padStart(2,'0'),L=by[key]||[];
+        g+=`<div class="ccd${L.length?' has':''}"><span class="ccn">${d}</span>${L.slice(0,3).map(([c,i])=>`<button type="button" class="ccc${c.on?' on':''}" data-cc="${i}" style="--c:${cCol(catOf(c.cat))}" title="${esc(c.title)}">${esc(c.title)}</button>`).join('')}${L.length>3?`<em>+${L.length-3}</em>`:''}</div>`;}
+      return `<div class="capmo"><div class="capmoh">${y}년 ${m+1}월</div><div class="capgrid">${g}</div></div>`;}).join('');})();
+  const bulk=`<div class="capbulk"><span>분류 한 번에 지정</span><select id="capBulk"><option value="">분류 선택…</option>${store.cats.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}<option value="__new">＋ 새 분류 만들기…</option></select><button type="button" id="capBulkGo">전체에 적용</button></div>`;
+  box.innerHTML='<div class="caphead"><b>일정 '+capCands.length+'건을 찾았어요</b></div>'+calHtml+bulk+capCands.map((c,i)=>`<div class="capcard${c.on?' on':''}" data-i="${i}">
     <input type="checkbox" class="cc" data-f="on"${c.on?' checked':''}>
     <div class="cb">
       <div class="ctr"><input type="text" data-f="title" value="${esc(c.title)}"><button type="button" class="ccdel" data-del="1" aria-label="이 일정 목록에서 빼기" title="목록에서 빼기">×</button></div>
@@ -10935,7 +10957,17 @@ function renderCaps(){
 }
 function capReset(){capNone=false;calSt=null;const cp=$('calPhoto');if(cp){cp.style.display='none';cp.innerHTML='';}try{snipStop();}catch(_){}capCands=[];capLast=null;capSkipped=0;$('capList').innerHTML='';$('capBar').style.display='none';
   $('capCard').style.display='';capSay('');}
+/* 캡처에서 새 분류 만들기: 이름을 받아 내 분류에 추가하고 그 id를 돌려줌 */
+function capNewCat(){
+  const nm=(prompt('새 분류 이름을 입력하세요')||'').trim();if(!nm)return null;
+  const ex=store.cats.find(c=>c.name===nm);if(ex)return ex.id;
+  const c={id:'c'+Date.now().toString(36),name:nm,color:nextColor()};store.cats.push(c);store.catsMt=NOW();save();try{paintCatBtn();}catch(_){}
+  toastMsg(`'${nm}' 분류를 만들었어요`);return c.id;}
 $('capList').addEventListener('click',e=>{
+  const cc=e.target.closest&&e.target.closest('[data-cc]');
+  if(cc){const c=capCands[+cc.dataset.cc];if(c){c.on=!c.on;renderCaps();}return;}
+  if(e.target.id==='capBulkGo'){const v=$('capBulk').value;if(!v){toastMsg('적용할 분류를 먼저 고르세요');return;}
+    capCands.forEach(c=>{c.cat=v;c.cats=[];});renderCaps();toastMsg('모든 일정에 같은 분류를 지정했어요');return;}
   const dl=e.target.closest&&e.target.closest('[data-del]');
   if(dl){const i=+dl.closest('[data-i]').dataset.i;capCands.splice(i,1);renderCaps();return;}
   if(e.target.id==='capAgain')capAgainGo();
@@ -10944,7 +10976,7 @@ $('capList').addEventListener('click',e=>{
   else if(e.target.id==='capTxtBtn')txtOpen(null,capShown);});
 $('capList').addEventListener('input',e=>{
   const card=e.target.closest('[data-i]');if(!card)return;
-  const c=capCands[+card.dataset.i],f=e.target.dataset.f;if(!c||!f)return;
+  const c=capCands[+card.dataset.i],f=e.target.dataset.f;if(!c||!f||(f==='cat'&&e.target.value==='__new'))return;
   if(f==='on'||f==='pri')c[f]=e.target.checked;else c[f]=e.target.value;
   if(f==='on'){card.classList.toggle('on',c.on);
     const n=capCands.filter(x=>x.on).length;
@@ -10952,7 +10984,10 @@ $('capList').addEventListener('input',e=>{
     $('capAll').textContent=n===capCands.length?'전체 해제':'전체 선택';}
 });
 $('capList').addEventListener('change',e=>{
-  const card=e.target.closest('[data-i]');if(!card)return;
+  if(e.target.id==='capBulk'&&e.target.value==='__new'){const id=capNewCat();renderCaps();if(id){const s=$('capBulk');if(s)s.value=id;}return;}
+  const card=e.target.closest('[data-i]');if(card&&e.target.dataset.f==='cat'&&e.target.value==='__new'){
+    const c=capCands[+card.dataset.i],id=capNewCat();if(c&&id){c.cat=id;c.cats=[];}renderCaps();return;}
+  if(!card)return;
   const c=capCands[+card.dataset.i],f=e.target.dataset.f;if(!c||!f)return;
   if(f==='on'||f==='pri')c[f]=e.target.checked;else c[f]=e.target.value;});
 $('capAgain2').onclick=()=>capAgainGo();
@@ -10984,7 +11019,8 @@ function capRemPaint(){
     <div class="rml">몇 시간 몇 분 전에 알릴까요</div>${rmDial(capRemMin,false)}
     <div class="rmact"><button data-crm="x">안 함</button><button data-crm="ok" class="go">알림 등록</button></div></div>`;rmDialInit();}
 /* ── AI 이미지 인식: 캡처 이미지를 Claude가 직접 읽음 (꺼짐·실패·달력 사진이면 아래 기존 글자 인식 방식으로) ── */
-const CAP_SITES='가마지천, 산포처리구역, 중곡-1 소구역, 일산수질복원센터, 주촌선천2초등학교, 운정3고, 용인 정수장';
+/* AI에 알려 줄 '내 담당 현장': 내가 만든 분류 이름에서 가져옴 (다른 사람의 현장 이름이 기본으로 들어가지 않게) */
+const capSites=()=>{try{return store.cats.map(c=>c.name).filter(n=>n&&!/^(회사 업무|개인|학습|기타)$/.test(n)).join(', ').slice(0,200);}catch(_){return '';}};
 const capUserName=()=>{try{const u=session&&session.user.id,q=orgD&&orgD.people.find(x=>x.user_id===u);return (store.settings&&store.settings.name)||(q&&q.name)||'';}catch(_){return '';}};
 /* AI 안내창: 짧은 두 열 표 + 한글 버튼 (기본 confirm 대체). 켜기=true, 안 함=false, 바깥을 누르면 null */
 function capAiAsk(){return new Promise(res=>{
@@ -11019,7 +11055,7 @@ async function capAiImage(file){
   const b64=await capImgB64(file);if(!b64)return null;
   capSay('AI가 이미지를 읽는 중…');
   let res=null;
-  try{const call=SB.functions.invoke('cap-ai',{body:{mode:'image',image:{type:'image/jpeg',data:b64},today:(typeof sel!=='undefined'&&sel)||ymd(new Date()),name:capUserName(),sites:CAP_SITES}});
+  try{const call=SB.functions.invoke('cap-ai',{body:{mode:'image',image:{type:'image/jpeg',data:b64},today:(typeof sel!=='undefined'&&sel)||ymd(new Date()),name:capUserName(),sites:capSites()}});
     res=await Promise.race([call,new Promise(r=>setTimeout(()=>r({data:null,error:'timeout'}),30000))]);}catch(_){res=null;}
   capSay('');
   return (res&&res.data)||null;}
