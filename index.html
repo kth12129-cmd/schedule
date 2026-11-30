@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v295">
+<meta name="app-ver" content="v272">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3301,6 +3301,16 @@ html.noauth:has(#authSheet.open) .logintop{display:none}
 .ot-r.on .ot-x{color:var(--page);opacity:.85}.ot-r.on .ot-x:hover,.ot-r.on .ot-x:focus{background:rgba(255,255,255,.22);color:var(--page);opacity:1}
 .ot-r:not(.on) .ot-x:hover{color:var(--ink)}
 .osm-to{height:30px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);padding:0 8px;font-size:13px;max-width:150px;min-width:0}
+
+/* v272 조직도 끌어서 순서·위치 바꾸기 */
+.grip{flex:none;width:24px;height:30px;display:inline-grid;place-items:center;padding:0;background:none;color:var(--ink-3);font-size:16px;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:6px}
+.grip:hover{background:var(--field);color:var(--ink)}
+.ot-r .grip{width:20px;height:28px;font-size:14px}.ot-r.on .grip{color:var(--page)}
+.om.dragging{opacity:.6;background:var(--field);box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.ot-r.dzp{outline:2px solid var(--ink);outline-offset:-2px;background:var(--field)}.ot-r.on.dzp .ot-l{color:var(--ink)}
+.og-top{margin:6px 0;padding:8px;border:1.5px dashed var(--line);border-radius:8px;text-align:center;font-size:12.5px;color:var(--ink-3)}.og-top.dzp{border-color:var(--ink);color:var(--ink);background:var(--field)}
+.og-ghost{position:fixed;z-index:9999;pointer-events:none;padding:5px 10px;border-radius:8px;background:var(--ink);color:var(--page);font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
+body.pdrag-on{user-select:none;-webkit-user-select:none}
 </style>
 </head>
 <body>
@@ -6621,7 +6631,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='캡처 결과가 달력으로도 보이고, 분류를 전체에 한 번에 지정하거나 새 분류를 바로 만들 수 있어요. 다른 사람이 같은 기기에 로그인해도 이전 사람의 분류 폴더 트리가 기본값으로 따라오지 않아요. 팀 업무 현황 창 탭 순서와 알림 설정도 바뀌었어요.';
+const RELNOTE='조직도에서 구성원 이름 왼쪽 ⠿ 손잡이를 끌어 순서를 바꿀 수 있어요(저장되어 팀원 모두에게 같은 순서로 보여요). 팀 그룹도 ⠿ 손잡이를 끌어 다른 그룹 아래로 옮기거나 최상위로 뺄 수 있어요(운영자가 아니면 운영자에게 요청이 가요).';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -7441,8 +7451,8 @@ function orgMembersHTML(){
   return orgSmsInfo()+orgHead()+orgGBar()+ppl.map(p=>{
     const m=p.user_id?tmMembers.find(x=>x.user_id===p.user_id):null,abs=m&&tmAbsent(m,TODAY);
     const gx=orgG(),path=gx?((TS2.groups.find(x=>x.id===gx)||{}).name||'그룹'):orgPath(p.unit_id).slice(-3).map(u=>u.name).join(' › ');
-    return `<div class="om"><label class="om-ck"><input type="checkbox" data-ophs="${p.id}"${orgPh.has(p.id)?' checked':''}></label>
-      <div class="om-b"><div class="om-n"><span class="om-tm">${esc(path)}</span><span class="om-av" draggable="true" data-odrag="${p.id}" title="끌어서 그룹에 넣기">${esc(p.name.charAt(0))}</span><i class="om-d${p.user_id?' on':''}" title="${p.user_id?'앱 사용 중':'미가입'}"></i><b>${esc(p.name)}</b><span>${esc(p.title||'')}</span>
+    return `<div class="om" data-pid="${p.id}" data-ld="${p.is_leader?1:0}"><label class="om-ck"><input type="checkbox" data-ophs="${p.id}"${orgPh.has(p.id)?' checked':''}></label>
+      <div class="om-b"><div class="om-n">${(!gx&&!q&&ppl.length>1)?'<button type="button" class="grip" data-grm="'+p.id+'" title="끌어서 순서 바꾸기" aria-label="순서 바꾸기">⠿</button>':''}<span class="om-tm">${esc(path)}</span><span class="om-av" draggable="true" data-odrag="${p.id}" title="끌어서 그룹에 넣기">${esc(p.name.charAt(0))}</span><i class="om-d${p.user_id?' on':''}" title="${p.user_id?'앱 사용 중':'미가입'}"></i><b>${esc(p.name)}</b><span>${esc(p.title||'')}</span>
         ${p.is_leader?'<em class="tmb lead">팀장</em>':''}${p.user_id===me?'<em class="tmb">나</em>':''}${abs?`<em class="tmb st-${m.status}">${esc(tmLabel(m))}</em>`:''}${p.name_ok?'<em class="om-ok" title="본인이 이름을 확인함 · 다른 사람은 바꿀 수 없음">✓</em>':(p.user_id&&p.user_id===me?'<button class="om-cf2" data-onc="1" title="이름이 맞으면 눌러 고정하세요">이름 확인</button>':'')}</div></div>
       ${p.user_id?`<span class="om-em" title="가입한 메일">${esc(p.email||'')}</span>`:`<input class="om-ei" type="email" data-emid="${p.id}" value="${esc(p.email||'')}" placeholder="회사 메일 입력" autocomplete="off">`}
       <input class="om-pi" type="tel" inputmode="numeric" data-phid="${p.id}" value="${esc(p.phone?fmtPh(p.phone):'')}" placeholder="연락처 입력" maxlength="13" autocomplete="off">
@@ -7451,7 +7461,7 @@ function orgMembersHTML(){
 }
 let orgSoftT=0;
 async function orgSoft(force){
-  if(!orgD||backend!=='sb'||!SB||!session)return;
+  if(!orgD||backend!=='sb'||!SB||!session||window._orgDrag)return;
   const n=Date.now();if(!force&&n-orgSoftT<4000)return;orgSoftT=n;
   try{const r=await SB.rpc('org_tree');if(!r.data)return;
     if(JSON.stringify(r.data.people)===JSON.stringify(orgD.people)&&JSON.stringify(r.data.units)===JSON.stringify(orgD.units))return;
@@ -7467,6 +7477,7 @@ function orgGTreeHTML(pid,depth){
   return orgGKids(pid).map(g=>{const k=orgGKids(g.id),key='g'+g.id,open=orgOpen.has(key),n=orgGPeople(g.id).length,on=orgG()===g.id;
     return `<div class="ot-n"><div class="ot-r${on?' on':''}" data-gid="${g.id}" style="padding-left:${8+depth*16}px">
       ${orgGSelMode?`<input type="checkbox" class="ot-ck" data-gck="${g.id}"${orgGSel.has(g.id)?' checked':''}>`:''}
+      <button type="button" class="grip" data-gg="${g.id}" title="끌어서 다른 그룹 아래로 옮기기" aria-label="그룹 옮기기">⠿</button>
       <button class="ot-c" data-otg="${key}" ${k.length?'':'disabled'} aria-label="펼치기">${k.length?(open?'▾':'▸'):''}</button>
       <button class="ot-l" data-tsg="${g.id}"><span>${esc(g.name)}</span>${n?`<i>${n}</i>`:''}</button>
       <button class="ot-x" data-gmenu="${g.id}" aria-label="더보기" title="수정·삭제">⋯</button></div>${k.length&&open?orgGTreeHTML(g.id,depth+1):''}</div>`;}).join('');}
@@ -7556,7 +7567,7 @@ document.addEventListener('mousedown',e=>{if(orgMenuEl&&!e.target.closest('.gmen
 document.addEventListener('keydown',e=>{if(e.key==='Escape')orgGMenuClose();});
 document.addEventListener('contextmenu',e=>{const r=e.target.closest&&e.target.closest('#tmBody .ot-r[data-gid],#tmBody .ot-r[data-uid]');if(!r)return;e.preventDefault();r.dataset.gid?orgGMenuOpen(r.dataset.gid,e.clientX,e.clientY):orgUMenuOpen(+r.dataset.uid,e.clientX,e.clientY);});
 {let lp=null,lx=0,ly=0;
- document.addEventListener('touchstart',e=>{const r=e.target.closest&&e.target.closest('#tmBody .ot-r[data-gid],#tmBody .ot-r[data-uid]');if(!r)return;const t=e.touches[0];lx=t.clientX;ly=t.clientY;
+ document.addEventListener('touchstart',e=>{const r=e.target.closest&&e.target.closest('#tmBody .ot-r[data-gid],#tmBody .ot-r[data-uid]');if(!r||e.target.closest('.grip'))return;const t=e.touches[0];lx=t.clientX;ly=t.clientY;
    lp=setTimeout(()=>{lp=null;window._lpAt=Date.now();try{navigator.vibrate&&navigator.vibrate(15);}catch(_){}r.dataset.gid?orgGMenuOpen(r.dataset.gid,lx,ly):orgUMenuOpen(+r.dataset.uid,lx,ly);},550);},{passive:true});
  const cx=()=>{if(lp){clearTimeout(lp);lp=null;}};
  document.addEventListener('touchmove',e=>{const t=e.touches[0];if(lp&&(Math.abs(t.clientX-lx)>10||Math.abs(t.clientY-ly)>10))cx();},{passive:true});
@@ -9784,6 +9795,62 @@ document.addEventListener('dragover',e=>{const g=e.target.closest&&e.target.clos
   document.querySelectorAll('.ot-root .dz').forEach(x=>x!==g&&x.classList.remove('dz'));g.classList.add('dz');});
 document.addEventListener('drop',e=>{const g=e.target.closest&&e.target.closest('.ot-root [data-tsg]');if(!g||!orgDragKeys.length)return;e.preventDefault();
   const k=orgDragKeys;orgDragKeys=[];g.classList.remove('dz');orgToGroup(k,g.dataset.tsg,!e.altKey&&!e.ctrlKey);});
+
+/* v272 조직도 끌어서 바꾸기 (마우스·터치 공통): 구성원 순서 / 그룹 상위 옮기기 */
+(function(){
+  let D=null;
+  const rowAt=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.closest?e:null;};
+  document.addEventListener('pointerdown',e=>{
+    const g1=e.target.closest&&e.target.closest('.grip[data-grm]'),g2=e.target.closest&&e.target.closest('.grip[data-gg]');
+    if(!g1&&!g2)return;if(e.button!==undefined&&e.button>0)return;
+    e.preventDefault();
+    if(g1){const row=g1.closest('.om');D={k:'m',row,h:g1,moved:false,id:e.pointerId};row.classList.add('dragging');}
+    else{const gid=g2.dataset.gg,g=(TS2.groups||[]).find(x=>x.id===gid);if(!g)return;
+      D={k:'g',gid,h:g2,tgt:undefined,moved:false,id:e.pointerId,ex:new Set([gid,...orgGDesc(gid)])};
+      const gh=document.createElement('div');gh.className='og-ghost';gh.textContent=g.name;document.body.appendChild(gh);D.gh=gh;
+      const root=document.querySelector('.ot-root');if(root){const t=document.createElement('div');t.className='og-top';t.textContent='여기에 놓으면 최상위로';root.append(t);D.top=t;}}
+    window._orgDrag=true;document.body.classList.add('pdrag-on');
+    try{g1&&g1.setPointerCapture(e.pointerId);g2&&g2.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  document.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;D.moved=true;e.preventDefault();
+    if(D.k==='m'){const el=rowAt(e.clientX,e.clientY),row=el&&el.closest('.om[data-pid]');
+      if(row&&row!==D.row&&row.dataset.ld===D.row.dataset.ld){const r=row.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;
+        let ref=after?row.nextElementSibling:row;if(after&&ref&&ref.classList.contains('om-ed'))ref=ref.nextElementSibling;
+        const moveEd=D.row.nextElementSibling&&D.row.nextElementSibling.classList.contains('om-ed')?D.row.nextElementSibling:null;
+        if(ref!==D.row)row.parentNode.insertBefore(D.row,ref);if(moveEd)D.row.after(moveEd);}
+      const bx=document.querySelector('.org-list');if(bx){const br=bx.getBoundingClientRect();if(e.clientY>innerHeight-50)scrollBy(0,12);else if(e.clientY<60)scrollBy(0,-12);}}
+    else{D.gh.style.left=(e.clientX+12)+'px';D.gh.style.top=(e.clientY+8)+'px';
+      document.querySelectorAll('.dzp').forEach(x=>x.classList.remove('dzp'));D.tgt=undefined;
+      const el=rowAt(e.clientX,e.clientY),r=el&&el.closest('.ot-r[data-gid]'),t=el&&el.closest('.og-top');
+      if(r&&!D.ex.has(r.dataset.gid)){r.classList.add('dzp');D.tgt=r.dataset.gid;}else if(t){t.classList.add('dzp');D.tgt=null;}}
+  },{passive:false});
+  const end=async e=>{if(!D||(e&&e.pointerId!==undefined&&e.pointerId!==D.id))return;const d=D;D=null;
+    document.body.classList.remove('pdrag-on');document.querySelectorAll('.dzp').forEach(x=>x.classList.remove('dzp'));
+    try{d.h.releasePointerCapture(d.id);}catch(_){}
+    if(d.gh)d.gh.remove();if(d.top)d.top.remove();
+    const done=()=>{setTimeout(()=>{window._orgDrag=false;},300);};
+    if(d.k==='m'){d.row.classList.remove('dragging');
+      if(!d.moved||!(e&&e.type==='pointerup')){window._orgDrag=false;orgRender();return;}
+      const ids=[...document.querySelectorAll('.org-list .om[data-pid]')].map(x=>+x.dataset.pid);
+      try{const r=await SB.rpc('org_member_reorder',{p_ids:ids});if(r.error)throw r.error;
+        const pos=new Map(ids.map((v,i)=>[v,i]));const vis=orgD.people.filter(p=>pos.has(p.id)).sort((a,b)=>pos.get(a.id)-pos.get(b.id));
+        let k=0;orgD.people=orgD.people.map(p=>pos.has(p.id)?vis[k++]:p);toastMsg('순서를 저장했어요');}
+      catch(err){toastMsg('순서를 저장하지 못했어요: '+String((err&&err.message)||err).replace(/^.*?:\s*/,''));await orgLoad();}
+      window._orgDrag=false;orgRender();return;}
+    // group
+    if(!d.moved||d.tgt===undefined||!(e&&e.type==='pointerup')){window._orgDrag=false;return;}
+    const g=TS2.groups.find(x=>x.id===d.gid);if(!g){window._orgDrag=false;return;}
+    if((g.parent_id||null)===d.tgt){window._orgDrag=false;return;}
+    const pn=d.tgt?((TS2.groups.find(x=>x.id===d.tgt)||{}).name||''):'최상위';
+    try{
+      if(orgAdmin){const r=await SB.rpc('group_edit',{p_gid:g.id,p_name:g.name,p_parent:d.tgt});if(r.error)throw r.error;
+        if(d.tgt)orgOpen.add('g'+d.tgt);await tsLoadGroups();toastMsg(`'${g.name}'을(를) ${d.tgt?`'${pn}' 아래로`:'최상위로'} 옮겼어요`);}
+      else{if(!confirm(`'${g.name}'을(를) '${pn}' ${d.tgt?'아래':''}로 옮기는 것을 운영자에게 요청할까요?`)){window._orgDrag=false;return;}
+        const r=await SB.rpc('group_request',{p_kind:'edit',p_gid:g.id,p_name:g.name,p_parent:d.tgt,p_my_name:tsNameOf(tsMeId())});if(r.error)throw r.error;toastMsg('운영자에게 요청했어요. 승인되면 바뀌어요');}
+    }catch(err){toastMsg(String((err&&err.message)||'옮기지 못했어요').replace(/^.*?:\s*/,''));}
+    window._orgDrag=false;orgRender();};
+  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+})();
 $('ts').addEventListener('input',e=>{if(e.target.id==='tsSq'&&TS2.send){TS2.send.q=e.target.value;const p=e.target.selectionStart;const g=TS2.groups.find(x=>x.id===TS2.gid);const box=document.querySelector('.tsgs-list');if(box&&g){const L=tsSendList(g);box.innerHTML=L.length?L.map(p=>`<label class="tsgs-r"><input type="checkbox" data-tssel="${p.user_id}"${TS2.send.sel.has(p.user_id)?' checked':''}><span class="nm">${esc(p.name)}</span><span class="tt">${esc(p.title||'')}</span></label>`).join(''):'<div class="an2e">검색 결과가 없습니다.</div>';}}});
 $('ts').addEventListener('change',e=>{const c=e.target.closest('[data-tssel]');if(!c||!TS2.send)return;c.checked?TS2.send.sel.add(c.dataset.tssel):TS2.send.sel.delete(c.dataset.tssel);
   const g=TS2.groups.find(x=>x.id===TS2.gid);document.querySelectorAll('[data-tssend="app"],[data-tssend="mail"]').forEach(b=>{b.disabled=!TS2.send.sel.size;});const a=document.querySelector('[data-tssend="app"]');if(a)a.textContent=`선택한 ${TS2.send.sel.size}명에게 초대 보내기`;});
@@ -9845,7 +9912,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v295';
+const APPVER=/*ver*/'v272';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
