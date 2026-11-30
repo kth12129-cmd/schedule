@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v291">
+<meta name="app-ver" content="v292">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -2215,6 +2215,7 @@ html .cal-pane,html .rightcol{transition:opacity .14s ease}html.lay-sw .cal-pane
 .rmno{margin-top:10px;font-size:12px;color:var(--ink-2);line-height:1.5}
 .rmact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 .rmact button{height:40px;border-radius:10px;border:1px solid var(--line);font-weight:650}.rmact .go{background:var(--navy);border-color:var(--navy);color:#fff}
+.aikv{display:grid;grid-template-columns:44px 1fr;gap:8px 10px;margin:10px 0 4px;font-size:14px;line-height:1.4;align-items:baseline}.aikv b{color:var(--ink-3);font-size:12px;font-weight:650}
 
 .list{column-count:auto;column-width:330px}
 @media(max-width:660px){.list{column-count:1!important;column-width:auto}}
@@ -6553,7 +6554,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='팀에 공개한 일정에는 메모가 함께 공유되지 않아요. 지워진 분류를 쓰던 일정은 "기타" 분류로 모아 보여 주고, 분류를 추가해도 바뀌지 않아요. 폰에서도 범례 줄을 옆으로 밀면 "휴가ㆍ외근 ↗", "팀 일정 ↗"가 보여요. 캡처 자르기 창은 처음부터 범위 틀이 떠 있고, 테두리 점으로 위·아래·좌·우만 조절해요. 캡처: 사진을 고르면 AI가 바로 읽어요. 달력 사진은 날짜별 일정이 채워진 달력으로, 메일·공지는 일정 목록으로 보여 주고, 읽을 일정이 없을 때만 "다시 캡처"가 나와요. "팀 일정"을 켜면 "개인 일정"을 꺼 두어도 내가 공개한 일정은 달력에 보이고, 팀 일정을 보는 동안은 날짜 메모가 미리보기에 나오지 않아요. [운영자] 조직도 화면 아래 "사용 허용 관리"에서 전체 조직의 사람별 앱 사용 허용을 켜고 끌 수 있어요. 휴가·외근은 달력 칸에 "휴가 2 · 외근 1"처럼 요약되고, 날짜를 누르면 오른쪽에 종류별 목록과 시간별 막대로 보여요. 11월 이전 기록도 모두 표시돼요. "팀 일정"을 켜면 팀원이 공개한 일정이 달력에 함께 보이고, 옆의 "팀 일정 ↗"로 팀 현황 창을 따로 열 수 있어요. 현황 탭은 선택한 날짜의 주로 바뀌어요.';
+const RELNOTE='캡처 AI 안내창을 짧은 표와 "안 함 / 켜기" 버튼으로 줄였어요. 팀에 공개한 일정에는 메모가 함께 공유되지 않아요. 지워진 분류를 쓰던 일정은 "기타" 분류로 모아 보여 주고, 분류를 추가해도 바뀌지 않아요. 폰에서도 범례 줄을 옆으로 밀면 "휴가ㆍ외근 ↗", "팀 일정 ↗"가 보여요. 캡처 자르기 창은 처음부터 범위 틀이 떠 있고, 테두리 점으로 위·아래·좌·우만 조절해요. 캡처: 사진을 고르면 AI가 바로 읽어요. 달력 사진은 날짜별 일정이 채워진 달력으로, 메일·공지는 일정 목록으로 보여 주고, 읽을 일정이 없을 때만 "다시 캡처"가 나와요. "팀 일정"을 켜면 "개인 일정"을 꺼 두어도 내가 공개한 일정은 달력에 보이고, 팀 일정을 보는 동안은 날짜 메모가 미리보기에 나오지 않아요. [운영자] 조직도 화면 아래 "사용 허용 관리"에서 전체 조직의 사람별 앱 사용 허용을 켜고 끌 수 있어요. 휴가·외근은 달력 칸에 "휴가 2 · 외근 1"처럼 요약되고, 날짜를 누르면 오른쪽에 종류별 목록과 시간별 막대로 보여요. 11월 이전 기록도 모두 표시돼요. "팀 일정"을 켜면 팀원이 공개한 일정이 달력에 함께 보이고, 옆의 "팀 일정 ↗"로 팀 현황 창을 따로 열 수 있어요. 현황 탭은 선택한 날짜의 주로 바뀌어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9765,7 +9766,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v291';
+const APPVER=/*ver*/'v292';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -10362,7 +10363,7 @@ $('setAn').onclick=()=>{closeFind();$('analyBtn').click();};
 $('catSetBtn').onclick=()=>{closeFind();renderCats();$('catSheet').classList.add('open');};
 (function(){const b=$('capAiBtn');if(!b)return;const paint=()=>{b.textContent=capAiPref()==='1'?'켬':'끔';};paint();
   b.onclick=()=>{if(capAiPref()==='1'){capAiSet('0');toastMsg('캡처는 기본 글자 인식으로 읽어요');}
-    else if(confirm('캡처 이미지를 AI(Claude)에 보내 일정을 읽습니다.\n화면 전체가 AI 서버로 전송되니, 비밀번호·계정이 보이는 화면은 쓰지 마세요.\n\n켤까요?')){capAiSet('1');toastMsg('캡처를 AI가 이미지로 직접 읽어요');}
+    else{capAiAsk().then(a=>{if(a){capAiSet('1');toastMsg('캡처를 AI가 이미지로 직접 읽어요');}paint();});return;}
     paint();};
   const so=document.getElementById('setBtn');if(so)so.addEventListener('click',paint);})();
 let dragId=null;
@@ -10919,6 +10920,18 @@ function capRemPaint(){
 /* ── AI 이미지 인식: 캡처 이미지를 Claude가 직접 읽음 (꺼짐·실패·달력 사진이면 아래 기존 글자 인식 방식으로) ── */
 const CAP_SITES='가마지천, 산포처리구역, 중곡-1 소구역, 일산수질복원센터, 주촌선천2초등학교, 운정3고, 용인 정수장';
 const capUserName=()=>{try{const u=session&&session.user.id,q=orgD&&orgD.people.find(x=>x.user_id===u);return (store.settings&&store.settings.name)||(q&&q.name)||'';}catch(_){return '';}};
+/* AI 안내창: 짧은 두 열 표 + 한글 버튼 (기본 confirm 대체). 켜기=true, 안 함=false, 바깥을 누르면 null */
+function capAiAsk(){return new Promise(res=>{
+  let d=document.getElementById('capAiDlg');
+  if(!d){d=document.createElement('div');d.id='capAiDlg';d.className='xdlg';d.style.zIndex='9600';document.body.appendChild(d);}
+  d.innerHTML=`<div class="xd-card rmcard" role="dialog" aria-label="AI로 읽기">
+    <div class="rmh"><b>AI로 바로 읽을까요?</b><span>캡처한 이미지를 Claude가 읽어요</span></div>
+    <div class="aikv"><b>장점</b><span>글자 인식보다 정확해요</span><b>전송</b><span>캡처 이미지가 AI 서버로 가요</span><b>주의</b><span>비밀번호·계정 화면은 쓰지 마세요</span></div>
+    <div class="rmno">설정에서 언제든 끌 수 있어요</div>
+    <div class="rmact"><button data-v="0">안 함</button><button data-v="1" class="go">켜기</button></div></div>`;
+  const done=v=>{d.classList.remove('on');d.onclick=null;res(v);};
+  d.onclick=e=>{const b=e.target.closest('[data-v]');if(b)done(b.dataset.v==='1');else if(e.target===d)done(null);};
+  d.classList.add('on');});}
 function capAiPref(){try{return localStorage.getItem('cap-ai-img');}catch(_){return null;}}
 function capAiSet(v){try{localStorage.setItem('cap-ai-img',v);}catch(_){}}
 function capFromItems(items){return items.map(x=>({on:true,raw:x.title,date:x.date,endDate:null,time:x.time||null,endTime:null,pri:false,note:x.note||'',cat:addCats()[0]||store.cats[0].id,cats:[],title:x.title}));}
@@ -10934,8 +10947,8 @@ async function capAiImage(file){
   if(typeof SB==='undefined'||!SB||!session)return null;
   let p=capAiPref();
   if(p===null){
-    p=confirm('캡처 이미지를 AI(Claude)에 보내 일정을 바로 읽을 수 있어요.\n글자 인식보다 정확하지만, 화면 전체가 AI 서버로 전송됩니다.\n비밀번호·계정이 보이는 화면은 쓰지 마세요.\n\n이 기능을 켤까요? (설정에서 언제든 끌 수 있어요)')?'1':'0';
-    capAiSet(p);}
+    const a=await capAiAsk();if(a===null)return null;
+    p=a?'1':'0';capAiSet(p);}
   if(p!=='1')return null;
   const b64=await capImgB64(file);if(!b64)return null;
   capSay('AI가 이미지를 읽는 중…');
