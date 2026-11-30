@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v298">
+<meta name="app-ver" content="v299">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6632,7 +6632,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='조직도 구성원의 메일·연락처 입력칸에서 엔터를 누르면 저장되고 입력칸이 닫혀요(이전에는 입력칸에 그대로 남아 있었어요).';
+const RELNOTE='입력 중에 Esc를 누르면 창이 닫히지 않고 입력만 취소돼요(메일·연락처는 원래 값으로 돌아가고, 구성원 추가·수정 칸은 접혀요). 입력칸에서 나온 뒤 Esc를 한 번 더 누르면 창이 닫혀요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -7785,6 +7785,7 @@ function meetClose(){$('tmMeet').classList.remove('on');clearInterval(tmMeetT);t
 const meetDay=v=>{if(v===0)tmDay=TODAY;else{const d=fromYmd(tmDay);d.setDate(d.getDate()+v);tmDay=ymd(d);}meetRender();};
 $('mtPrev').onclick=()=>meetDay(-1);$('mtNext').onclick=()=>meetDay(1);$('mtToday').onclick=()=>meetDay(0);$('mtClose').onclick=meetClose;
 document.addEventListener('keydown',e=>{if(!$('tmMeet').classList.contains('on'))return;
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){if(e.key==='Escape')e.target.blur();return;}
   if(e.key==='Escape')meetClose();else if(e.key==='ArrowLeft')meetDay(-1);else if(e.key==='ArrowRight')meetDay(1);});
 
 /* ── VOC 의견 게시판 ── */
@@ -8713,6 +8714,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{
   $(b.dataset.close).classList.remove('open');
   if(b.dataset.close==='sheet'){runQuery($('q').value||'');renderMonth();}});
 
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches('[data-emid],[data-phid]'))t.dataset.orig=t.value;});
 /* Esc: 가장 위에 열린 시트(계정·설정·분석 등 전체 화면)를 닫습니다. 팝업·대화상자가 열려 있으면 그쪽이 먼저 닫힙니다 */
 window.addEventListener('keydown',e=>{
   if(e.key!=='Escape'||e.isComposing||e.defaultPrevented)return;
@@ -8723,6 +8725,17 @@ window.addEventListener('keydown',e=>{
   if(document.querySelector('.xdlg.on,.pop.open,.wkpop.open,#brief[style*="block"],body.rc-open'))return;
   const sh=[...document.querySelectorAll('.sheet.open')].pop();
   if(!sh)return;
+  /* 입력 중 Esc: 창을 닫지 않고 입력만 취소(원래 값으로 되돌리고 입력칸에서 빠져나옴). 한 번 더 누르면 창이 닫힘 */
+  {const t=e.target;
+   if(t&&t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea,select')&&sh.contains(t)){
+     const ed=t.closest('.om-ed');
+     if(ed){const c=ed.querySelector('[data-oec]');if(c)c.click();}
+     else{
+       if(t.matches('[data-emid],[data-phid]')&&t.dataset.orig!=null)t.value=t.dataset.orig;
+       const ad=t.closest('details.adv[open]');
+       if(ad){ad.querySelectorAll('input:not([type=checkbox]),textarea').forEach(i=>{i.value=i.defaultValue||'';});ad.open=false;}}
+     try{t.blur();}catch(_){}
+     return;}}
   const b=sh.querySelector('[data-close]');
   if(b)b.click();else sh.classList.remove('open');
   e.preventDefault();e.stopImmediatePropagation();
@@ -9927,7 +9940,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v298';
+const APPVER=/*ver*/'v299';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
