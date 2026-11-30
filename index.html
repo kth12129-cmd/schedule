@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v288">
+<meta name="app-ver" content="v289">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6550,7 +6550,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='"팀 일정"을 켜면 "개인 일정"을 꺼 두어도 내가 공개한 일정은 달력에 보이고, 팀 일정을 보는 동안은 날짜 메모가 미리보기에 나오지 않아요. [운영자] 조직도 화면 아래 "사용 허용 관리"에서 전체 조직의 사람별 앱 사용 허용을 켜고 끌 수 있어요. 휴가·외근은 달력 칸에 "휴가 2 · 외근 1"처럼 요약되고, 날짜를 누르면 오른쪽에 종류별 목록과 시간별 막대로 보여요. 11월 이전 기록도 모두 표시돼요. "팀 일정"을 켜면 팀원이 공개한 일정이 달력에 함께 보이고, 옆의 "팀 일정 ↗"로 팀 현황 창을 따로 열 수 있어요. 현황 탭은 선택한 날짜의 주로 바뀌어요.';
+const RELNOTE='캡처: 사진을 고르면 AI가 바로 읽어요. 달력 사진은 날짜별 일정이 채워진 달력으로, 메일·공지는 일정 목록으로 보여 주고, 읽을 일정이 없을 때만 "다시 캡처"가 나와요. "팀 일정"을 켜면 "개인 일정"을 꺼 두어도 내가 공개한 일정은 달력에 보이고, 팀 일정을 보는 동안은 날짜 메모가 미리보기에 나오지 않아요. [운영자] 조직도 화면 아래 "사용 허용 관리"에서 전체 조직의 사람별 앱 사용 허용을 켜고 끌 수 있어요. 휴가·외근은 달력 칸에 "휴가 2 · 외근 1"처럼 요약되고, 날짜를 누르면 오른쪽에 종류별 목록과 시간별 막대로 보여요. 11월 이전 기록도 모두 표시돼요. "팀 일정"을 켜면 팀원이 공개한 일정이 달력에 함께 보이고, 옆의 "팀 일정 ↗"로 팀 현황 창을 따로 열 수 있어요. 현황 탭은 선택한 날짜의 주로 바뀌어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9762,7 +9762,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v288';
+const APPVER=/*ver*/'v289';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -10838,11 +10838,12 @@ function capEnrich(rows,list){
     if(od&&/20\d{2}-\d{2}-\d{2}/.test(c.note||''))c.note=od+((c.note.match(/\([월화수목금토일]\)/)&&!/\([월화수목금토일]\)/.test(od))?c.note.match(/\([월화수목금토일]\)/)[0]:'');
     else if(od&&!c.note)c.note=od;});
 }
+let capNone=false;
 function renderCaps(){
   const box=$('capList');
-  $('capCard').style.display=capCands.length||capLast?'none':'';
+  $('capCard').style.display=capCands.length||capLast||capNone?'none':'';
   if(!capCands.length){
-    box.innerHTML='<div class="caphead2" style="justify-content:center;padding:14px 0"><button id="capAgain">다시 캡처</button></div>';
+    box.innerHTML=(capNone?'<div class="caphead"><b>읽을 수 있는 일정이 없어요</b></div>':'')+'<div class="caphead2" style="justify-content:center;padding:14px 0"><button id="capAgain">다시 캡처</button></div>';
     $('capBar').style.display='none';return;}
   const opts=c=>store.cats.map(x=>`<option value="${x.id}"${x.id===c?' selected':''}>${esc(x.name)}</option>`).join('');
   box.innerHTML='<div class="caphead"><b>일정 '+capCands.length+'건을 찾았어요</b></div>'+capCands.map((c,i)=>`<div class="capcard${c.on?' on':''}" data-i="${i}">
@@ -10862,7 +10863,7 @@ function renderCaps(){
   $('capSave').disabled=!n;
   $('capAll').textContent=n===capCands.length?'전체 해제':'전체 선택';
 }
-function capReset(){calSt=null;const cp=$('calPhoto');if(cp){cp.style.display='none';cp.innerHTML='';}try{snipStop();}catch(_){}capCands=[];capLast=null;capSkipped=0;$('capList').innerHTML='';$('capBar').style.display='none';
+function capReset(){capNone=false;calSt=null;const cp=$('calPhoto');if(cp){cp.style.display='none';cp.innerHTML='';}try{snipStop();}catch(_){}capCands=[];capLast=null;capSkipped=0;$('capList').innerHTML='';$('capBar').style.display='none';
   $('capCard').style.display='';capSay('');}
 $('capList').addEventListener('click',e=>{
   const dl=e.target.closest&&e.target.closest('[data-del]');
@@ -10947,9 +10948,18 @@ async function capRun(file){
   capBusy=true;capReset();
   try{
     const ai=await capAiImage(file);
-    if(ai&&ai.ok&&ai.kind==='schedule'&&Array.isArray(ai.items)&&ai.items.length){
-      capLast={text:ai.text||''};capRaw=ai.text||'(AI가 이미지를 직접 읽었어요)';capSkipped=0;
-      capCands=capFromItems(ai.items);renderCaps();capBusy=false;return;}
+    if(ai&&ai.ok&&Array.isArray(ai.items)){
+      if(ai.kind==='calendar'&&ai.items.length){
+        const cnt={};ai.items.forEach(x=>{const k=x.date.slice(0,7);cnt[k]=(cnt[k]||0)+1;});
+        const ym=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],ev={};
+        ai.items.filter(x=>x.date.slice(0,7)===ym).forEach(x=>{const d=+x.date.slice(8);ev[d]=(ev[d]?ev[d]+'\n':'')+(x.time?x.time+' ':'')+x.title;});
+        capShown=URL.createObjectURL(file);
+        calSt={img:capShown,ym,ev,sel:null,guessed:new Set(Object.keys(ev))};
+        $('capCard').style.display='none';$('calPhoto').style.display='';calRender();capBusy=false;return;}
+      if(ai.items.length){
+        capLast={text:ai.text||''};capRaw=ai.text||'(AI가 이미지를 직접 읽었어요)';capSkipped=0;
+        capCands=capFromItems(ai.items);renderCaps();capBusy=false;return;}
+      capNone=true;renderCaps();capBusy=false;return;}   // AI가 읽었지만 일정이 없음 → 다시 캡처만
     if(ai&&ai.error==='limit')toastMsg('오늘 AI 사용 한도를 넘어 기본 방식으로 읽었어요');
   }catch(_){try{capSay('');}catch(__){}}
   capSay('이미지를 준비하는 중…');
@@ -11140,13 +11150,11 @@ function txtOpen(file,url){
     <div class="stp">${isIOS?'<b>① 사진 속 글자를 길게 누르고</b> 「전체 선택」 → 「복사」<br><b>② 아래 「붙여넣기」</b>를 누른 뒤 <b>③ 「일정 찾기」</b>':'<b>① 사진 속 글자를 길게 눌러</b> 복사(또는 Google 렌즈)<br><b>② 아래 「붙여넣기」</b>를 누른 뒤 <b>③ 「일정 찾기」</b>'}</div>
     <textarea id="txtIn" placeholder="복사한 글자가 여기에 들어갑니다. 직접 고쳐도 돼요."></textarea>
     <div class="bt"><button id="txtPaste">붙여넣기</button><button class="go" id="txtFind">일정 찾기</button>
-    ${txtFile?'<button class="wide" id="txtAuto">앱이 자동으로 읽기 (느리고 덜 정확해요)</button>':''}<button class="wide" id="txtCal">달력 사진이면 날짜별로 직접 입력</button><button class="wide" id="txtAgain">다시 캡처</button></div></div>`;
+    <button class="wide" id="txtAgain">다시 캡처</button></div></div>`;
   $('txtPaste').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t){$('txtIn').value=t;}else toastMsg('복사된 글자가 없어요');}catch(e){toastMsg('붙여넣기가 막혔어요. 입력칸을 길게 눌러 「붙여넣기」를 선택하세요');$('txtIn').focus();}};
   $('txtFind').onclick=()=>{const t=$('txtIn').value.trim();if(!t){toastMsg('글자를 먼저 붙여 넣어 주세요');return;}
     box.style.display='none';box.innerHTML='';capLast=null;buildCaps({text:t},true);};
-  $('txtCal').onclick=()=>calOpen(src,null);
   $('txtAgain').onclick=()=>capReset();
-  if($('txtAuto'))$('txtAuto').onclick=()=>{capPhoto=true;capRun(txtFile);};
 }
 
 /* ── 화면 캡처 · 자르기 ── */
@@ -11303,8 +11311,7 @@ async function crOut(){
   c.getContext('2d').drawImage(im,cr.x*k,cr.y*k,cr.w*k,cr.h*k,0,0,c.width,c.height);
   return toFile(c,'crop-'+Date.now()+'.png');
 }
-$('crOk').onclick=async()=>{const f=await crOut();closeCrop();$('capSheet').classList.add('open');
-  if(isIOS&&capPhoto){capPhoto=false;txtFile=f;capReset();txtOpen(f);}else capRun(f);};
+$('crOk').onclick=async()=>{const f=await crOut();closeCrop();$('capSheet').classList.add('open');capRun(f);};
 $('crSave').onclick=async()=>{const f=await crOut();closeCrop();attachImage(f,null);toastMsg('이미지로 저장했어요');};
 let lbId=null;
 function openLB(id){
