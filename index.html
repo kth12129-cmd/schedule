@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v287">
+<meta name="app-ver" content="v288">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -5969,7 +5969,7 @@ const addCats=()=>allMode()?[(store.cats.find(c=>!isEnded(c))||store.cats[0]).id
 let lgTeam=false;
 let showMine=(()=>{try{return localStorage.getItem('showMine')!=='0';}catch(e){return true;}})();
 let hidePri=(()=>{try{return localStorage.getItem('hidePri')==='1';}catch(e){return false;}})(),showHid=false;
-const inView=i=>(showHid||!i.hid)&&!(hidePri&&i.pri)&&!(store.settings&&store.settings.endHide&&catsOf(i).every(isEnded))&&showMine&&(allMode()||catsOf(i).some(c=>curCats.includes(c.id)))&&(!lgTeam||isShared(i));
+const inView=i=>(showHid||!i.hid)&&!(hidePri&&i.pri)&&!(store.settings&&store.settings.endHide&&catsOf(i).every(isEnded))&&(showMine||(viewWho!=='me'&&isShared(i)))&&(allMode()||catsOf(i).some(c=>curCats.includes(c.id)))&&(!lgTeam||isShared(i));
 const saveCurCats=()=>localStorage.setItem('cur-cats',curCats.join(','));
 /* 지워진(없는) 분류를 가진 일정은 '목록 맨 끝 분류'가 아니라 고정된 '기타'로 보여준다.
    (예전에는 분류를 추가할 때마다 새 분류가 맨 끝이 되어, 없는 분류의 일정이 전부 그 분류로 바뀌어 보였음) */
@@ -6094,7 +6094,7 @@ let viewWho=(()=>{try{if(!localStorage.getItem('vw191')){localStorage.setItem('v
 const showOwner=o=>lgTeam?true:viewWho==='me'?false:viewWho==='all'?!viewOff.has(o.owner):o.owner===viewWho;
 const othersFor=day=>otherItems.filter(o=>showOwner(o)&&(o.date===day||(o.endDate&&o.date<=day&&day<=o.endDate)))
   .sort((a,b)=>((a.time||'99:99')<(b.time||'99:99')?-1:1));
-const hasAny=day=>othersFor(day).length>0||(typeof extOn==='function'&&extOn(day).length>0)||(typeof dashOn==='function'&&dashOn(day).length>0)||ordItems(day).length>0||deadlinesOn(day).length>0||(allMode()&&!!(store.memos[day]||'').trim());
+const hasAny=day=>othersFor(day).length>0||(typeof extOn==='function'&&extOn(day).length>0)||(typeof dashOn==='function'&&dashOn(day).length>0)||ordItems(day).length>0||deadlinesOn(day).length>0||(allMode()&&viewWho==='me'&&!!(store.memos[day]||'').trim());
 
 /* ── 주 단위 일정 ── */
 const monOf=k=>addDays(k,-((fromYmd(k).getDay()+6)%7));
@@ -6234,7 +6234,7 @@ function renderMonth(){
   let h='';
   for(let i=0;i<calWeeks*7;i++){
     const d=dayAdd(calStart,i);
-    const k=ymd(d),its=ordItems(k),dls=deadlinesOn(k),memo=allMode()?(store.memos[k]||'').trim():'';
+    const k=ymd(d),its=ordItems(k),dls=deadlinesOn(k),memo=(allMode()&&viewWho==='me')?(store.memos[k]||'').trim():'';
     const cl=['cell'];
     if(d.getMonth()%2)cl.push('mo-odd');
     if(d.getDate()<=7)cl.push('mt');
@@ -6550,7 +6550,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='[운영자] 조직도 화면 아래 "사용 허용 관리"에서 전체 조직의 사람별 앱 사용 허용을 켜고 끌 수 있어요. 휴가·외근은 달력 칸에 "휴가 2 · 외근 1"처럼 요약되고, 날짜를 누르면 오른쪽에 종류별 목록과 시간별 막대로 보여요. 11월 이전 기록도 모두 표시돼요. "팀 일정"을 켜면 팀원이 공개한 일정이 달력에 함께 보이고, 옆의 "팀 일정 ↗"로 팀 현황 창을 따로 열 수 있어요. 현황 탭은 선택한 날짜의 주로 바뀌어요.';
+const RELNOTE='"팀 일정"을 켜면 "개인 일정"을 꺼 두어도 내가 공개한 일정은 달력에 보이고, 팀 일정을 보는 동안은 날짜 메모가 미리보기에 나오지 않아요. [운영자] 조직도 화면 아래 "사용 허용 관리"에서 전체 조직의 사람별 앱 사용 허용을 켜고 끌 수 있어요. 휴가·외근은 달력 칸에 "휴가 2 · 외근 1"처럼 요약되고, 날짜를 누르면 오른쪽에 종류별 목록과 시간별 막대로 보여요. 11월 이전 기록도 모두 표시돼요. "팀 일정"을 켜면 팀원이 공개한 일정이 달력에 함께 보이고, 옆의 "팀 일정 ↗"로 팀 현황 창을 따로 열 수 있어요. 현황 탭은 선택한 날짜의 주로 바뀌어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9762,7 +9762,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v287';
+const APPVER=/*ver*/'v288';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -11524,7 +11524,8 @@ $('testBtn').onclick=()=>{
 /* ── 날짜 미리보기 ── */
 const ctip=$('ctip');let tipT=null;
 function tipHTML(k){
-  const dls=deadlinesOn(k),its=ordItems(k),memo=(store.memos[k]||'').trim(),hol=holOf(k);
+  /* 팀 일정을 함께 보는 중에는 내 날짜 메모를 미리보기에 띄우지 않음 */
+  const dls=deadlinesOn(k),its=ordItems(k),memo=viewWho==='me'?(store.memos[k]||'').trim():'',hol=holOf(k);
   if(!dls.length&&!its.length&&!memo&&!hol)return '';
   const d=fromYmd(k);
   const rows=[...dls.map(x=>`<div class="r dl">${esc(x.stage)} · ${esc(x.label)}</div>`)];
