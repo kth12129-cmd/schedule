@@ -2215,6 +2215,20 @@ html .cal-pane,html .rightcol{transition:opacity .14s ease}html.lay-sw .cal-pane
 .rmno{margin-top:10px;font-size:12px;color:var(--ink-2);line-height:1.5}
 .rmact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 .rmact button{height:40px;border-radius:10px;border:1px solid var(--line);font-weight:650}.rmact .go{background:var(--navy);border-color:var(--navy);color:#fff}
+.rmsub{font-weight:500;color:var(--ink-3);margin-left:4px}
+.dial{position:relative;display:flex;justify-content:center;gap:16px;height:150px;margin:2px 0}
+.dial:before{content:'';position:absolute;left:10%;right:10%;top:57px;height:36px;border-radius:9px;background:var(--field);border:1px solid var(--line)}
+.dial.dis{opacity:.35;pointer-events:none}
+.wc{position:relative;display:flex;align-items:center;gap:6px}
+.wl{position:relative;z-index:1;width:64px;height:150px;overflow-y:scroll;scroll-snap-type:y mandatory;padding:57px 0;box-sizing:border-box;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-y;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.wl::-webkit-scrollbar{display:none}
+.wl>div{height:36px;line-height:36px;text-align:center;scroll-snap-align:center;font-size:19px;font-variant-numeric:tabular-nums;color:var(--ink-3);cursor:pointer;user-select:none}
+.wl>div.on{color:var(--ink);font-weight:700}
+.wu{position:relative;z-index:1;font-size:13px;font-weight:650;color:var(--ink-2)}
+.rmlb{text-align:center;font-size:13px;font-weight:650;color:var(--ink-2);margin:4px 0 2px}
+.rmem{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:112px;overflow-y:auto;margin-top:6px}
+.rmem button{height:34px;border:1px solid var(--line);border-radius:9px;font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.rmem button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .aikv{display:grid;grid-template-columns:44px 1fr;gap:8px 10px;margin:10px 0 4px;font-size:14px;line-height:1.4;align-items:baseline}.aikv b{color:var(--ink-3);font-size:12px;font-weight:650}
 
 .list{column-count:auto;column-width:330px}
@@ -6124,7 +6138,7 @@ function wkTokOff(t){
 const WKTOK='(이번\\s*주|금주|다다음\\s*주|차차주|다음\\s*다음\\s*주|다음\\s*주|담주|차주|지난\\s*주|저번\\s*주|\\d{1,2}\\s*월\\s*\\d\\s*주\\s*차?)';
 const WKRE=new RegExp(WKTOK+'(?:\\s*(?:~|-|–|—|부터|에서)\\s*'+WKTOK+')?(?:\\s*(?:중|내|쯤|경|까지|안에|에|동안))?(?!\\s*[일월화수목금토]요일)(?=\\s|$|[,.])');
 
-const remTxt=n=>n>=60&&n%60===0?(n/60)+'시간 전':n+'분 전';
+const remTxt=n=>{const h=Math.floor(n/60),m=n%60;return (h?h+'시간':'')+(h&&m?' ':'')+(m||!h?m+'분':'')+' 전';};
 const remVal=i=>i.rem!==undefined&&i.rem!==null?(+i.rem||0):(i.pri?(store.settings.impRem===undefined?30:(+store.settings.impRem||0)):0);
 const remOn=i=>!!i.time&&!i.done&&remVal(i)>0;
 const remTip=i=>i.rem===undefined?(i.pri?'중요 일정 기본: '+(remVal(i)?remTxt(remVal(i))+' 알림':'알림 없음')+' · 누르면 변경':'알림 없음 · 누르면 설정'):(i.rem?remTxt(i.rem)+' 알림 · 누르면 변경':'알림 끔 · 누르면 변경');
@@ -6330,34 +6344,70 @@ document.getElementById('capTop').addEventListener('click',()=>{const b=document
 })();
 /* 중요 표시 + 알림 설정 */
 let remId=null,remSt=null;
+/* 알림: 받는 사람(나/팀원 선택) · 시간·분 다이얼 · 진동 · 5분마다 반복 */
+const rmMem=()=>{try{return (tmMembers||[]).filter(m=>m.user_id!==tmMe());}catch(_){return [];}};
+const rmLblTxt=n=>{n=+n||0;if(!n)return '알림 안 함';const h=Math.floor(n/60),m=n%60;return (h?h+'시간':'')+(h&&m?' ':'')+(m?m+'분':'')+' 전';};
+const RM_VIB={once:[220],twice:[200,120,200],long:[400,160,400,160,400,160,400],none:0},RM_VT={once:'진동 1회',twice:'진동 2회',long:'연속 진동',none:'무음'};
+function rmDial(total,dis){const h=Math.floor(total/60),m=total%60;
+  const col=(k,max,v,u)=>`<div class="wc"><div class="wl" data-wh="${k}" data-v="${v}">${Array.from({length:max},(_,i)=>`<div class="${i===v?'on':''}" data-i="${i}">${i}</div>`).join('')}</div><span class="wu">${u}</span></div>`;
+  return `<div class="dial${dis?' dis':''}">${col('h',24,h,'시간')}${col('m',60,m,'분')}</div><div class="rmlb" id="rmLbl">${rmLblTxt(total)}</div>`;}
+function rmDialInit(){requestAnimationFrame(()=>{$('remDlg').querySelectorAll('.wl').forEach(w=>{w.scrollTop=(+w.dataset.v||0)*36;});});}
+function remPvHtml(){const it=store.items.find(i=>i.id===remId);if(!it||!it.time)return '';const S=remSt;
+  if(!S.min)return '<div class="rmpv off">알림 없이 중요 표시만 합니다</div>';
+  const who=S.to==='team'&&S.tu.length?'나와 팀원 '+S.tu.length+'명':'나에게';
+  return `<div class="rmpv"><b>${esc(it.time)} ${esc(it.title)}</b><span>${who} · ${rmLblTxt(S.min)} · ${RM_VT[S.vib]||''}${+S.rep?' · '+S.rep+'분마다':''}</span></div>`;}
 function remOpen(id){const it=store.items.find(i=>i.id===id);if(!it)return;remId=id;
-  const dv=store.settings.impRem===undefined?30:(+store.settings.impRem||0);
-  remSt={to:it.tn?'team':'me',min:it.rem!=null?+it.rem:(it.pri?remVal(it):dv),vib:it.vib||'once'};remPaint();$('remDlg').classList.add('on');}
-function remPaint(){const it=store.items.find(i=>i.id===remId);if(!it)return;const S=remSt,noT=!it.time;
+  const dv=store.settings.impRem===undefined?30:(+store.settings.impRem||0),all=rmMem().map(m=>m.user_id);
+  remSt={to:it.tn?'team':'me',min:it.rem!=null?+it.rem:(it.pri?remVal(it):dv),vib:RM_VIB[it.vib]!==undefined?it.vib:'once',rep:it.rep?String(it.rep):'0',
+    tu:Array.isArray(it.tu)?it.tu.filter(x=>all.includes(x)):all.slice()};
+  $('remDlg').classList.add('on');remPaint();}
+function remPaint(){const it=store.items.find(i=>i.id===remId);if(!it)return;const S=remSt,noT=!it.time,mem=rmMem();
   const seg=(k,arr)=>`<div class="rmseg">${arr.map(([v,l])=>`<button data-rk="${k}" data-rv="${v}" class="${String(S[k])===String(v)?'on':''}"${noT&&k!=='to'?' disabled':''}>${l}</button>`).join('')}</div>`;
-  const lbl=S.min>=60?S.min/60+'시간 전':S.min+'분 전';
-  const pv=noT?'':(S.min?`<div class="rmpv"><b>${esc(it.time)} ${esc(it.title)}</b><span>${S.to==='team'?esc(myName()||'나')+' · ':''}${lbl}${S.vib==='long'?' · 연속 진동':S.vib==='none'?' · 무음':' · 진동 1회'}</span></div>`:'<div class="rmpv off">알림 없이 중요 표시만 합니다</div>');
-  $('remDlg').innerHTML=`<div class="xd-card rmcard"><div class="rmh"><b>중요 표시</b><span>${esc(it.title)}</span></div>
-    <div class="rml">알림 받을 사람</div>${seg('to',[['me','나만'],['team','팀원에게도']])}
-    <div class="rml">알림 시간</div>${seg('min',[[5,'5분 전'],[10,'10분 전'],[30,'30분 전'],[60,'1시간 전'],[0,'안 함']])}
-    <div class="rml">진동</div>${seg('vib',[['once','1회'],['long','연속'],['none','무음']])}
+  const allOn=mem.length&&mem.every(m=>S.tu.includes(m.user_id));
+  const who=S.to==='team'?`<div class="rml">받을 팀원 <span class="rmsub">나에게도 함께 가요</span></div>`+(mem.length?`<div class="rmem"><button data-rt="all" class="${allOn?'on':''}">전체</button>${mem.map(m=>`<button data-rt="${esc(m.user_id)}" class="${S.tu.includes(m.user_id)?'on':''}">${esc(tmName(m))}</button>`).join('')}</div>`:'<div class="rmno">아직 등록된 팀원이 없어요.</div>'):'';
+  $('remDlg').innerHTML=`<div class="xd-card rmcard"><div class="rmh"><b>알림 설정</b><span>${esc(it.title)}</span></div>
+    <div class="rml">보내기</div>${seg('to',[['me','나에게'],['team','팀원에게']])}${who}
+    <div class="rml">몇 시간 몇 분 전에 알릴까요</div>${rmDial(S.min,noT)}
+    <div class="rml">진동</div>${seg('vib',[['once','1회'],['twice','2회'],['long','연속'],['none','무음']])}
+    <div class="rml">반복</div>${seg('rep',[['0','안 함'],['5','5분마다']])}
     ${noT?'<div class="rmno">시간이 없는 일정이라 알림은 가지 않고 중요 표시만 됩니다. 아침 브리핑에는 포함됩니다.</div>':''}
-    <div class="rml">미리 보기</div>${pv||'<div class="rmpv off">—</div>'}
-    <div class="rmact"><button data-rm="x">취소</button><button data-rm="ok" class="go">저장</button></div></div>`;}
+    <div class="rml">미리 보기</div><div id="rmPv">${remPvHtml()||'<div class="rmpv off">—</div>'}</div>
+    <div class="rmact"><button data-rm="x">취소</button><button data-rm="ok" class="go">저장</button></div></div>`;rmDialInit();}
+function rmDialRead(){const d=$('remDlg'),hw=d.querySelector('[data-wh="h"]'),mw=d.querySelector('[data-wh="m"]');if(!hw||!mw)return;
+  const h=Math.min(23,Math.max(0,Math.round(hw.scrollTop/36))),m=Math.min(59,Math.max(0,Math.round(mw.scrollTop/36)));
+  [[hw,h],[mw,m]].forEach(([w,v])=>[...w.children].forEach((c,i)=>c.classList.toggle('on',i===v)));
+  const t=h*60+m;
+  if(d.querySelector('[data-caprem]'))capRemMin=t;else if(remSt)remSt.min=t;
+  const lb=document.getElementById('rmLbl');if(lb)lb.textContent=rmLblTxt(t);
+  const pv=document.getElementById('rmPv');if(pv)pv.innerHTML=remPvHtml()||'<div class="rmpv off">—</div>';}
+let rmDrag=null,rmDragged=0;
+$('remDlg').addEventListener('scroll',e=>{const w=e.target;if(!(w.classList&&w.classList.contains('wl')))return;clearTimeout(w._t);w._t=setTimeout(rmDialRead,90);},true);
+$('remDlg').addEventListener('pointerdown',e=>{const w=e.target.closest&&e.target.closest('.wl');if(!w||e.pointerType!=='mouse')return;
+  rmDrag={w,y:e.clientY,s:w.scrollTop};w.style.scrollSnapType='none';try{w.setPointerCapture(e.pointerId);}catch(_){}});
+$('remDlg').addEventListener('pointermove',e=>{if(!rmDrag)return;const dy=e.clientY-rmDrag.y;if(Math.abs(dy)>3)rmDragged=Date.now();rmDrag.w.scrollTop=rmDrag.s-dy;});
+['pointerup','pointercancel'].forEach(t=>$('remDlg').addEventListener(t,()=>{if(!rmDrag)return;const w=rmDrag.w;rmDrag=null;w.style.scrollSnapType='';w.scrollTo({top:Math.round(w.scrollTop/36)*36,behavior:'smooth'});}));
+$('remDlg').addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.wl>div');if(!c||Date.now()-rmDragged<300)return;c.parentNode.scrollTo({top:(+c.dataset.i)*36,behavior:'smooth'});},true);
 $('remDlg').onclick=e=>{
   if(e.target.id==='remDlg'){$('remDlg').classList.remove('on');return;}
   if(e.target.closest&&e.target.closest('[data-caprem]')){
-    const k=e.target.closest('[data-crk]');if(k){capRemMin=+k.dataset.crk;capRemPaint();return;}
     const m=e.target.closest('[data-crm]');if(!m)return;
-    if(m.dataset.crm==='ok'){let n=0;capRemIds.forEach(id=>{const it=store.items.find(i=>i.id===id);if(it&&it.time){it.rem=capRemMin;it.vib=it.vib||'once';touch(it);n++;}});
-      try{save();}catch(_){}toastMsg(n+'건에 '+(capRemMin>=60?capRemMin/60+'시간':capRemMin+'분')+' 전 알림을 등록했습니다');}
+    if(m.dataset.crm==='ok'&&capRemMin>0){let n=0;capRemIds.forEach(id=>{const it=store.items.find(i=>i.id===id);if(it&&it.time){it.rem=capRemMin;it.vib=it.vib||'once';touch(it);n++;}});
+      try{save();}catch(_){}toastMsg(n+'건에 '+rmLblTxt(capRemMin)+' 알림을 등록했습니다');}
     capRemIds=[];$('remDlg').classList.remove('on');try{redrawAll();}catch(_){try{renderDay();renderMonth();}catch(__){}}return;}
-  const b=e.target.closest('[data-rk]');if(b&&!b.disabled){const k=b.dataset.rk,v=b.dataset.rv;remSt[k]=k==='min'?+v:v;remPaint();return;}
+  const t=e.target.closest('[data-rt]');if(t&&remSt){const all=rmMem().map(x=>x.user_id),id=t.dataset.rt;
+    if(id==='all')remSt.tu=all.every(x=>remSt.tu.includes(x))?[]:all.slice();
+    else remSt.tu=remSt.tu.includes(id)?remSt.tu.filter(x=>x!==id):remSt.tu.concat(id);
+    remPaint();return;}
+  const b=e.target.closest('[data-rk]');if(b&&!b.disabled){const k=b.dataset.rk,v=b.dataset.rv;remSt[k]=v;
+    if(k==='vib'){try{if(navigator.vibrate)navigator.vibrate(RM_VIB[v]||0);}catch(_){}}
+    remPaint();return;}
   const m=e.target.closest('[data-rm]');if(!m)return;
   if(m.dataset.rm==='ok'){const it=store.items.find(i=>i.id===remId);if(it){it.pri=true;
-    if(it.time){it.rem=remSt.min;it.vib=remSt.vib;}
-    if(remSt.to==='team'){it.tn=1;if(!isShared(it))it.share=1;}else delete it.tn;
-    touch(it);toastMsg(it.time&&remSt.min?(remSt.to==='team'?'나와 팀원에게 ':'')+(remSt.min>=60?remSt.min/60+'시간':remSt.min+'분')+' 전에 알립니다':'중요 표시했습니다');}}
+    if(it.time){it.rem=+remSt.min||0;it.vib=remSt.vib;if(+remSt.rep&&remSt.min)it.rep=+remSt.rep;else delete it.rep;}
+    const all=rmMem().map(x=>x.user_id);
+    if(remSt.to==='team'&&(remSt.tu.length||!all.length)){it.tn=1;if(remSt.tu.length&&remSt.tu.length<all.length)it.tu=remSt.tu.slice();else delete it.tu;if(!isShared(it))it.share=1;}
+    else{delete it.tn;delete it.tu;}
+    touch(it);toastMsg(it.time&&remSt.min?(it.tn?(it.tu?'나와 팀원 '+it.tu.length+'명에게 ':'나와 팀원에게 '):'')+rmLblTxt(remSt.min)+'에 알립니다'+(it.rep?' ('+it.rep+'분마다)':''):'중요 표시했습니다');}}
   $('remDlg').classList.remove('on');try{redrawAll();}catch(_){try{renderDay();renderMonth();}catch(__){}}};
 (function(){const mv=n=>{try{goto(addDays(sel,n));}catch(_){}};
   const p=document.getElementById('memoPrev'),n=document.getElementById('memoNext'),d=document.getElementById('memoDate');
@@ -6554,7 +6604,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='캡처 AI 안내창을 짧은 표와 "안 함 / 켜기" 버튼으로 줄였어요. 팀에 공개한 일정에는 메모가 함께 공유되지 않아요. 지워진 분류를 쓰던 일정은 "기타" 분류로 모아 보여 주고, 분류를 추가해도 바뀌지 않아요. 폰에서도 범례 줄을 옆으로 밀면 "휴가ㆍ외근 ↗", "팀 일정 ↗"가 보여요. 캡처 자르기 창은 처음부터 범위 틀이 떠 있고, 테두리 점으로 위·아래·좌·우만 조절해요. 캡처: 사진을 고르면 AI가 바로 읽어요. 달력 사진은 날짜별 일정이 채워진 달력으로, 메일·공지는 일정 목록으로 보여 주고, 읽을 일정이 없을 때만 "다시 캡처"가 나와요. "팀 일정"을 켜면 "개인 일정"을 꺼 두어도 내가 공개한 일정은 달력에 보이고, 팀 일정을 보는 동안은 날짜 메모가 미리보기에 나오지 않아요. [운영자] 조직도 화면 아래 "사용 허용 관리"에서 전체 조직의 사람별 앱 사용 허용을 켜고 끌 수 있어요. 휴가·외근은 달력 칸에 "휴가 2 · 외근 1"처럼 요약되고, 날짜를 누르면 오른쪽에 종류별 목록과 시간별 막대로 보여요. 11월 이전 기록도 모두 표시돼요. "팀 일정"을 켜면 팀원이 공개한 일정이 달력에 함께 보이고, 옆의 "팀 일정 ↗"로 팀 현황 창을 따로 열 수 있어요. 현황 탭은 선택한 날짜의 주로 바뀌어요.';
+const RELNOTE='알림 설정을 새로 만들었어요. 알림 시간을 시간·분 다이얼로 고르고, 진동을 1회·2회·연속·무음에서 고르고, 5분마다 반복할 수 있어요. 팀원에게 보낼 때는 받을 팀원을 직접 골라요. 반복 알림은 알림을 누르면 멈춰요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8784,7 +8834,7 @@ $('list').onclick=e=>{
   else if(a==='edit'){editItem=editItem===it.id?null:it.id;openNote=null;renderDay();return;}
   else if(a==='img'){imgTarget=it.id;$('imgFile').click();return;}
   else if(a==='cat'){openCatMenu(it.id,false);return;}
-  else if(a==='pri'){if(it.pri){it.pri=false;delete it.rem;delete it.tn;delete it.vib;touch(it);toastMsg('중요 표시를 해제했습니다');}else{remOpen(it.id);return;}}
+  else if(a==='pri'){if(it.pri){it.pri=false;delete it.rem;delete it.tn;delete it.tu;delete it.rep;delete it.vib;touch(it);toastMsg('중요 표시를 해제했습니다');}else{remOpen(it.id);return;}}
   else if(a==='pm'){it.pm=it.pm?0:1;if(it.pm)it.miss=0;touch(it);toastMsg(it.pm?'미룬 일로 표시했습니다':'미룬 일 표시를 해제했습니다');}
   else if(a==='pri2'){remOpen(it.id);return;}
   else if(a==='rem'){const seq=[undefined,10,30,60,0],k=seq.indexOf(it.rem),nx=seq[(k+1)%seq.length];
@@ -9766,7 +9816,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v292';
+const APPVER=/*ver*/'v293';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -10910,13 +10960,13 @@ $('capSave').onclick=()=>{
 /* 캡처로 등록한 뒤: 시간이 있는 일정에 알림을 등록할지 물음 */
 let capRemIds=[],capRemMin=30;
 function capAskRem(ids){
-  capRemIds=(ids||[]).filter(id=>store.items.some(i=>i.id===id));if(!capRemIds.length)return;capRemMin=30;capRemPaint();$('remDlg').classList.add('on');}
+  capRemIds=(ids||[]).filter(id=>store.items.some(i=>i.id===id));if(!capRemIds.length)return;capRemMin=30;$('remDlg').classList.add('on');capRemPaint();}
 function capRemPaint(){
   const its=capRemIds.map(id=>store.items.find(i=>i.id===id)).filter(Boolean);
   $('remDlg').innerHTML=`<div class="xd-card rmcard" data-caprem="1"><div class="rmh"><b>알림 등록할까요?</b><span>${its.length}건 · 시간이 있는 일정</span></div>
     ${its.slice(0,4).map(i=>`<div class="rmpv"><b>${esc(i.date.slice(5).replace('-','/'))} ${esc(i.time)} ${esc(i.title)}</b></div>`).join('')}${its.length>4?`<div class="rmno">외 ${its.length-4}건</div>`:''}
-    <div class="rml">알림 시간</div><div class="rmseg">${[[5,'5분 전'],[10,'10분 전'],[30,'30분 전'],[60,'1시간 전']].map(([v,l])=>`<button data-crk="${v}" class="${capRemMin===v?'on':''}">${l}</button>`).join('')}</div>
-    <div class="rmact"><button data-crm="x">안 함</button><button data-crm="ok" class="go">알림 등록</button></div></div>`;}
+    <div class="rml">몇 시간 몇 분 전에 알릴까요</div>${rmDial(capRemMin,false)}
+    <div class="rmact"><button data-crm="x">안 함</button><button data-crm="ok" class="go">알림 등록</button></div></div>`;rmDialInit();}
 /* ── AI 이미지 인식: 캡처 이미지를 Claude가 직접 읽음 (꺼짐·실패·달력 사진이면 아래 기존 글자 인식 방식으로) ── */
 const CAP_SITES='가마지천, 산포처리구역, 중곡-1 소구역, 일산수질복원센터, 주촌선천2초등학교, 운정3고, 용인 정수장';
 const capUserName=()=>{try{const u=session&&session.user.id,q=orgD&&orgD.people.find(x=>x.user_id===u);return (store.settings&&store.settings.name)||(q&&q.name)||'';}catch(_){return '';}};
@@ -11518,7 +11568,9 @@ $('pushTest').onclick=async()=>{const m=$('pushMsg');
 $('briefOn').addEventListener('change',renderBP);$('briefTime').addEventListener('change',renderBP);
 if(/[?&]brief=1/.test(location.search)){setTimeout(()=>{openBrief();try{history.replaceState(null,'',location.pathname);}catch(e){}},1500);}
 if(/[?&]voc=1/.test(location.search)){setTimeout(()=>{try{vocOpen();history.replaceState(null,'',location.pathname);}catch(e){}},1800);}
-if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.url&&/voc=1/.test(d.url))vocOpen();else if(d.brief&&(!d.url||/brief=1/.test(d.url)))openBrief();});}
+async function stopRep(k){try{if(typeof SB!=='undefined'&&SB&&session){await SB.functions.invoke('brief-push',{body:{stop:k}});toastMsg('반복 알림을 멈췄어요');}}catch(_){}}
+(function(){const m=location.search.match(/[?&]stop=([^&]+)/);if(m){const k=decodeURIComponent(m[1]);setTimeout(()=>{stopRep(k);try{history.replaceState(null,'',location.pathname);}catch(e){}},1800);}})();
+if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.url&&/[?&]stop=/.test(d.url)){const m=d.url.match(/[?&]stop=([^&]+)/);stopRep(decodeURIComponent(m[1]));}else if(d.url&&/voc=1/.test(d.url))vocOpen();else if(d.brief&&(!d.url||/brief=1/.test(d.url)))openBrief();});}
 $('impRem').onchange=()=>{store.settings.impRem=+$('impRem').value;store.settingsMt=NOW();save();};
 $('impTeam').onchange=()=>{store.settings.impTeam=$('impTeam').checked;store.settingsMt=NOW();save();};
 $('alertH').onchange=()=>{store.settings.alertH=+$('alertH').value;store.settingsMt=NOW();save();};
