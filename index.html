@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v299">
+<meta name="app-ver" content="v300">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3312,6 +3312,11 @@ html.noauth:has(#authSheet.open) .logintop{display:none}
 .og-top{margin:6px 0;padding:8px;border:1.5px dashed var(--line);border-radius:8px;text-align:center;font-size:12.5px;color:var(--ink-3)}.og-top.dzp{border-color:var(--ink);color:var(--ink);background:var(--field)}
 .og-ghost{position:fixed;z-index:9999;pointer-events:none;padding:5px 10px;border-radius:8px;background:var(--ink);color:var(--page);font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
 body.pdrag-on{user-select:none;-webkit-user-select:none}
+
+.an2top{display:flex;align-items:center;gap:10px;margin:2px 0 8px}.an2top .vbtn{flex:none;min-width:72px;height:38px}
+.an2st{font-size:12.5px;color:var(--ink-3);min-width:0;line-height:1.35}.an2st.bad{color:var(--ink-2);font-weight:600}
+.an2tr{margin:0 0 10px}.an2ti{display:flex;gap:8px}.an2ti input{flex:1;min-width:0;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0 10px;font-size:14px}.an2ti .vbtn{flex:none;height:38px;white-space:nowrap}
+.an2r{display:flex;align-items:center;gap:8px;min-height:32px;padding:2px 2px;border-bottom:1px solid var(--line);font-size:13px}.an2r .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}.an2r em{flex:none;font-style:normal;font-size:12px;color:var(--ink-3)}.an2r button{flex:none;width:28px;height:28px;background:none;color:var(--ink-3);font-size:14px;border-radius:6px}.an2r button:hover{background:var(--field)}
 </style>
 </head>
 <body>
@@ -3344,7 +3349,7 @@ body.pdrag-on{user-select:none;-webkit-user-select:none}
       <button class="hbtn" id="findBtn" data-tip="날짜 찾기">⌕</button>
       <button class="hbtn txt" id="capTop" data-tip="화면을 캡처해서 일정 등록">캡처</button>
       <button class="hbtn" id="miniBtn" data-tip="항상 위 미니 창">⧉</button>
-      <button class="hbtn txt" id="analyBtn" data-tip="추정 n+1 · 업무 사이클 분석">추정 n+1</button>
+      <button class="hbtn txt" id="analyBtn" data-tip="업무 분석 · 업무 사이클·추정">업무 분석</button>
       <button class="hbtn" id="dsBtn" data-tip="디자인 · 화면 구성 · 색상">◐</button>
       <button class="hbtn tip-r" id="setBtn" data-tip="동기화·알림 설정">⚙</button>
     </div>
@@ -3471,7 +3476,7 @@ body.pdrag-on{user-select:none;-webkit-user-select:none}
 </div>
 <!-- 분석 -->
 <div class="sheet" id="anSheet">
-  <div class="sheet-bar"><h2>추정 n+1</h2><button data-close="anSheet">닫기</button></div>
+  <div class="sheet-bar"><h2>업무 분석</h2><button data-close="anSheet">닫기</button></div>
   <div class="sheet-body"><div id="an2"></div>
   <div style="display:none">
     <input id="q"><button id="qGo"></button>
@@ -3592,7 +3597,7 @@ body.pdrag-on{user-select:none;-webkit-user-select:none}
   <div class="setrow"><label>휴대폰에 설치 (안드로이드 · 아이폰)</label><button id="instPhone">안내 보기</button></div>
   </div></div>
   <div class="setrow phonly"><label>의견 게시판</label><button id="setVoc">열기</button></div>
-  <div class="setrow phonly"><label>추정 n+1</label><button id="setAn">열기</button></div>
+  <div class="setrow phonly"><label>업무 분석</label><button id="setAn">열기</button></div>
   <div class="note-s" id="setNote"></div>
 </div>
 <!-- 찾기 팝오버 -->
@@ -6632,7 +6637,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='입력 중에 Esc를 누르면 창이 닫히지 않고 입력만 취소돼요(메일·연락처는 원래 값으로 돌아가고, 구성원 추가·수정 칸은 접혀요). 입력칸에서 나온 뒤 Esc를 한 번 더 누르면 창이 닫혀요.';
+const RELNOTE='「추정 n+1」을 「업무 분석」으로 바꿨어요. 창에 들어가 맨 위 추정 버튼을 누르면 다시 계산하고 AI(API 키 연결)로 갱신해요. 알려주기 칸에 「AI 차수 교육은 끝났어」처럼 적으면 그 업무는 더 이상 추정에 나오지 않고, AI에도 전달돼요(삭제하면 다시 나와요).';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8038,7 +8043,7 @@ $('yearWrap').addEventListener('mouseleave',()=>{zMonth=null;});
   IC.vocBtn=S('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>');
   IC.capTop=S('<path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>');
   IC.analyBtn=S('<path d="M4 19V9M10 19V5M16 19v-7M3 19.5h18"/><path d="m4 7 5-3 4 3 7-4"/>');
-  const LB={calBtn:'연동',vacBtn:'휴가ㆍ외근',viewBtn:'보기',tmBtn:'팀',dsBtn:'디자인',vocBtn:'의견',findBtn:'검색',capTop:'캡처',miniBtn:'미니창',analyBtn:'추정 n+1',setBtn:'설정'};
+  const LB={calBtn:'연동',vacBtn:'휴가ㆍ외근',viewBtn:'보기',tmBtn:'팀',dsBtn:'디자인',vocBtn:'의견',findBtn:'검색',capTop:'캡처',miniBtn:'미니창',analyBtn:'업무 분석',setBtn:'설정'};
   Object.keys(LB).forEach(id=>{const b=document.getElementById(id);if(!b)return;
     b.classList.remove('txt');b.classList.add('seg');b.innerHTML=(IC[id]||'')+'<span>'+LB[id]+'</span>';});
   const cur=()=>document.documentElement.getAttribute('data-theme')||'light';
@@ -8708,7 +8713,7 @@ $('yrList').onclick=e=>{const b=e.target.closest('[data-y]');if(!b)return;
 $('prev').onclick=()=>{if(tab==='decade'){yearView-=12;renderDecade();}else if(tab==='year'){yearView--;renderYear();}else{scrollToMonth(new Date(view.getFullYear(),view.getMonth()-1,1));}};
 $('next').onclick=()=>{if(tab==='decade'){yearView+=12;renderDecade();}else if(tab==='year'){yearView++;renderYear();}else{scrollToMonth(new Date(view.getFullYear(),view.getMonth()+1,1));}};
 
-$('analyBtn').onclick=()=>{renderChips();runQuery($('q').value||'');$('anSheet').classList.add('open');};
+$('analyBtn').onclick=()=>{renderChips();runQuery($('q').value||'');$('anSheet').classList.add('open');an2Ping();};
 $('findBtn').onclick=()=>openFind(false);$('findBtn2').onclick=()=>openFind(true);
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{
   $(b.dataset.close).classList.remove('open');
@@ -9292,7 +9297,7 @@ $('shBtn').onclick=()=>{closeFind();renderShare();loadShares();$('shSheet').clas
 
 /* ── Supabase 백엔드 ── */
 
-/* ── 추정 n+1 : 지난 일정으로 앞으로의 업무를 예상 ── */
+/* ── 업무 분석 : 지난 일정으로 앞으로의 업무를 예상 ── */
 const AN2={scale:'week',mode:'cal',cat:'',anchor:TODAY,who:'me'};
 const AN2SYN=[[/기성금?/g,'기성'],[/전표/g,'전표'],[/자금\s*집행(\s*요청)?|집행\s*요청/g,'자금집행'],[/자금\s*계획(\s*변경)?/g,'자금계획'],[/투입\s*공사비|투입비/g,'투입비'],[/품의서?|기안서?/g,'품의'],[/정산서?/g,'정산'],[/보고서?/g,'보고'],[/회의|미팅|협의/g,'회의'],[/집계표?/g,'집계'],[/증빙서?/g,'증빙']];
 function an2Strip(t){
@@ -9321,6 +9326,25 @@ function an2Items(){
   if(AN2.who&&AN2.who!=='me')return an2Others().filter(o=>o.owner===AN2.who&&!o.wk);
   return store.items.filter(i=>!i.wk&&(!AN2.cat||catsOf(i).some(c=>c.id===AN2.cat)));}
 const AN2ONCE=/접종|검진|사직|퇴사|입사|채용|면접|결혼|조문|부고|돌잔치|이사|공모전|발령|시험|수료|졸업|워크숍|야유회|예방접종|독감|건강검진|준공|착공/;
+
+/* 업무 분석 · AI 교육: 사용자가 "이 업무는 끝났어" 처럼 알려 주면 그 업무의 추정(앞으로 일정)을 더 만들지 않음 */
+const AN2END=/끝|종료|완료|그만|중단|마무리|졸업|수료|해지|필요\s?없|하지\s?않|안\s?해도|안\s?하기로/,AN2NOT=/아직|안\s?끝|끝나지\s?않|못\s?끝|끝난\s?게\s?아니/;
+const AN2SW=new Set('이제 더 이미 내가 나는 난 나 저 우리 다 모두 전부 했어 했음 했다 됐어 됐음 됐다 해 함 돼 됨 않아 않음 없어 없음 필요 안 하지 말아 마 줘 해줘 이상 나오지 표시 업무 일정 추정 칸 에서 그리고 그래서 입니다 이야 야 임'.split(' '));
+function an2N2(x){return String(x||'').toLowerCase().replace(/\d+/g,'').replace(/차수|차시|회차|주차|분기|월분|차|회/g,'').replace(/[\s()\[\]{}·\-_,.~:\/!★#'"]/g,'');}
+function an2Rules(){const a=store.settings&&store.settings.aiTrain;return Array.isArray(a)?a:[];}
+function an2RuleKeys(t){
+  if(!AN2END.test(t)||AN2NOT.test(t))return null;
+  const ks=[];String(t).split(/[\s,./·]+/).forEach(w=>{
+    w=w.replace(/(으로|에서|까지|부터|은|는|이|가|을|를|도|에|의|로|와|과|만)$/,'');
+    if(!w||AN2END.test(w)||AN2SW.has(w))return;
+    const k=an2N2(w);if(k.length>=2||(/[a-z]/.test(k)&&k.length>=2))ks.push(k);});
+  const u=[...new Set(ks)];return u.length?u:null;}
+function an2RuleHit(txt,keys){const n=Math.min(keys.length,2),h=an2N2(txt);return keys.filter(k=>h.includes(k)).length>=n;}
+function an2StopBy(G){
+  if(AN2.who!=='me')return null;
+  const txt=G.label+' '+G.its.slice().sort((a,b)=>a.date.localeCompare(b.date)).slice(-3).map(i=>i.title).join(' ');
+  for(const r of an2Rules()){const ks=an2RuleKeys(r.t);if(ks&&an2RuleHit(txt,ks))return r;}
+  return null;}
 function an2Pat(){
   let cl=[];
   an2Items().slice().sort((x,y)=>x.date.localeCompare(y.date)).forEach(i=>{
@@ -9347,6 +9371,7 @@ function an2Pat(){
     if(G.its.some(i=>AN2ONCE.test(i.title||'')))G.once=true;
     if(G.iv&&G.dates.length>=3){const iv2=[];for(let j=1;j<G.dates.length;j++)iv2.push(diffDays(G.dates[j],G.dates[j-1]));const ok=iv2.filter(x=>x>=G.iv*.6&&x<=G.iv*1.4).length;if(ok/iv2.length<.6)G.once=true;}
     if(G.once){G.iv=null;G.kind=null;}
+    {const sb=an2StopBy(G);if(sb){G.stop=sb.id;}}
     out.push(G);});
   return out;}
 function an2PName(p){const G=p.G;return (G.mon&&G.kind==='month'?(((G.mon-1+p.k)%12)+1)+'월 ':'')+G.label+(G.seq?' '+(G.seq.n+p.k)+G.seq.u:'');}
@@ -9354,7 +9379,7 @@ function an2Next(G,from){
   if(G.kind==='month'){const d=fromYmd(from),m=d.getMonth()+1,y=d.getFullYear();return ymd(new Date(y,m,Math.min(G.dom,new Date(y,m+1,0).getDate())));}
   return addDays(from,G.kind==='week'?7:G.kind==='2week'?14:G.iv);}
 function an2Proj(G,to){
-  const res=[];if(!G.iv)return res;const L=G.dates[G.dates.length-1];
+  const res=[];if(!G.iv||G.stop)return res;const L=G.dates[G.dates.length-1];
   if(diffDays(TODAY,L)>G.iv*2.5)return res;
   let d=L,n=0;
   while(n++<200){d=an2Next(G,d);if(d>to)break;res.push({date:d,G,late:d<TODAY,k:n});}
@@ -9511,23 +9536,39 @@ function an2DayChart(pats){
   return `${barCard}
     <div class="an2s${AN2.cat?'업무별':'분류별'} 비중</div><div class="card an2c">${donut}</div>
     <div class="an2s">업무 배분 안내 <em>추정 포함</em></div><div class="fl">${msgs.map(m=>`<div class="ms"><b>${m[0]}</b><p>${m[1]}</p></div>`).join('')}</div>`;}
-/* ── 추정 n+1 AI 보강: 규칙 계산 결과에 더해, Claude가 월말·분기 같은 주기까지 보고 다음 일정을 제안 (버튼을 눌렀을 때만 사용) ── */
+/* ── 업무 분석 AI 보강: 규칙 계산 결과에 더해, Claude가 월말·분기 같은 주기까지 보고 다음 일정을 제안 (버튼을 눌렀을 때만 사용) ── */
 AN2.ai={busy:false,items:null,err:'',added:{},gs:[]};
 function an2AiGroups(pats){
-  return pats.filter(G=>G.dates&&G.dates.length>=2).sort((a,b)=>b.dates[b.dates.length-1].localeCompare(a.dates[a.dates.length-1])).slice(0,40);}
+  return pats.filter(G=>G.dates&&G.dates.length>=2&&!G.stop).sort((a,b)=>b.dates[b.dates.length-1].localeCompare(a.dates[a.dates.length-1])).slice(0,40);}
+function an2AiSt(){let o=null;try{o=JSON.parse(localStorage.getItem('an-ai-st')||'null');}catch(_){}return o;}
+async function an2Ping(){
+  if(typeof SB==='undefined'||!SB||!session)return;
+  try{const r=await Promise.race([SB.functions.invoke('cap-ai',{body:{mode:'ping'}}),new Promise(x=>setTimeout(()=>x(null),8000))]);
+    const d=r&&r.data;if(!d)return;const o=an2AiSt()||{};
+    if(d.ok)o.ready=1;else if(d.error==='no_key'){o.ready=0;o.ok=0;}else return;
+    try{localStorage.setItem('an-ai-st',JSON.stringify(o));}catch(_){}
+    if($('anSheet').classList.contains('open'))an2Render();}catch(_){}}
+function an2TopHTML(pats){
+  if(AN2.who!=='me')return `<div class="an2top"><button class="vbtn" id="an2Go">추정 갱신</button><span class="an2st">남의 일정은 규칙 계산으로만 추정해요</span></div>`;
+  const A=AN2.ai,st=an2AiSt(),hh=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+  const msg=A.busy?'AI가 분석하는 중…':A.err?esc(A.err):st&&st.ready===0?'AI 연결 전(키 미등록) · 규칙 계산만 사용 중':st&&st.ok?`AI 연결됨 · ${hh(st.at)} 갱신`:st&&st.ready===1?'AI 연결됨 · 추정을 누르면 갱신해요':'AI 상태 확인 전 · 추정을 눌러 보세요';
+  const rs=an2Rules();
+  const rr=rs.map(r=>{const ks=an2RuleKeys(r.t),n=pats.filter(G=>G.stop===r.id).length;
+    return `<div class="an2r"><span class="t">${esc(r.t)}</span><em>${ks?(n?`추정 ${n}묶음 중지`:'해당 업무 없음'):'AI에 전달'}</em><button type="button" data-trdel="${r.id}" aria-label="삭제">✕</button></div>`;}).join('');
+  return `<div class="an2top"><button class="vbtn" id="an2Go"${A.busy?' disabled':''}>추정</button><span class="an2st${A.err?' bad':''}">${msg}</span></div>
+    <div class="an2tr"><div class="an2ti"><input id="an2Tr" maxlength="120" placeholder="AI 교육 · 예) AI 차수 교육은 끝났어" autocomplete="off"><button type="button" class="vbtn alt" id="an2TrAdd">알려주기</button></div>${rr}</div>`;}
 function an2AiBox(pats){
   if(AN2.who!=='me')return '';
   const A=AN2.ai,gs=an2AiGroups(pats);
-  let h='<div class="an2s">AI 보강 <em>Claude · 누를 때만 사용</em></div>';
+  let h='<div class="an2s">AI 제안 <em>Claude · 추정 버튼을 누르면 갱신</em></div>';
   if(A.busy)return h+'<div class="an2e">AI가 지난 일정의 반복 패턴을 살펴보는 중이에요…</div>';
-  const go=`<div style="padding:2px 2px 10px"><button class="vbtn alt" id="an2AiGo">${A.items?'다시 예측 받기':'AI로 예측 받기'}</button></div>`;
-  const err=A.err?`<div class="an2e"><b>${esc(A.err)}</b></div>`:'';
-  if(!A.items){
-    return h+(gs.length>=2?`<div class="an2e">지난 반복 업무 ${gs.length}묶음의 제목·날짜를 AI에 보내, 규칙 계산으로 못 잡는 주기(월말·분기 등)까지 반영한 다음 일정을 제안받아요.</div>${err}${go}`:'<div class="an2e">반복된 기록이 쌓이면(두 묶음 이상) 사용할 수 있어요.</div>');}
+  if(!A.items){return h+(gs.length>=2?`<div class="an2e">위의 <b>추정</b> 버튼을 누르면 지난 반복 업무 ${gs.length}묶음의 제목·날짜를 AI에 보내, 월말·분기 같은 주기까지 반영한 다음 일정을 제안받아요.</div>`:'<div class="an2e">반복된 기록이 쌓이면(두 묶음 이상) 사용할 수 있어요.</div>');}
   const cf={high:'확실',mid:'보통',low:'참고'};
-  const rows=A.items.map((it,i)=>{const dd=diffDays(it.date,TODAY);
+  const keys=an2Rules().map(r=>an2RuleKeys(r.t)).filter(Boolean);
+  const items=A.items.map((it,i)=>({it,i})).filter(o=>!keys.some(k=>an2RuleHit(o.it.title,k)));
+  const rows=items.map(({it,i})=>{const dd=diffDays(it.date,TODAY);
     return `<div class="fr"><i style="background:${(A.gs[it.g]&&A.gs[it.g].color)||'var(--ink-3)'}"></i><b class="bd">${cf[it.conf]||'보통'}</b><span class="fd">${md(it.date)}(${WD[fromYmd(it.date).getDay()]})</span><span class="ft">${esc(it.title)}</span><span class="fn">${dd===0?'오늘':dd+'일 후'} · ${esc(it.cycle)}${it.reason?' · '+esc(it.reason):''}</span>${A.added[i]?'<b class="bd">추가됨</b>':`<button class="vbtn alt sm" data-aiadd="${i}">일정에 추가</button>`}</div>`;}).join('');
-  return h+(A.items.length?`<div class="fl">${rows}</div>`:'<div class="an2e">AI가 제안할 만한 반복 업무를 찾지 못했어요.</div>')+err+go;}
+  return h+(items.length?`<div class="fl">${rows}</div>`:'<div class="an2e">AI가 제안할 만한 반복 업무를 찾지 못했어요.</div>');}
 async function an2AiRun(){
   const A=AN2.ai;if(A.busy)return;
   const gs=an2AiGroups(an2Pat());
@@ -9537,11 +9578,11 @@ async function an2AiRun(){
   if(ok!=='1'){if(!confirm('지난 일정의 제목과 날짜(최대 40묶음)를 AI(Claude)에 보내 다음 일정을 예측합니다.\n일정 제목에 비밀번호·계정 같은 정보가 있다면 보내지 마세요.\n\n계속할까요?'))return;try{localStorage.setItem('an-ai-ok','1');}catch(_){}}
   A.busy=true;A.err='';A.gs=gs;an2Render();
   let res=null;
-  try{const call=SB.functions.invoke('cap-ai',{body:{mode:'plan',today:TODAY,groups:gs.map(G=>({t:G.label,n:G.n,d:G.dates.slice(-10),r:G.iv?an2Every(G):''}))}});
+  try{const call=SB.functions.invoke('cap-ai',{body:{mode:'plan',today:TODAY,rules:an2Rules().map(r=>r.t).slice(0,10),groups:gs.map(G=>({t:G.label,n:G.n,d:G.dates.slice(-10),r:G.iv?an2Every(G):''}))}});
     res=await Promise.race([call,new Promise(r=>setTimeout(()=>r({data:null,error:'timeout'}),30000))]);}catch(_){res=null;}
   A.busy=false;const d=res&&res.data;
-  if(d&&d.ok&&Array.isArray(d.items)){A.items=d.items;A.added={};}
-  else A.err=d&&d.error==='limit'?'오늘 AI 사용 한도를 넘었어요. 내일 다시 사용할 수 있어요.':d&&d.error==='no_key'?'AI 연결 전이에요.':'AI 응답을 받지 못했어요. 잠시 뒤 다시 눌러 주세요.';
+  if(d&&d.ok&&Array.isArray(d.items)){A.items=d.items;A.added={};A.err='';try{localStorage.setItem('an-ai-st',JSON.stringify({ok:1,at:Date.now()}));}catch(_){}}
+  else A.err=d&&d.error==='limit'?'오늘 AI 사용 한도를 넘었어요. 내일 다시 사용할 수 있어요.':d&&d.error==='no_key'?'AI 연결 전(키 미등록) · 규칙 계산 결과만 보여요.':'AI 응답을 받지 못했어요. 잠시 뒤 다시 눌러 주세요.';
   an2Render();}
 function an2AiAdd(i){
   const A=AN2.ai,it=A.items&&A.items[i];if(!it||A.added[i])return;
@@ -9550,8 +9591,22 @@ function an2AiAdd(i){
   store.items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:it.date,endDate:null,time:null,endTime:null,title:it.title,pri:false,cats:[cat],cat,note:'AI 예측 · '+(it.reason||it.cycle||''),done:false,doneAt:null,mt:NOW()});
   save();A.added[i]=1;an2Render();toastMsg('일정에 추가했어요 · '+md(it.date));
   try{renderMonth();renderDay();renderBanner();}catch(_){}}
+function an2TrAdd(){
+  const i=$('an2Tr'),t=(i&&i.value||'').trim().slice(0,120);if(!t)return;
+  const rs=an2Rules().slice();if(rs.length>=10){toastMsg('교육 내용은 10개까지 저장돼요. 안 쓰는 것을 지워 주세요');return;}
+  if(rs.some(r=>r.t===t)){toastMsg('이미 알려 준 내용이에요');return;}
+  const r={id:Date.now().toString(36)+Math.random().toString(36).slice(2,4),t,at:Date.now()};rs.push(r);
+  store.settings=store.settings||{};store.settings.aiTrain=rs;store.settingsMt=NOW();save();
+  const ks=an2RuleKeys(t);AN2.ai.items=AN2.ai.items;an2Render();
+  const n=an2Pat().filter(G=>G.stop===r.id).length;
+  toastMsg(ks?(n?`추정 ${n}묶음을 뺐어요`:'저장했어요 · 해당하는 반복 업무는 없어요'):'저장했어요 · 다음 추정부터 AI가 따라요');}
+function an2TrDel(id){
+  store.settings=store.settings||{};store.settings.aiTrain=an2Rules().filter(r=>r.id!==id);store.settingsMt=NOW();save();an2Render();toastMsg('삭제했어요 · 추정에 다시 나와요');}
+$('an2').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='an2Tr'&&!e.isComposing){e.preventDefault();an2TrAdd();}});
 $('an2').addEventListener('click',e=>{
-  if(e.target.closest('#an2AiGo')){an2AiRun();return;}
+  if(e.target.closest('#an2Go')){an2Render();if(AN2.who==='me')an2AiRun();return;}
+  if(e.target.closest('#an2TrAdd')){an2TrAdd();return;}
+  const td=e.target.closest('[data-trdel]');if(td){an2TrDel(td.dataset.trdel);return;}
   const ad=e.target.closest('[data-aiadd]');if(ad)an2AiAdd(+ad.dataset.aiadd);});
 function an2Render(){
   const pats=an2Pat();
@@ -9559,7 +9614,8 @@ function an2Render(){
   const ow=(()=>{try{return viewOwners();}catch(_){return [];}})(),oth=an2Others();
   if(AN2.who!=='me'&&!ow.some(o=>o.id===AN2.who))AN2.who='me';
   const whoSel=`<select id="an2Who" class="full"><option value="me">대상: 내 일정</option>${ow.map(o=>{const n=oth.filter(x=>x.owner===o.id).length;return `<option value="${o.id}"${AN2.who===o.id?' selected':''}>대상: ${esc(o.name)}${o.title?' '+esc(o.title):''} · 공개 ${n}건</option>`;}).join('')}</select>`;
-  let h=`<div class="an2ctl">${whoSel}<select id="an2Cat"${AN2.who!=='me'?' disabled':''}><option value="">분류 전체</option>${store.cats.map(c=>`<option value="${c.id}"${AN2.cat===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select>
+  AN2._pats=pats;
+  let h=an2TopHTML(pats)+`<div class="an2ctl">${whoSel}<select id="an2Cat"${AN2.who!=='me'?' disabled':''}><option value="">분류 전체</option>${store.cats.map(c=>`<option value="${c.id}"${AN2.cat===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select>
     <div class="seg2">${sc.map(x=>`<button data-sc2="${x[0]}" class="${AN2.scale===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
     <div class="seg2 full">${md2.map(x=>`<button data-m2="${x[0]}" class="${AN2.mode===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
     <div class="pernav full"><button data-sh="-1">‹</button><span class="lb">${an2Label()}</span><button data-sh="1">›</button><button class="tb" data-sh="0">오늘</button></div></div>`;
@@ -9940,7 +9996,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v299';
+const APPVER=/*ver*/'v300';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
