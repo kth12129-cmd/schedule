@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v303">
+<meta name="app-ver" content="v304">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -1755,6 +1755,7 @@ a.hbtn{text-decoration:none;display:inline-flex;align-items:center;justify-conte
 .xd-opt b{display:block;font-size:14px;font-weight:650}.xd-opt span{display:block;margin-top:3px;font-size:12px;color:var(--ink-3);line-height:1.45}
 .xd-opt:hover:not(:disabled){border-color:var(--navy);background:color-mix(in srgb,var(--navy) 5%,transparent)}.xd-opt:disabled{opacity:.45}
 .xd-chk{display:flex;align-items:center;gap:8px;margin:4px 0 2px;font-size:12.5px;color:var(--ink-2)}
+.xc-b{margin-top:8px}.xc-b p{margin:0 0 6px;font-size:14px;line-height:1.5;color:var(--ink-2)}
 .xd-act{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap}
 .xd-act button{height:36px;padding:0 15px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:13px;white-space:nowrap}
 .xd-act .go{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:650}.xd-act button:disabled{opacity:.4}
@@ -6606,6 +6607,14 @@ function pickDel(ids){ids=[...ids].filter(id=>store.items.some(i=>i.id===id));if
   new MutationObserver(()=>{if(!sh.classList.contains('open')&&snipWait&&!snipHid)snipStop();}).observe(sh,{attributes:true,attributeFilter:['class']});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&snipWait)snipStop();});
   document.addEventListener('mousedown',()=>{if(snipWait)setTimeout(()=>{try{snipCheck();}catch(e){}},250);},true);})();
+/* 앱 안 확인창 (브라우저 기본 확인창은 주소가 제목으로 떠서 대체) */
+function xConfirm(title,lines,okLabel){return new Promise(res=>{
+  let d=document.getElementById('xcDlg');if(!d){d=document.createElement('div');d.id='xcDlg';d.className='xdlg';document.body.appendChild(d);}
+  d.innerHTML=`<div class="xd-card" role="dialog" aria-label="${esc(title)}"><h3>${esc(title)}</h3><div class="xc-b">${lines.map(l=>`<p>${esc(l)}</p>`).join('')}</div><div class="xd-act"><button type="button" data-xc="0">취소</button><button type="button" class="go" data-xc="1">${esc(okLabel||'확인')}</button></div></div>`;
+  const end=v=>{d.classList.remove('on');d.onclick=d.onkeydown=null;res(v);};
+  d.onclick=e=>{if(e.target===d)return end(false);const b=e.target.closest('[data-xc]');if(b)end(b.dataset.xc==='1');};
+  d.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();end(false);}};
+  d.classList.add('on');const g=d.querySelector('.go');if(g)g.focus();});}
 /* 메일 보내기: 메일 프로그램 열기 또는 그룹웨어 메일에 붙여 넣도록 복사 */
 function mailPick(to,subj,body,people){
   let d=document.getElementById('mailDlg');if(!d){d=document.createElement('div');d.id='mailDlg';d.className='xdlg';document.body.appendChild(d);}
@@ -6642,7 +6651,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='업무 분석 창에서 추정 버튼과 알려주기(AI 교육) 칸을 맨 위에서 달력·차트 아래로 옮겼어요. 맨 위에는 대상·분류·기간 선택이 먼저 보여요.';
+const RELNOTE='업무 분석의 AI 안내창을 앱 안 확인창으로 바꿨어요. 제목은 「알림메시지」, 내용은 두 줄로 줄였어요(주소 대신 앱 이름이 보이고, 취소·확인 버튼이 오른쪽에 맞춰져요).';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9581,7 +9590,7 @@ async function an2AiRun(){
   if(gs.length<2){A.err='반복된 기록이 부족해요';an2Render();return;}
   if(typeof SB==='undefined'||!SB||!session){A.err='로그인 후 사용할 수 있어요';an2Render();return;}
   let ok='';try{ok=localStorage.getItem('an-ai-ok')||'';}catch(_){}
-  if(ok!=='1'){if(!confirm('지난 일정의 제목과 날짜(최대 40묶음)를 AI(Claude)에 보내 다음 일정을 예측합니다.\n일정 제목에 비밀번호·계정 같은 정보가 있다면 보내지 마세요.\n\n계속할까요?'))return;try{localStorage.setItem('an-ai-ok','1');}catch(_){}}
+  if(ok!=='1'){if(!await xConfirm('알림메시지',['지난 일정을 기준으로 다음 일정을 예측합니다.','일정 제목에 비밀번호·계정 같은 정보가 있다면 보내지 마세요.']))return;try{localStorage.setItem('an-ai-ok','1');}catch(_){}}
   A.busy=true;A.err='';A.gs=gs;an2Render();
   let res=null;
   try{const call=SB.functions.invoke('cap-ai',{body:{mode:'plan',today:TODAY,rules:an2Rules().map(r=>r.t).slice(0,10),groups:gs.map(G=>({t:G.label,n:G.n,d:G.dates.slice(-10),r:G.iv?an2Every(G):''}))}});
@@ -10004,7 +10013,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v303';
+const APPVER=/*ver*/'v304';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
