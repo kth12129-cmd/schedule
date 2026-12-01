@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v304">
+<meta name="app-ver" content="v305">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3316,7 +3316,7 @@ body.pdrag-on{user-select:none;-webkit-user-select:none}
 
 .an2top{display:flex;align-items:center;gap:10px;margin:14px 0 8px}.an2top .vbtn{flex:none;min-width:72px;height:38px}
 .an2st{font-size:12.5px;color:var(--ink-3);min-width:0;line-height:1.35}.an2st.bad{color:var(--ink-2);font-weight:600}
-.an2tr{margin:0 0 10px}.an2ti{display:flex;gap:8px}.an2ti input{flex:1;min-width:0;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0 10px;font-size:14px}.an2ti .vbtn{flex:none;height:38px;white-space:nowrap}
+.an2tr{margin:0 0 10px}.an2g{font-size:12.5px;color:var(--ink-3);margin:0 0 6px;line-height:1.4}.an2ti{display:flex;gap:8px}.an2ti input{flex:1;min-width:0;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0 10px;font-size:14px}.an2ti .vbtn{flex:none;height:38px;white-space:nowrap}
 .an2r{display:flex;align-items:center;gap:8px;min-height:32px;padding:2px 2px;border-bottom:1px solid var(--line);font-size:13px}.an2r .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}.an2r em{flex:none;font-style:normal;font-size:12px;color:var(--ink-3)}.an2r button{flex:none;width:28px;height:28px;background:none;color:var(--ink-3);font-size:14px;border-radius:6px}.an2r button:hover{background:var(--field)}
 </style>
 </head>
@@ -6651,7 +6651,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='업무 분석의 AI 안내창을 앱 안 확인창으로 바꿨어요. 제목은 「알림메시지」, 내용은 두 줄로 줄였어요(주소 대신 앱 이름이 보이고, 취소·확인 버튼이 오른쪽에 맞춰져요).';
+const RELNOTE='업무 분석의 AI가 실패하면 이유를 구체적으로 알려줘요(키·크레딧·시간 초과·답 형식 등). AI 서버도 답이 길어 잘리는 경우를 줄였어요. 알려주기 칸 위에 「AI는 일정을 학습합니다. 예) 00은 끝났어.」 안내를 넣었어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9571,7 +9571,7 @@ function an2TopHTML(pats){
   const rr=rs.map(r=>{const ks=an2RuleKeys(r.t),n=pats.filter(G=>G.stop===r.id).length;
     return `<div class="an2r"><span class="t">${esc(r.t)}</span><em>${ks?(n?`추정 ${n}묶음 중지`:'해당 업무 없음'):'AI에 전달'}</em><button type="button" data-trdel="${r.id}" aria-label="삭제">✕</button></div>`;}).join('');
   return `<div class="an2top"><button class="vbtn" id="an2Go"${A.busy?' disabled':''}>추정</button><span class="an2st${A.err?' bad':''}">${msg}</span></div>
-    <div class="an2tr"><div class="an2ti"><input id="an2Tr" maxlength="120" placeholder="AI 교육 · 예) AI 차수 교육은 끝났어" autocomplete="off"><button type="button" class="vbtn alt" id="an2TrAdd">알려주기</button></div>${rr}</div>`;}
+    <div class="an2tr"><div class="an2g">AI는 일정을 학습합니다. 예) 00은 끝났어.</div><div class="an2ti"><input id="an2Tr" maxlength="120" placeholder="알려줄 내용" autocomplete="off"><button type="button" class="vbtn alt" id="an2TrAdd">알려주기</button></div>${rr}</div>`;}
 function an2AiBox(pats){
   if(AN2.who!=='me')return '';
   const A=AN2.ai,gs=an2AiGroups(pats);
@@ -9584,6 +9584,18 @@ function an2AiBox(pats){
   const rows=items.map(({it,i})=>{const dd=diffDays(it.date,TODAY);
     return `<div class="fr"><i style="background:${(A.gs[it.g]&&A.gs[it.g].color)||'var(--ink-3)'}"></i><b class="bd">${cf[it.conf]||'보통'}</b><span class="fd">${md(it.date)}(${WD[fromYmd(it.date).getDay()]})</span><span class="ft">${esc(it.title)}</span><span class="fn">${dd===0?'오늘':dd+'일 후'} · ${esc(it.cycle)}${it.reason?' · '+esc(it.reason):''}</span>${A.added[i]?'<b class="bd">추가됨</b>':`<button class="vbtn alt sm" data-aiadd="${i}">일정에 추가</button>`}</div>`;}).join('');
   return h+(items.length?`<div class="fl">${rows}</div>`:'<div class="an2e">AI가 제안할 만한 반복 업무를 찾지 못했어요.</div>');}
+function an2AiErr(d,res){
+  if(!d){const e=res&&res.error;const m=e&&e!=='timeout'&&e.message?String(e.message).slice(0,60):'';
+    return e==='timeout'?'AI 응답이 늦어요(30초). 잠시 뒤 다시 눌러 주세요.':'AI 서버에 연결하지 못했어요'+(m?' · '+m:'');}
+  const c=String(d.error||'');
+  if(c==='limit')return '오늘 AI 사용 한도를 넘었어요. 내일 다시 사용할 수 있어요.';
+  if(c==='no_key')return 'AI 연결 전(키 미등록) · 규칙 계산 결과만 보여요.';
+  if(c==='api_401'||c==='api_403')return 'AI 키가 올바르지 않아요. 관리자에게 키 확인을 요청해 주세요.';
+  if(c==='api_429')return 'AI 요청이 몰렸어요. 잠시 뒤 다시 눌러 주세요.';
+  if(c==='api_400'&&/credit/i.test(d.msg||''))return 'AI 크레딧이 부족해요. 관리자에게 충전을 요청해 주세요.';
+  if(c==='parse')return 'AI 답을 읽지 못했어요. 다시 눌러 주세요.'+(d.stop==='max_tokens'?' (답이 길어 잘림)':'');
+  if(c.startsWith('api_'))return 'AI 오류('+c.slice(4)+')'+(d.msg?' · '+String(d.msg).slice(0,60):'');
+  return 'AI 처리 오류'+(d.msg?' · '+String(d.msg).slice(0,60):'');}
 async function an2AiRun(){
   const A=AN2.ai;if(A.busy)return;
   const gs=an2AiGroups(an2Pat());
@@ -9597,7 +9609,7 @@ async function an2AiRun(){
     res=await Promise.race([call,new Promise(r=>setTimeout(()=>r({data:null,error:'timeout'}),30000))]);}catch(_){res=null;}
   A.busy=false;const d=res&&res.data;
   if(d&&d.ok&&Array.isArray(d.items)){A.items=d.items;A.added={};A.err='';try{localStorage.setItem('an-ai-st',JSON.stringify({ok:1,at:Date.now()}));}catch(_){}}
-  else A.err=d&&d.error==='limit'?'오늘 AI 사용 한도를 넘었어요. 내일 다시 사용할 수 있어요.':d&&d.error==='no_key'?'AI 연결 전(키 미등록) · 규칙 계산 결과만 보여요.':'AI 응답을 받지 못했어요. 잠시 뒤 다시 눌러 주세요.';
+  else A.err=an2AiErr(d,res);
   an2Render();}
 function an2AiAdd(i){
   const A=AN2.ai,it=A.items&&A.items[i];if(!it||A.added[i])return;
@@ -10013,7 +10025,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v304';
+const APPVER=/*ver*/'v305';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
