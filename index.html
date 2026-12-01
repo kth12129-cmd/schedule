@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v302">
+<meta name="app-ver" content="v303">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3313,7 +3313,7 @@ html.noauth:has(#authSheet.open) .logintop{display:none}
 .og-ghost{position:fixed;z-index:9999;pointer-events:none;padding:5px 10px;border-radius:8px;background:var(--ink);color:var(--page);font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
 body.pdrag-on{user-select:none;-webkit-user-select:none}
 
-.an2top{display:flex;align-items:center;gap:10px;margin:2px 0 8px}.an2top .vbtn{flex:none;min-width:72px;height:38px}
+.an2top{display:flex;align-items:center;gap:10px;margin:14px 0 8px}.an2top .vbtn{flex:none;min-width:72px;height:38px}
 .an2st{font-size:12.5px;color:var(--ink-3);min-width:0;line-height:1.35}.an2st.bad{color:var(--ink-2);font-weight:600}
 .an2tr{margin:0 0 10px}.an2ti{display:flex;gap:8px}.an2ti input{flex:1;min-width:0;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0 10px;font-size:14px}.an2ti .vbtn{flex:none;height:38px;white-space:nowrap}
 .an2r{display:flex;align-items:center;gap:8px;min-height:32px;padding:2px 2px;border-bottom:1px solid var(--line);font-size:13px}.an2r .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}.an2r em{flex:none;font-style:normal;font-size:12px;color:var(--ink-3)}.an2r button{flex:none;width:28px;height:28px;background:none;color:var(--ink-3);font-size:14px;border-radius:6px}.an2r button:hover{background:var(--field)}
@@ -6642,7 +6642,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='초대 메일 보내기에 「Gmail로 쓰기(웹)」를 넣었어요. 맥에서 기본 메일 앱이 설정되어 있지 않아도 새 탭에서 Gmail 쓰기 창이 열리고, 여러 명이면 받는 사람이 숨은참조로 들어가요. 그룹 초대 메일도 같은 창을 써요.';
+const RELNOTE='업무 분석 창에서 추정 버튼과 알려주기(AI 교육) 칸을 맨 위에서 달력·차트 아래로 옮겼어요. 맨 위에는 대상·분류·기간 선택이 먼저 보여요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9621,12 +9621,13 @@ function an2Render(){
   if(AN2.who!=='me'&&!ow.some(o=>o.id===AN2.who))AN2.who='me';
   const whoSel=`<select id="an2Who" class="full"><option value="me">대상: 내 일정</option>${ow.map(o=>{const n=oth.filter(x=>x.owner===o.id).length;return `<option value="${o.id}"${AN2.who===o.id?' selected':''}>대상: ${esc(o.name)}${o.title?' '+esc(o.title):''} · 공개 ${n}건</option>`;}).join('')}</select>`;
   AN2._pats=pats;
-  let h=an2TopHTML(pats)+`<div class="an2ctl">${whoSel}<select id="an2Cat"${AN2.who!=='me'?' disabled':''}><option value="">분류 전체</option>${store.cats.map(c=>`<option value="${c.id}"${AN2.cat===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select>
+  let h=`<div class="an2ctl">${whoSel}<select id="an2Cat"${AN2.who!=='me'?' disabled':''}><option value="">분류 전체</option>${store.cats.map(c=>`<option value="${c.id}"${AN2.cat===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select>
     <div class="seg2">${sc.map(x=>`<button data-sc2="${x[0]}" class="${AN2.scale===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
     <div class="seg2 full">${md2.map(x=>`<button data-m2="${x[0]}" class="${AN2.mode===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
     <div class="pernav full"><button data-sh="-1">‹</button><span class="lb">${an2Label()}</span><button data-sh="1">›</button><button class="tb" data-sh="0">오늘</button></div></div>`;
   if(AN2.who!=='me'){const o=ow.find(x=>x.id===AN2.who);h+=`<div class="an2who">${esc(o?o.name:'팀원')} 님이 공개한 일정만으로 분석합니다 · 인수인계용 (비공개 일정은 포함되지 않음)</div>`;}
   h+=AN2.mode==='cal'?an2Cal(pats):an2Chart(pats);
+  h+=an2TopHTML(pats);
   h+=an2Forecast(pats);
   h+=an2AiBox(pats);
   $('an2').innerHTML=h;
@@ -10003,7 +10004,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v302';
+const APPVER=/*ver*/'v303';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
