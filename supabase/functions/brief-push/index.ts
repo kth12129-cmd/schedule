@@ -35,11 +35,11 @@ function kst() {
 function payload(data: any, t: ReturnType<typeof kst>) {
   const items = (data?.items || []).filter((i: any) => !i.done && (i.date === t.day || (i.endDate && i.date <= t.day && t.day <= i.endDate)));
   items.sort((a: any, b: any) => (a.time || "99:99") < (b.time || "99:99") ? -1 : 1);
-  const title = items.length ? `오늘 ${items.length}건 · ${t.m}/${t.dd}(${t.wd})` : `${t.m}/${t.dd}(${t.wd}) 일정 없음`;
+  const title = items.length ? `오늘 ${items.length}건 · ${t.m}/${t.dd}(${t.wd})` : `오늘 일정이 등록되지 않았습니다`;
   /* 시간을 지정한 일정만 시간을 앞에 붙이고, 지정하지 않은 일정은 제목만 보여줌 */
   const body = items.length
     ? items.slice(0, 4).map((i: any) => `${i.time ? i.time + "  " : ""}${cut(i.title, 14)}`).join("\n") + (items.length > 4 ? `\n외 ${items.length - 4}건` : "")
-    : "오늘은 예정된 일정이 없어요.";
+    : "금일 일정을 등록해주세요.";
   return { title, body, url: "./?brief=1", tag: "brief-" + t.day };
 }
 async function sendTo(userId: string, pl: unknown, ttl = 6 * 3600) {
@@ -66,7 +66,11 @@ async function teamOf(uid: string, only?: string[]): Promise<string[]> {
   if (!me) return [];
   const { data: mem } = await admin.from("team_members").select("user_id").eq("team_id", me.team_id).neq("user_id", uid);
   const ids = (mem || []).map((x: any) => x.user_id);
-  return only && only.length ? ids.filter((x: string) => only.includes(x)) : ids;
+  /* 상대가 승인한 사람에게만 보냄: notify_consent(requester=보내는 사람, target=받는 사람, approved) */
+  const { data: ok } = await admin.from("notify_consent").select("target").eq("requester", uid).eq("status", "approved");
+  const allowed = new Set((ok || []).map((x: any) => x.target));
+  const okIds = ids.filter((x: string) => allowed.has(x));
+  return only && only.length ? okIds.filter((x: string) => only.includes(x)) : okIds;
 }
 async function nameOf(uid: string) {
   const { data } = await admin.from("team_members").select("name").eq("user_id", uid).maybeSingle();
@@ -214,7 +218,9 @@ Deno.serve(async (req) => {
       const { data: lg } = await admin.from("push_log").select("day").eq("user_id", r.user_id).eq("day", t.day).maybeSingle();
       if (lg) continue;
       const res = await sendTo(r.user_id, payload(r.data, t));
-      if (res.subs) await admin.from("push_log").insert({ user_id: r.user_id, day: t.day });
+      /* 실제로 한 기기라도 보냈을 때만 "보냄"으로 기록 — 실패하면 30분 안에 다시 시도 */
+      if (res.ok) await admin.from("push_log").insert({ user_id: r.user_id, day: t.day });
+      else if (res.subs) detail.push({ user: r.user_id.slice(0, 8), brief: res.errs });
       sent += res.ok;
     }
     if (!body?.test) {
