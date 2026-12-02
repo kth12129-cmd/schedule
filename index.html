@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v307">
+<meta name="app-ver" content="v308">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6651,7 +6651,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='아침 알림을 보낸 기록을 실제로 도착했을 때만 남기도록 고쳐, 전달에 실패하면 30분 안에 다시 시도해요. 오늘 일정이 없으면 \'오늘 일정이 등록되지 않았습니다 · 금일 일정을 등록해주세요.\'로 알려요. 팀원에게 가는 일정 알림은 상대가 승인한 사람에게만 가도록 막았어요(승인 요청 화면은 준비 중). 아침 알림이 오지 않으면 설정 → 알림에서 \'다시 연결\'을 눌러 주세요.';
+const RELNOTE='초대 메시지(문자·카톡·메일)를 3단계로 쉽게 바꿨어요. ① 링크 누르기 ② 가입하면 초대 코드 자동 입력 ③ 홈 화면에 추가. 받는 사람이 아이폰·안드로이드 어느 쪽이든 따라 할 수 있어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -7429,6 +7429,8 @@ let orgEd=null,orgAddMsg='';
 const fmtPh=v=>{const d=String(v||'').replace(/\D/g,'');return d.length===11?`${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`:d.length===10?`${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}`:d;};
 let orgPh=new Set(),orgGForm=null,orgGSel=new Set(),orgGSelMode=false,orgGReq=[];
 const orgSite=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+const invText=(who,link,gname,code)=>`[TY-Scheduler] ${who?who+'님이 ':''}일정 앱에 초대했습니다\n${gname?`그룹: ${gname}\n`:''}\n① 아래 링크를 누르세요 (아이폰은 사파리, 안드로이드는 크롬)\n${link}\n② 가입하면 ${code?'초대 코드가 자동으로 입력돼요':'바로 사용할 수 있어요'}\n③ 공유 버튼 → "홈 화면에 추가"하면 앱처럼 열려요${code?`\n\n(코드가 안 들어가면 직접 입력: ${code})`:''}`;
+
 const orgG=()=>typeof orgSel==='string'&&orgSel.startsWith('g:')?orgSel.slice(2):null;
 function orgGPeople(gid){const out=[];
   ((TS2.gpl||{})[gid]||[]).forEach(p=>out.push(p));
@@ -7464,7 +7466,7 @@ function orgGBarOld(){
     <em>함께 넣기는 원래 소속을 그대로 두고 그룹에 추가해요 (중복 배정)</em></div>`;}
 function orgSmsInfo(){
   return `<details class="osm-d"><summary>문자·메일로 보낼 내용 (사이트 · 참여 코드 · QR)</summary><div class="osm-p"><div class="qr">${tsQr(orgSite())}</div><div class="osm-m"><div><i>사이트</i>${esc(orgSite())}</div>${team?`<div><i>${esc(team.name)} 참여 코드</i><b>${esc(team.code)}</b></div>`:''}<em>문자·메일 본문에는 사이트 주소, 참여 코드, QR 이미지 주소가 들어갑니다. QR 이미지 파일은 "QR 이미지 공유"로 따로 보낼 수 있습니다.</em></div></div></details>`;}
-function orgSmsText(){const g0=orgG()?(TS2.groups||[]).find(x=>x.id===orgG()):null;return `[TY-Scheduler] 일정 앱 안내\n접속: ${orgSite()}\n${g0&&g0.code?`${g0.name} 그룹 코드: ${g0.code}\n`:team?`${team.name} 참여 코드: ${team.code}\n`:''}휴대폰 브라우저에서 위 주소를 열고 가입한 뒤 "홈 화면에 추가"하면 설치됩니다.`;}
+function orgSmsText(){const g0=orgG()?(TS2.groups||[]).find(x=>x.id===orgG()):null;return invText('',g0&&g0.code?tsLink(g0.code):orgSite(),g0&&g0.code?g0.name:'',g0&&g0.code?g0.code:'');}
 function orgMembersHTML(){
   const me=tmMe(),q=orgQ.trim();
   let ppl=orgVisible();
@@ -7669,7 +7671,7 @@ $('tmBody').addEventListener('click',async e=>{
   if(t0.id==='osmClr'){orgPh.clear();return orgRender();}
   if(t0.id==='osmMail'){const L=orgVisible().filter(p=>orgPh.has(p.id)&&p.email);if(!L.length){toastMsg('선택한 사람 중 메일이 있는 사람이 없어요');return;}
     const who=(typeof myName==='function'&&myName())||'';
-    const body=(who?`${who}님이 TY-Scheduler 일정 앱에 초대합니다.\n\n`:'')+orgSmsText()+`\nQR 이미지: ${orgSite().replace(/\/?$/,'/')}qr.png`;
+    const body=orgSmsText().replace('[TY-Scheduler] ','[TY-Scheduler] '+(who?who+'님이 ':''))+`\nQR 이미지: ${orgSite().replace(/\/?$/,'/')}qr.png`;
     const sep=/Windows/i.test(navigator.userAgent)?';':',';
     const to=L.map(p=>p.email).join(sep),subj='[TY-Scheduler] 일정 앱 안내 및 참여 코드'+(who?` (${who})`:'');
     mailPick(to,subj,body,L.map(p=>({name:p.name,email:p.email})));
@@ -9975,7 +9977,7 @@ $('ts').addEventListener('click',async e=>{
     tsRender();tsLoadMemos();return;}
   const sb=e.target.closest('[data-tssend]');
   if(sb&&TS2.send){const g=TS2.groups.find(x=>x.id===TS2.gid);if(!g)return;const k=sb.dataset.tssend,ids=[...TS2.send.sel];
-    if(k==='share'){const lk=tsLink(g.code),tx=`${tsNameOf(tsMeId())}님이 '${g.name}' 그룹에 초대했습니다.\n초대 코드: ${g.code}\n바로 참여: ${lk}`;
+    if(k==='share'){const lk=tsLink(g.code),tx=invText(tsNameOf(tsMeId()),lk,g.name,g.code);
       try{const svg=tsQr(lk),url=URL.createObjectURL(new Blob([svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"')],{type:'image/svg+xml'}));
         const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url;});
         const c=document.createElement('canvas');c.width=c.height=480;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,480,480);x.imageSmoothingEnabled=false;x.drawImage(img,0,0,480,480);
@@ -9991,7 +9993,7 @@ $('ts').addEventListener('click',async e=>{
       TS2.send.sel.clear();toastMsg(`${r.data.sent}명에게 초대를 보냈어요`);tsRender();return;}
     if(k==='mail'){await SB.rpc('group_invite',{p_gid:g.id,p_uids:ids,p_from:tsNameOf(tsMeId())});
       const r=await SB.rpc('group_invite_emails',{p_gid:g.id,p_uids:ids});const to=(r.data||[]).join(',');
-      const body=`${tsNameOf(tsMeId())}님이 '${g.name}' 그룹에 초대했습니다.\n\n초대 코드: ${g.code}\n바로 참여: ${tsLink(g.code)}\n\n링크를 열거나 앱의 팀 일정 > 코드로 참여에 코드를 입력하세요.`;
+      const body=invText(tsNameOf(tsMeId()),tsLink(g.code),g.name,g.code);
       if(!to){toastMsg('선택한 사람의 메일 주소가 없어요');return;}
       mailPick(to,`[TY-Scheduler] '${g.name}' 그룹 초대`,body);return;}}
   const gb=e.target.closest('[data-tsg]');
@@ -10025,7 +10027,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v307';
+const APPVER=/*ver*/'v308';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
