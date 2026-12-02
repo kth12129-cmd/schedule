@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v308">
+<meta name="app-ver" content="v309">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3318,6 +3318,24 @@ body.pdrag-on{user-select:none;-webkit-user-select:none}
 .an2st{font-size:12.5px;color:var(--ink-3);min-width:0;line-height:1.35}.an2st.bad{color:var(--ink-2);font-weight:600}
 .an2tr{margin:0 0 10px}.an2g{font-size:12.5px;color:var(--ink-3);margin:0 0 6px;line-height:1.4}.an2ti{display:flex;gap:8px}.an2ti input{flex:1;min-width:0;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0 10px;font-size:14px}.an2ti .vbtn{flex:none;height:38px;white-space:nowrap}
 .an2r{display:flex;align-items:center;gap:8px;min-height:32px;padding:2px 2px;border-bottom:1px solid var(--line);font-size:13px}.an2r .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}.an2r em{flex:none;font-style:normal;font-size:12px;color:var(--ink-3)}.an2r button{flex:none;width:28px;height:28px;background:none;color:var(--ink-3);font-size:14px;border-radius:6px}.an2r button:hover{background:var(--field)}
+
+/* 처음 사용 안내 */
+#welcome{position:fixed;inset:0;z-index:99990;background:rgba(20,24,40,.55);display:none;align-items:center;justify-content:center;padding:16px}
+#welcome.on{display:flex}
+#welcome .wlc{background:var(--card,#fff);color:var(--ink,#1b1f2a);width:100%;max-width:420px;max-height:calc(100dvh - 32px);overflow:auto;border-radius:14px;padding:22px 20px 18px;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+#welcome .wlc-st{font-size:12px;color:var(--mute,#6b7280);margin-bottom:6px}
+#welcome .wlc h2{margin:0 0 6px;font-size:19px;line-height:1.35}
+#welcome .wlc p{margin:0 0 14px;font-size:14px;line-height:1.55;color:var(--mute,#4b5563)}
+#welcome .wlc input{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:1px solid var(--line,#cfd4dc);border-radius:10px;background:var(--bg,#fff);color:inherit}
+#welcome .wlc-ex{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+#welcome .wlc-ex button{font-size:13px;padding:6px 10px;border-radius:14px;border:1px solid var(--line,#cfd4dc);background:transparent;color:inherit;cursor:pointer}
+#welcome .wlc-go{display:block;width:100%;box-sizing:border-box;font-size:16px;font-weight:700;padding:13px;border:0;border-radius:10px;background:var(--navy,#26346e);color:#fff;cursor:pointer}
+#welcome .wlc-go[disabled]{opacity:.45}
+#welcome .wlc-sk{display:block;width:100%;margin-top:8px;padding:10px;font-size:14px;border:0;background:transparent;color:var(--mute,#6b7280);cursor:pointer}
+#welcome .wlc-ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:n}
+#welcome .wlc-ol li{counter-increment:n;display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line,#e5e7eb);font-size:14px;line-height:1.5}
+#welcome .wlc-ol li:before{content:counter(n);flex:0 0 22px;height:22px;border-radius:50%;background:var(--navy,#26346e);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+#welcome .wlc-ok{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:rgba(47,125,107,.12);font-size:14px}
 </style>
 </head>
 <body>
@@ -3357,6 +3375,7 @@ body.pdrag-on{user-select:none;-webkit-user-select:none}
   </div>
 </header>
 
+<div id="welcome" role="dialog" aria-modal="true" aria-label="처음 사용 안내"></div>
 <div id="banner"></div>
 
 <section class="view on" id="v-cal">
@@ -6651,7 +6670,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='초대 메시지(문자·카톡·메일)를 3단계로 쉽게 바꿨어요. ① 링크 누르기 ② 가입하면 초대 코드 자동 입력 ③ 홈 화면에 추가. 받는 사람이 아이폰·안드로이드 어느 쪽이든 따라 할 수 있어요.';
+const RELNOTE='처음 가입하면 "할 일 하나 적기 → 아침 알림 받기" 2단계 안내가 나와요(아이폰은 홈 화면에 추가 방법도 안내). 그룹 초대 메일에도 QR 링크를 넣었어요. 카톡·공유 보내기는 QR 이미지를 함께 보내요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9993,7 +10012,7 @@ $('ts').addEventListener('click',async e=>{
       TS2.send.sel.clear();toastMsg(`${r.data.sent}명에게 초대를 보냈어요`);tsRender();return;}
     if(k==='mail'){await SB.rpc('group_invite',{p_gid:g.id,p_uids:ids,p_from:tsNameOf(tsMeId())});
       const r=await SB.rpc('group_invite_emails',{p_gid:g.id,p_uids:ids});const to=(r.data||[]).join(',');
-      const body=invText(tsNameOf(tsMeId()),tsLink(g.code),g.name,g.code);
+      const body=invText(tsNameOf(tsMeId()),tsLink(g.code),g.name,g.code)+`\n\nQR로 열기(휴대폰 카메라): ${orgSite().replace(/\/?$/,'/')}qr.png`;
       if(!to){toastMsg('선택한 사람의 메일 주소가 없어요');return;}
       mailPick(to,`[TY-Scheduler] '${g.name}' 그룹 초대`,body);return;}}
   const gb=e.target.closest('[data-tsg]');
@@ -10027,7 +10046,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v308';
+const APPVER=/*ver*/'v309';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -10138,6 +10157,7 @@ async function onAuth(){
     setSync('on','동기화됨 · '+(session.user.email||''));
     try{vocNotice();}catch(_){}
     try{if(pushHere()&&'Notification'in window&&Notification.permission==='granted')pushEnable(false).catch(()=>{});}catch(_){}
+    try{setTimeout(welcomeMaybe,1500);}catch(_){}
     dirty=true;doPush();
     loadShares();startShareWatch();loadTeam();
   }
@@ -11802,6 +11822,53 @@ async function pushEnable(force){
   if(r.error)throw r.error;
   if(force){try{await SB.from('push_subs').delete().eq('user_id',u.id).neq('endpoint',j.endpoint);}catch(_){}}
   try{localStorage.setItem('push-on','1');}catch(e){}
+}
+
+/* ── 처음 사용 안내: 1) 할 일 하나 적기 2) 아침 알림 받기 ── */
+const WL={step:1,added:'',push:''};
+const wlDone=()=>{try{localStorage.setItem('ty-welcome','1');}catch(_){}};
+function wlRender(){
+  const el=$('welcome');if(!el)return;
+  const ios=/iPhone|iPad/.test(navigator.userAgent),canPush='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+  let h='';
+  if(WL.step===1){
+    h=`<div class="wlc-st">1 / 2</div><h2>오늘 할 일을 하나 적어 보세요</h2>
+    <p>날짜와 시간을 같이 적으면 알아서 달력에 넣어 드려요.</p>
+    <input id="wlIn" placeholder="예) 내일 오후 3시 회의" autocomplete="off" enterkeyhint="done" maxlength="120">
+    <div class="wlc-ex"><button type="button" data-wlx="내일 오전 9시 현장 점검">내일 오전 9시 현장 점검</button><button type="button" data-wlx="금요일 오후 2시 주간 보고">금요일 오후 2시 주간 보고</button></div>
+    <button class="wlc-go" id="wlAdd" type="button" disabled>추가하기</button>
+    <button class="wlc-sk" data-wl="skip1" type="button">나중에 할게요</button>`;
+  }else{
+    const need=!canPush&&ios;
+    h=`<div class="wlc-st">2 / 2</div><h2>아침마다 오늘 일정을 알려 드려요</h2>
+    ${WL.added?`<div class="wlc-ok">'${esc(WL.added)}' 일정을 등록했어요.</div>`:''}
+    ${need?`<p>아이폰은 홈 화면에 추가해야 알림이 와요.</p><ol class="wlc-ol"><li>사파리 아래의 공유 버튼(□↑)을 누르세요</li><li>"홈 화면에 추가"를 누르세요</li><li>홈 화면에 생긴 아이콘으로 다시 열고, 이 안내에서 "알림 받기"를 누르세요</li></ol>`
+      :`<p>매일 아침 07:30에 오늘 일정을 알림으로 보내 드려요. 일정이 없으면 등록하라고 알려 드려요.</p>`}
+    ${WL.push?`<div class="wlc-ok">${esc(WL.push)}</div>`:''}
+    ${need?'':`<button class="wlc-go" id="wlPush" type="button">알림 받기</button>`}
+    <button class="wlc-${need?'go':'sk'}" data-wl="fin" type="button">${need?'확인했어요':(WL.push&&/연결했/.test(WL.push)?'시작하기':'알림 없이 시작')}</button>`;
+  }
+  el.innerHTML=`<div class="wlc">${h}</div>`;el.classList.add('on');
+  const inp=$('wlIn'),ad=$('wlAdd');
+  if(inp){inp.oninput=()=>{ad.disabled=!inp.value.trim();};inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ad.click();}};setTimeout(()=>{try{inp.focus();}catch(_){}} ,200);}
+}
+function wlClose(){wlDone();const el=$('welcome');if(el){el.classList.remove('on');el.innerHTML='';}}
+document.addEventListener('click',async e=>{
+  const el=$('welcome');if(!el||!el.classList.contains('on')||!el.contains(e.target))return;
+  const x=e.target.closest('[data-wlx]');if(x){const i=$('wlIn');i.value=x.dataset.wlx;i.dispatchEvent(new Event('input'));i.focus();return;}
+  if(e.target.closest('#wlAdd')){const v=($('wlIn').value||'').trim();if(!v)return;
+    $('input').value=v;$('send').disabled=false;try{add();}catch(_){}WL.added=v;WL.step=2;wlRender();return;}
+  if(e.target.closest('[data-wl="skip1"]')){WL.step=2;wlRender();return;}
+  if(e.target.closest('#wlPush')){const b=$('wlPush');b.disabled=true;b.textContent='연결 중…';
+    try{await pushEnable(true);WL.push='알림을 연결했어요. 내일 아침부터 와요.';}catch(err){WL.push=(err&&err.message)||'연결하지 못했어요. 설정에서 다시 시도해 주세요.';}
+    wlRender();return;}
+  if(e.target.closest('[data-wl="fin"]')){wlClose();return;}
+});
+function welcomeMaybe(){
+  try{if(localStorage.getItem('ty-welcome')==='1')return;}catch(_){return;}
+  if((store.items||[]).length>=3){wlDone();return;}
+  if(document.querySelector('.modal.on,#brief[style*="block"]'))return;
+  WL.step=1;WL.added='';WL.push='';wlRender();
 }
 $('pushBtn').onclick=async()=>{const m=$('pushMsg');m.textContent='연결 중…';
   try{await pushEnable();m.textContent='이 기기로 알림을 받도록 연결했어요. 아래 테스트 버튼을 눌러 보세요.';}
