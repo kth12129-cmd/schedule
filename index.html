@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v309">
+<meta name="app-ver" content="v310">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3314,7 +3314,7 @@ html.noauth:has(#authSheet.open) .logintop{display:none}
 .og-ghost{position:fixed;z-index:9999;pointer-events:none;padding:5px 10px;border-radius:8px;background:var(--ink);color:var(--page);font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
 body.pdrag-on{user-select:none;-webkit-user-select:none}
 
-.an2top{display:flex;align-items:center;gap:10px;margin:14px 0 8px}.an2top .vbtn{flex:none;min-width:72px;height:38px}
+.an2top{display:flex;align-items:center;gap:10px;margin:14px 0 8px}.an2top .vbtn{flex:none;min-width:56px;height:30px;padding:0 12px;font-size:13px;line-height:1}
 .an2st{font-size:12.5px;color:var(--ink-3);min-width:0;line-height:1.35}.an2st.bad{color:var(--ink-2);font-weight:600}
 .an2tr{margin:0 0 10px}.an2g{font-size:12.5px;color:var(--ink-3);margin:0 0 6px;line-height:1.4}.an2ti{display:flex;gap:8px}.an2ti input{flex:1;min-width:0;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0 10px;font-size:14px}.an2ti .vbtn{flex:none;height:38px;white-space:nowrap}
 .an2r{display:flex;align-items:center;gap:8px;min-height:32px;padding:2px 2px;border-bottom:1px solid var(--line);font-size:13px}.an2r .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}.an2r em{flex:none;font-style:normal;font-size:12px;color:var(--ink-3)}.an2r button{flex:none;width:28px;height:28px;background:none;color:var(--ink-3);font-size:14px;border-radius:6px}.an2r button:hover{background:var(--field)}
@@ -6670,7 +6670,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='처음 가입하면 "할 일 하나 적기 → 아침 알림 받기" 2단계 안내가 나와요(아이폰은 홈 화면에 추가 방법도 안내). 그룹 초대 메일에도 QR 링크를 넣었어요. 카톡·공유 보내기는 QR 이미지를 함께 보내요.';
+const RELNOTE='달력 왼쪽 위 월을 누르면 오늘로 이동(오늘 달이면 연도 보기). 동양 로고·TY-Scheduler를 누르면 열린 창을 닫고 처음 화면(오늘)으로 돌아가요. 업무 분석 추정 버튼 크기를 옆 칸에 맞췄고, AI 답이 실패하면 규칙 계산 결과를 대신 보여줘요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8733,7 +8733,18 @@ paintLegend();
 setTimeout(()=>{extRebuild();extRefreshAll(false);},2500);
 setInterval(()=>{if(!document.hidden)extRefreshAll(false);},30*60e3);
 
-$('moBtn').onclick=()=>{if(tab==='cal'){yearView=view.getFullYear();setTab('year');}else if(tab==='decade')setTab('year');else setTab('cal');};
+$('moBtn').onclick=()=>{if(tab==='cal'&&(view.getFullYear()!==today.getFullYear()||view.getMonth()!==today.getMonth())){homeCal();return;}if(tab==='cal'){yearView=view.getFullYear();setTab('year');}else if(tab==='decade')setTab('year');else setTab('cal');};
+function homeCal(){view=new Date(today.getFullYear(),today.getMonth(),1);calStart=null;sel=TODAY;renderMonth();goto(TODAY);}
+function goHome(){
+  try{document.querySelectorAll('.sheet.open').forEach(x=>x.classList.remove('open'));
+    document.querySelectorAll('.modal.open,.pop.open,.menu.open,.ov.open,.show-menu').forEach(x=>x.classList.remove('open'));
+    const w=$('welcome');if(w&&w.classList.contains('on'))w.classList.remove('on');}catch(_){}
+  try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();}catch(_){}
+  try{if(tab!=='cal')setTab('cal');homeCal();}catch(_){}
+  try{scrollTo(0,0);}catch(_){}}
+(function(){const b=document.querySelector('.brandbar .brandin');if(!b)return;
+  b.addEventListener('click',e=>{if(e.target.closest('button'))return;goHome();});
+  b.style.cursor='pointer';})();
 function openYr(){
   const cur=tab==='year'?yearView:view.getFullYear();
   let h='';
@@ -9630,8 +9641,16 @@ async function an2AiRun(){
     res=await Promise.race([call,new Promise(r=>setTimeout(()=>r({data:null,error:'timeout'}),30000))]);}catch(_){res=null;}
   A.busy=false;const d=res&&res.data;
   if(d&&d.ok&&Array.isArray(d.items)){A.items=d.items;A.added={};A.err='';try{localStorage.setItem('an-ai-st',JSON.stringify({ok:1,at:Date.now()}));}catch(_){}}
-  else A.err=an2AiErr(d,res);
+  else{const fb=an2Fallback(gs);
+    if(fb.length&&!(d&&(d.error==='limit'||d.error==='no_key'))){A.items=fb;A.added={};A.err='AI가 바빠 규칙 계산으로 추정했어요';}
+    else A.err=an2AiErr(d,res);}
   an2Render();}
+function an2Fallback(gs){
+  const out=[];gs.forEach((G,i)=>{if(!G.iv||G.once||G.stop)return;
+    let d=an2Next(G,G.dates[G.dates.length-1]),n=0;while(d<TODAY&&n++<60)d=an2Next(G,d);
+    if(diffDays(d,TODAY)>120)return;
+    out.push({g:i,title:G.label,date:d,cycle:an2Every(G).slice(0,10),reason:G.dates.length+'회 기록 기준',conf:G.dates.length>=4?'high':G.dates.length>=3?'mid':'low'});});
+  return out.sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8);}
 function an2AiAdd(i){
   const A=AN2.ai,it=A.items&&A.items[i];if(!it||A.added[i])return;
   const G=A.gs[it.g],last=G&&G.its&&G.its.length?G.its.slice().sort((a,b)=>a.date.localeCompare(b.date)).pop():null;
@@ -10046,7 +10065,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v309';
+const APPVER=/*ver*/'v310';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
