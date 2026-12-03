@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v330">
+<meta name="app-ver" content="v331">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3609,7 +3609,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 <div class="sheet" id="dsSheet">
   <div class="sheet-bar"><h2>디자인</h2><button data-close="dsSheet">완료</button></div>
   <div class="sheet-body">
-    <div class="ds-h">휴대폰 화면</div><div class="ds-opts" id="dsPg"></div>
+    
     <div class="ds-h" style="display:none">화면 버전</div>
     <div class="ui-version-opts" id="uiVersion" style="display:none">
       <button class="ui-version-card" data-ui-version="classic"><b>기존 화면</b><span>현재 사용 중인 달력과 기능 배치</span></button>
@@ -6815,7 +6815,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='휴가·외근 시간별 표에서 이름은 왼쪽에 고정하고 시간 막대만 좌우로 움직여요. 이제 이름과 막대가 겹치지 않아요.';
+const RELNOTE='휴대폰 화면 선택 칸을 없앴어요. 이제 4면 화면(오늘·메모·달력·팀)이 기본이에요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8495,7 +8495,6 @@ const LAYS=[
 function curSkinKey(){try{return localStorage.getItem('skin')||HTMLEL.getAttribute('data-theme')||'light';}catch(e){return 'light';}}
 function paintDs(){
   const lc=$('dsLay'),tc=$('dsTheme');if(!lc||!tc)return;
-  const pg=$('dsPg');if(pg){const on=pgOn();pg.innerHTML=`<button class="ds-chip${on?' on':''}" data-pgm="1">4면 화면 (오늘·메모·달력·팀)</button><button class="ds-chip${on?'':' on'}" data-pgm="0">예전 화면</button>`;}
   const uv=$('uiVersion');if(uv)uv.querySelectorAll('[data-ui-version]').forEach(b=>b.classList.toggle('on',b.dataset.uiVersion===uiVersion));
   lc.innerHTML=LAYS.map(l=>`<button class="ds-chip${layout===l.k?' on':''}" data-lay="${l.k}" title="${l.d}">${l.n}</button>`).join('');
   const ck=curSkinKey();
@@ -8525,7 +8524,6 @@ function applyLook(key){
   paintDs();try{renderMonth();renderDay();}catch(e){}
 }
 $('themeSel').onchange=()=>{if($('themeSel').value)applyLook($('themeSel').value);};
-$('dsPg').onclick=e=>{const b=e.target.closest('[data-pgm]');if(!b)return;try{localStorage.setItem('ty-pager',b.dataset.pgm);}catch(_){}pgPaint();paintDs();if(b.dataset.pgm==='1'){if(pgActive())pgGo('today');}else{HTMLEL.classList.remove('pg-kb');}toastMsg(b.dataset.pgm==='1'?'4면 화면으로 바꿨어요':'예전 화면으로 바꿨어요');};
 $('dsLay').onclick=e=>{const b=e.target.closest('[data-lay]');if(b)setLayout(b.dataset.lay);};
 $('dsTheme').onclick=e=>{const b=e.target.closest('[data-skin]');if(b){applyLook(b.dataset.skin);const x=SKINS.find(z=>z.key===b.dataset.skin);if(x)toastMsg('색상: '+x.name);}};
 $('dsFont').onclick=e=>{const b=e.target.closest('[data-font]');if(b)applyFont(b.dataset.font);};
@@ -8953,7 +8951,7 @@ function homeCal(){view=new Date(today.getFullYear(),today.getMonth(),1);calStar
 /* 휴대폰 4면: 오늘 · 메모 · 달력 · 팀 (밀어서 넘김 + 아래 탭) */
 const PGS=['today','memo','cal','team'];let pgNow='cal',pgBusy=false;
 function pgPhone(){try{if(matchMedia('(max-width:820px)').matches)return true;return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600;}catch(_){return false;}}
-function pgOn(){try{return localStorage.getItem('ty-pager')!=='0';}catch(_){return true;}}
+function pgOn(){return true;}
 function pgActive(){return pgPhone()&&pgOn();}
 function pgTop(){try{const r=$('rc');if(!r||!pgActive())return;const t=r.getBoundingClientRect().top+scrollY;if(t>40)HTMLEL.style.setProperty('--pgTop',Math.round(t)+'px');}catch(_){}}
 function pgPaint(){HTMLEL.toggleAttribute('data-pager',pgActive());pgTop();HTMLEL.setAttribute('data-pg',pgNow);
@@ -10403,7 +10401,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v330';
+const APPVER=/*ver*/'v331';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
