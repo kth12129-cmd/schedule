@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v374">
+<meta name="app-ver" content="v375">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3693,6 +3693,36 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #v-cal .cell .ev{flex:none;min-height:0;height:auto!important;line-height:1.35;padding:2px 2px}
 #v-cal .cell .evt{font-size:12px!important;letter-spacing:-.025em;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
 @media(max-width:660px){.navbar>.hsec-memo.open .hbtn.seg{padding:0 9px!important}}
+
+#catList .cfd{background:var(--field);border-bottom:1px solid var(--line);border-radius:8px;padding:10px 8px;margin-top:12px}
+#catList .crow[data-ci]{padding:8px 10px;min-height:44px;gap:6px}
+#catList .cshare.on{background:#dcece5;color:#176044}
+#catList .cshare:not(.on){background:var(--field)}
+#shBody .card{padding:14px;box-sizing:border-box}
+#shBody h3{margin:0 0 12px}
+#calBody{padding:14px;box-sizing:border-box}
+#calBody .box{border-radius:12px;padding:14px;line-height:1.6}
+#vocBody .vempty{padding:30px 16px;line-height:1.7}
+#vocBody .vadmin{margin:14px 0;color:var(--ink-2);font-size:13px}
+#findPop{max-height:36dvh;overflow-y:auto;padding:10px 14px!important}
+#findPop .kwhead{margin-bottom:4px}
+#findPop .kwdate{margin-top:5px;padding-top:5px}
+#findPop .picker{margin-bottom:4px}
+#findPop .go{min-height:30px;padding:3px}
+#findPop .quick{margin-top:4px}
+#kwRes:empty{display:none}
+@media(max-width:660px){
+#catList .crow[data-ci]{grid-template-columns:20px minmax(0,1fr) 64px 28px!important;grid-template-rows:auto auto}
+#catList .crow[data-ci] input[type=color]{grid-column:1;grid-row:1}
+#catList .crow[data-ci] input[type=text]{grid-column:2;grid-row:1;font-size:15px;margin:0;width:100%;box-sizing:border-box}
+#catList .crow[data-ci] .cshare{grid-column:3;grid-row:1}
+#catList .crow[data-ci] .cic.del{grid-column:4;grid-row:1}
+#catList .crow[data-ci] .cto,#catList .crow[data-ci]>span{grid-column:1 / 3;grid-row:2;text-align:left}
+#catList .crow[data-ci] .cmv{grid-column:3;grid-row:2}
+#catList .crow[data-ci] .cfsel{grid-column:2;grid-row:2;width:100%;max-width:100%}
+#catList .crow[data-ci] .cto{grid-column:1;overflow:visible;font-size:10px}
+#catList .crow[data-ci] .cic:not(.del){grid-column:4;grid-row:2}
+}
 </style></head>
 <body>
 
@@ -3863,7 +3893,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
   </div>
 </div>
 <div class="sheet" id="calSheet">
-  <div class="sheet-bar"><h2>캘린더 연동</h2><button data-close="calSheet">완료</button></div>
+  <div class="sheet-bar"><h2>타 캘린더 연동</h2><button data-close="calSheet">완료</button></div>
   <div class="sheet-body" id="calBody"></div>
 </div>
 <!-- 분석 -->
@@ -4009,7 +4039,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
   <div class="kwhead"><b>일정 찾기</b><button type="button" id="kwClose">닫기</button></div>
   <input id="kwQ" type="search" placeholder="키워드 입력" autocomplete="off" enterkeyhint="search">
   <div id="kwRes"></div><button type="button" id="kwClear" hidden>검색 강조 해제</button>
-  <div class="pop-title kwdate">날짜 이동</div>
+  <div class="pop-title kwdate">날짜 선택</div>
   <div class="picker"><select id="pY"></select><select id="pM"></select><select id="pD"></select></div>
   <button class="go" id="goDate">이동</button>
   <div class="quick"><button data-j="0">오늘</button><button data-j="1">내일</button><button data-j="7">다음 주</button>
@@ -8343,7 +8373,7 @@ function vocRender(){
     <div class="vline" id="vSt">${sch}<span class="vpct">조치율 <b>${pct}%</b></span></div>
     <div class="voc-chips" id="vChips">${chips}</div>
     <div class="card vlist">${rows||'<div class="vempty">이 달에 접수된 글이 없어요.</div>'}</div>
-    ${vocMe.admin?`<div class="vadmbar"><button class="vbtn alt sm" id="vAllCopy">조치 전 ${vocPosts.filter(x=>x.status==='new').length}건 Claude용 복사</button><button class="vbtn alt sm" id="vExpMd">전체 .md 저장</button><button class="vbtn alt sm" id="vExpJson">전체 .json 저장</button></div><details class="vkd"><summary>분류별 조치 현황 (${yy}년 ${+mm}월)</summary>${kinds}</details>`:''}`;
+    ${vocMe.admin?`<details class="vadmin"><summary>관리자 도구</summary><div class="vadmbar"><button class="vbtn alt sm" id="vAllCopy">조치 전 ${vocPosts.filter(x=>x.status==='new').length}건 의견 복사</button><button class="vbtn alt sm" id="vExpMd">전체 .md 저장</button><button class="vbtn alt sm" id="vExpJson">전체 .json 저장</button></div></details><details class="vkd"><summary>분류별 조치 현황 (${yy}년 ${+mm}월)</summary>${kinds}</details>`:''}`;
 }
 function vocWrite(){
   $('vocBody').innerHTML=`<div class="voc-top"><button class="vbtn alt sm" id="vBack">← 목록</button></div>
@@ -8381,7 +8411,7 @@ function vocDetail(){
       <div class="vf"><textarea id="vcIn" maxlength="1000" style="min-height:64px" placeholder="댓글을 남겨 보세요"></textarea>
       <div class="vact"><button class="vbtn sm" id="vcSend">댓글 등록</button></div></div></div>
     <div class="vact"><button class="vbtn ${voted?'':'alt'}" id="vVote">♥ 공감 ${votes.length}</button>
-      <button class="vbtn alt" id="vCopyOne">Claude용으로 복사</button>${vocMe.admin?'<button class="vbtn alt" id="vDlMd">.md 저장</button><button class="vbtn alt" id="vDlJson">.json 저장</button>':''}
+      <button class="vbtn alt" id="vCopyOne">의견 복사</button>${vocMe.admin?'<button class="vbtn alt" id="vDlMd">.md 저장</button><button class="vbtn alt" id="vDlJson">.json 저장</button>':''}
       ${(mine||vocMe.admin)?'<button class="vbtn red" id="vDel">삭제</button>':''}</div></div>`;
   vocComments();
 }
@@ -9856,9 +9886,7 @@ function renderShare(){
     ${myShares.length?myShares.map(r=>`<div class="shrow"><span class="nm">${esc(r.viewer_email)}</span><button data-shdel="${esc(r.viewer_email)}">삭제</button></div>`).join(''):'<div class="shmsg">아직 없습니다. 아래에 이메일을 적고 추가하세요.</div>'}
     <div class="shadd"><input id="shEmail" type="email" placeholder="상대방 이메일" autocomplete="off"><button id="shAdd">추가</button></div>
     <div class="shmsg" id="shMsg"></div></div>
-  <div class="card"><h3>이 분류는 자동으로 공유</h3>
-    ${store.cats.map(c=>`<label class="shrow"><input type="checkbox" data-shcat="${c.id}" ${c.share?'checked':''}><i style="width:10px;height:10px;border-radius:50%;background:${cCol(c)}"></i><span class="nm">${esc(c.name)}</span></label>`).join('')}
-    <div class="shmsg">체크한 분류의 일정은 따로 누르지 않아도 공유됩니다. 일정 목록의 👥 버튼으로 일정마다 따로 켜고 끌 수 있습니다.</div></div>
+  <div class="card"><div class="shmsg">공개할 일정 분류는 설정 → 일반 → 분류 설정에서 관리하세요.</div></div>
   <div class="card"><h3>나에게 공유한 사람</h3>
     ${inShares.length?inShares.map(r=>`<label class="shrow"><input type="checkbox" data-shview="${r.owner_id}" ${viewOff.has(r.owner_id)?'':'checked'}><span class="nm">${esc(r.owner_name||'이름 없음')}</span><span class="sm">내 달력에 표시</span></label>`).join(''):'<div class="shmsg">아직 나에게 일정을 공유한 사람이 없습니다. 상대방이 내 이메일('+esc(me)+')을 추가하면 여기에 나타납니다.</div>'}</div>
   <div class="card"><div class="shmsg">공개한 일정은 <b>제목·날짜·시간·분류·메모</b>가 보입니다(인수인계용). 첨부 이미지와 비공개 일정은 보이지 않고, 상대방은 볼 수만 있습니다.</div></div>`;
@@ -10690,7 +10718,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v374';
+const APPVER=/*ver*/'v375';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
