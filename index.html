@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v310">
+<meta name="app-ver" content="v311">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3314,6 +3314,7 @@ html.noauth:has(#authSheet.open) .logintop{display:none}
 .og-ghost{position:fixed;z-index:9999;pointer-events:none;padding:5px 10px;border-radius:8px;background:var(--ink);color:var(--page);font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
 body.pdrag-on{user-select:none;-webkit-user-select:none}
 
+.air{display:grid;grid-template-columns:8px 78px minmax(0,1fr) auto;align-items:start;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}.air>i{width:6px;height:6px;border-radius:50%;margin-top:6px}.air .fd{color:var(--ink-2);font-weight:600;white-space:nowrap}.air .fd small{display:block;font-size:11px;font-weight:400;color:var(--ink-3)}.air .ab b{display:block;font-weight:650;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.air .fn{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}.air .vbtn{white-space:nowrap;height:28px;padding:0 10px;font-size:12.5px}
 .an2top{display:flex;align-items:center;gap:10px;margin:14px 0 8px}.an2top .vbtn{flex:none;min-width:56px;height:30px;padding:0 12px;font-size:13px;line-height:1}
 .an2st{font-size:12.5px;color:var(--ink-3);min-width:0;line-height:1.35}.an2st.bad{color:var(--ink-2);font-weight:600}
 .an2tr{margin:0 0 10px}.an2g{font-size:12.5px;color:var(--ink-3);margin:0 0 6px;line-height:1.4}.an2ti{display:flex;gap:8px}.an2ti input{flex:1;min-width:0;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0 10px;font-size:14px}.an2ti .vbtn{flex:none;height:38px;white-space:nowrap}
@@ -6670,7 +6671,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='달력 왼쪽 위 월을 누르면 오늘로 이동(오늘 달이면 연도 보기). 동양 로고·TY-Scheduler를 누르면 열린 창을 닫고 처음 화면(오늘)으로 돌아가요. 업무 분석 추정 버튼 크기를 옆 칸에 맞췄고, AI 답이 실패하면 규칙 계산 결과를 대신 보여줘요.';
+const RELNOTE='업무 분석 추정을 고쳤어요. 추정을 누르기 전에는 기존 일정만 보이고, 누르면 보고 있는 기간(주별·월별·연별) 끝까지의 예상 일정을 AI가 현장·업무 내용까지 적어 달력에 점선으로 표시해요. 규칙 계산 예상(60일 이내)은 없앴고, 예상 목록은 줄이 깨지지 않게 다시 만들었어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9421,11 +9422,12 @@ function an2Pat(){
     {const sb=an2StopBy(G);if(sb){G.stop=sb.id;}}
     out.push(G);});
   return out;}
-function an2PName(p){const G=p.G;return (G.mon&&G.kind==='month'?(((G.mon-1+p.k)%12)+1)+'월 ':'')+G.label+(G.seq?' '+(G.seq.n+p.k)+G.seq.u:'');}
+function an2PName(p){if(p.ai)return p.title;const G=p.G;return (G.mon&&G.kind==='month'?(((G.mon-1+p.k)%12)+1)+'월 ':'')+G.label+(G.seq?' '+(G.seq.n+p.k)+G.seq.u:'');}
 function an2Next(G,from){
   if(G.kind==='month'){const d=fromYmd(from),m=d.getMonth()+1,y=d.getFullYear();return ymd(new Date(y,m,Math.min(G.dom,new Date(y,m+1,0).getDate())));}
   return addDays(from,G.kind==='week'?7:G.kind==='2week'?14:G.iv);}
-function an2Proj(G,to){
+function an2Proj(G,to){return [];}
+function an2Proj_old(G,to){
   const res=[];if(!G.iv||G.stop)return res;const L=G.dates[G.dates.length-1];
   if(diffDays(TODAY,L)>G.iv*2.5)return res;
   let d=L,n=0;
@@ -9442,7 +9444,18 @@ function an2Label(){const a=fromYmd(AN2.anchor);
   if(AN2.scale==='week'){const s=startOfWeek(AN2.anchor);return `${md(s)} ~ ${md(addDays(s,6))}`;}
   if(AN2.scale==='month')return `${a.getFullYear()}년 ${a.getMonth()+1}월`;
   return `${a.getFullYear()}~${a.getFullYear()+1}년`;}
-function an2Forecast(pats){
+function an2Ghosts(to){
+  const A=AN2.ai;if(AN2.who!=='me'||!A||!Array.isArray(A.items))return [];
+  const keys=an2Rules().map(r=>an2RuleKeys(r.t)).filter(Boolean),res=[];
+  A.items.forEach((it,i)=>{if(A.added&&A.added[i])return;if(to&&it.date>to)return;if(it.date<TODAY)return;
+    if(keys.some(k=>an2RuleHit(it.title,k)))return;
+    const g=A.gs&&A.gs[it.g],site=an2Site(g);
+    res.push({date:it.date,ai:true,late:false,title:an2AiTitle(it,g),site,G:{color:(g&&g.color)||'var(--moss)',label:it.title,dates:[]}});});
+  return res;}
+function an2Site(g){try{const L=g&&g.its&&g.its.slice().sort((a,b)=>a.date.localeCompare(b.date)).pop();const c=L&&catsOf(L)[0];return c?c.name:'';}catch(_){return '';}}
+function an2AiTitle(it,g){const s=an2Site(g),t=it.title||'';if(!s)return t;const k=s.replace(/(현장|공사|사업)$/,'');return (t.includes(s)||(k.length>=2&&t.includes(k)))?t:s+' · '+t;}
+function an2Forecast(pats){return '';}
+function an2Forecast_old(pats){
   const hz=addDays(TODAY,60),rows=[];
   pats.forEach(G=>an2Proj(G,hz).forEach(p=>rows.push(p)));
   rows.sort((a,b)=>a.date.localeCompare(b.date));
@@ -9459,7 +9472,7 @@ function an2Data(pats,r){
   const its=an2Items().filter(i=>i.date>=r.from&&i.date<=r.to);
   const {spans,points}=collect(its,[],r);
   spans.forEach(x=>x.label=an2Short(x.label));points.forEach(x=>x.label=an2Short(x.label));
-  const ghosts=[];pats.forEach(G=>an2Proj(G,r.to).forEach(p=>{if(p.date>=r.from)ghosts.push(p);}));
+  const ghosts=an2Ghosts(r.to).filter(p=>p.date>=r.from);
   ghosts.forEach(p=>points.push({date:p.date,label:an2PName(p),c:p.G.color,ghost:true}));
   const byDay={};points.forEach(p=>{if(p.date>=r.from&&p.date<=r.to)(byDay[p.date]=byDay[p.date]||[]).push(p);});
   return{its,spans,points,ghosts,byDay};}
@@ -9493,7 +9506,7 @@ function an2Chart(pats){
     const cnt=Array.from({length:12},()=>({}));
     an2Items().forEach(i=>{const d=fromYmd(i.date);if(d.getFullYear()!==y)return;const c=catsOf(i)[0];const id=c?c.id:'-';cnt[d.getMonth()][id]=(cnt[d.getMonth()][id]||0)+1;});
     const fut=new Array(12).fill(0);
-    pats.forEach(G=>an2Proj(G,`${y}-12-31`).forEach(p=>{if(!p.late&&p.date.startsWith(y+'-'))fut[fromYmd(p.date).getMonth()]++;}));
+    an2Ghosts(`${y}-12-31`).forEach(p=>{if(p.date.startsWith(y+'-'))fut[fromYmd(p.date).getMonth()]++;});
     const tot=cnt.map(o=>Object.values(o).reduce((a,b)=>a+b,0)),mx=Math.max(1,...tot.map((t,i)=>t+fut[i]));
     let bars='';
     for(let m=0;m<12;m++){
@@ -9519,7 +9532,7 @@ function an2DayChart(pats){
   const days=diffDays(r.to,r.from)+1,lab={};pats.forEach(G=>lab[G.k]=G.label);
   const real={},ghost={};
   an2Items().forEach(i=>{if(i.date<r.from||i.date>r.to)return;(real[i.date]=real[i.date]||[]).push(i);});
-  const ghAll=[];pats.forEach(G=>an2Proj(G,addDays(r.to,45)).forEach(p=>{if(!p.late)ghAll.push(p);}));
+  const ghAll=an2Ghosts(addDays(r.to,45));
   ghAll.forEach(p=>{if(p.date>=r.from&&p.date<=r.to&&!(real[p.date]||[]).length)(ghost[p.date]=ghost[p.date]||[]).push(p);});
   const cnt=k=>(real[k]||[]).length+(ghost[k]||[]).length;
   let mx=1;for(let n=0;n<days;n++)mx=Math.max(mx,cnt(addDays(r.from,n)));
@@ -9548,7 +9561,7 @@ function an2DayChart(pats){
   /* 안내 문구 */
   const kwOf=k=>{const m={};
     an2Items().forEach(i=>{if(i.date===k){const t=lab[AN2.map[i.id]]||an2Short(i.title);m[t]=(m[t]||0)+1;}});
-    ghAll.forEach(p=>{if(p.date===k){const t=an2Short(p.G.label,10);m[t]=(m[t]||0)+1;}});
+    ghAll.forEach(p=>{if(p.date===k){const t=an2Short(p.title||p.G.label,10);m[t]=(m[t]||0)+1;}});
     return Object.entries(m).sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>x[0]).join(', ');};
   const heavy=(from,to,minC)=>{const L=[];for(let k=from;k<=to;k=addDays(k,1)){
       const real0=(real[k]||[]).length,gh0=0;let c;
@@ -9607,15 +9620,15 @@ function an2TopHTML(pats){
 function an2AiBox(pats){
   if(AN2.who!=='me')return '';
   const A=AN2.ai,gs=an2AiGroups(pats);
-  let h='<div class="an2s">AI 제안 <em>Claude · 추정 버튼을 누르면 갱신</em></div>';
+  let h='<div class="an2s">AI 추정 일정 <em>Claude · 추정을 누르면 달력에 점선으로 표시</em></div>';
   if(A.busy)return h+'<div class="an2e">AI가 지난 일정의 반복 패턴을 살펴보는 중이에요…</div>';
-  if(!A.items){return h+(gs.length>=2?`<div class="an2e">위의 <b>추정</b> 버튼을 누르면 지난 반복 업무 ${gs.length}묶음의 제목·날짜를 AI에 보내, 월말·분기 같은 주기까지 반영한 다음 일정을 제안받아요.</div>`:'<div class="an2e">반복된 기록이 쌓이면(두 묶음 이상) 사용할 수 있어요.</div>');}
+  if(!A.items){return h+(gs.length>=2?`<div class="an2e">위의 <b>추정</b> 버튼을 누르면 지난 반복 업무 ${gs.length}묶음을 AI가 분석해, 보고 있는 기간(${an2Label()})의 예상 일정을 현장·내용까지 적어 달력에 점선으로 보여줘요.</div>`:'<div class="an2e">반복된 기록이 쌓이면(두 묶음 이상) 사용할 수 있어요.</div>');}
   const cf={high:'확실',mid:'보통',low:'참고'};
-  const keys=an2Rules().map(r=>an2RuleKeys(r.t)).filter(Boolean);
-  const items=A.items.map((it,i)=>({it,i})).filter(o=>!keys.some(k=>an2RuleHit(o.it.title,k)));
-  const rows=items.map(({it,i})=>{const dd=diffDays(it.date,TODAY);
-    return `<div class="fr"><i style="background:${(A.gs[it.g]&&A.gs[it.g].color)||'var(--ink-3)'}"></i><b class="bd">${cf[it.conf]||'보통'}</b><span class="fd">${md(it.date)}(${WD[fromYmd(it.date).getDay()]})</span><span class="ft">${esc(it.title)}</span><span class="fn">${dd===0?'오늘':dd+'일 후'} · ${esc(it.cycle)}${it.reason?' · '+esc(it.reason):''}</span>${A.added[i]?'<b class="bd">추가됨</b>':`<button class="vbtn alt sm" data-aiadd="${i}">일정에 추가</button>`}</div>`;}).join('');
-  return h+(items.length?`<div class="fl">${rows}</div>`:'<div class="an2e">AI가 제안할 만한 반복 업무를 찾지 못했어요.</div>');}
+  const gh=an2Ghosts(null),idx=[];
+  A.items.forEach((it,i)=>{if(gh.some(x=>x.date===it.date&&x.title===an2AiTitle(it,A.gs&&A.gs[it.g]))||(A.added&&A.added[i]))idx.push(i);});
+  const rows=idx.sort((a,b)=>A.items[a].date.localeCompare(A.items[b].date)).map(i=>{const it=A.items[i],g=A.gs&&A.gs[it.g],dd=diffDays(it.date,TODAY);
+    return `<div class="air"><i style="background:${(g&&g.color)||'var(--ink-3)'}"></i><span class="fd">${md(it.date)}(${WD[fromYmd(it.date).getDay()]})<small>${dd===0?'오늘':dd+'일 후'}</small></span><div class="ab"><b>${esc(an2AiTitle(it,g))}</b><span class="fn">${cf[it.conf]||'보통'}${it.cycle?' · '+esc(it.cycle):''}${it.reason?' · '+esc(it.reason):''}</span></div>${A.added&&A.added[i]?'<b class="bd">추가됨</b>':`<button class="vbtn alt sm" data-aiadd="${i}">추가</button>`}</div>`;}).join('');
+  return h+(rows?`<div class="fl">${rows}</div>`:'<div class="an2e">이 기간에 예상되는 반복 업무를 찾지 못했어요.</div>');}
 function an2AiErr(d,res){
   if(!d){const e=res&&res.error;const m=e&&e!=='timeout'&&e.message?String(e.message).slice(0,60):'';
     return e==='timeout'?'AI 응답이 늦어요(30초). 잠시 뒤 다시 눌러 주세요.':'AI 서버에 연결하지 못했어요'+(m?' · '+m:'');}
@@ -9636,21 +9649,15 @@ async function an2AiRun(){
   let ok='';try{ok=localStorage.getItem('an-ai-ok')||'';}catch(_){}
   if(ok!=='1'){if(!await xConfirm('알림메시지',['지난 일정을 기준으로 다음 일정을 예측합니다.','일정 제목에 비밀번호·계정 같은 정보가 있다면 보내지 마세요.']))return;try{localStorage.setItem('an-ai-ok','1');}catch(_){}}
   A.busy=true;A.err='';A.gs=gs;an2Render();
+  const rg=an2Range();let to=rg.to;if(to<=TODAY)to=addDays(TODAY,21);if(diffDays(to,TODAY)>366)to=addDays(TODAY,366);
   let res=null;
-  try{const call=SB.functions.invoke('cap-ai',{body:{mode:'plan',today:TODAY,rules:an2Rules().map(r=>r.t).slice(0,10),groups:gs.map(G=>({t:G.label,n:G.n,d:G.dates.slice(-10),r:G.iv?an2Every(G):''}))}});
-    res=await Promise.race([call,new Promise(r=>setTimeout(()=>r({data:null,error:'timeout'}),30000))]);}catch(_){res=null;}
+  try{const call=SB.functions.invoke('cap-ai',{body:{mode:'plan',today:TODAY,to,scale:AN2.scale,rules:an2Rules().map(r=>r.t).slice(0,10),groups:gs.map(G=>{const L=G.its.slice().sort((x,y)=>x.date.localeCompare(y.date)).pop();return {t:(L&&L.title)||G.label,s:an2Site({its:G.its}),n:G.n||G.its.length,d:G.dates.slice(-10),r:G.iv?an2Every(G):''};})}});
+    res=await Promise.race([call,new Promise(r=>setTimeout(()=>r({data:null,error:'timeout'}),45000))]);}catch(_){res=null;}
   A.busy=false;const d=res&&res.data;
-  if(d&&d.ok&&Array.isArray(d.items)){A.items=d.items;A.added={};A.err='';try{localStorage.setItem('an-ai-st',JSON.stringify({ok:1,at:Date.now()}));}catch(_){}}
-  else{const fb=an2Fallback(gs);
-    if(fb.length&&!(d&&(d.error==='limit'||d.error==='no_key'))){A.items=fb;A.added={};A.err='AI가 바빠 규칙 계산으로 추정했어요';}
-    else A.err=an2AiErr(d,res);}
+  if(d&&d.ok&&Array.isArray(d.items)){A.items=d.items;A.added={};A.err='';A.to=to;try{localStorage.setItem('an-ai-st',JSON.stringify({ok:1,at:Date.now()}));}catch(_){}
+    if(!d.items.length)A.err='이 기간에 예상되는 반복 업무가 없어요';}
+  else A.err=an2AiErr(d,res);
   an2Render();}
-function an2Fallback(gs){
-  const out=[];gs.forEach((G,i)=>{if(!G.iv||G.once||G.stop)return;
-    let d=an2Next(G,G.dates[G.dates.length-1]),n=0;while(d<TODAY&&n++<60)d=an2Next(G,d);
-    if(diffDays(d,TODAY)>120)return;
-    out.push({g:i,title:G.label,date:d,cycle:an2Every(G).slice(0,10),reason:G.dates.length+'회 기록 기준',conf:G.dates.length>=4?'high':G.dates.length>=3?'mid':'low'});});
-  return out.sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8);}
 function an2AiAdd(i){
   const A=AN2.ai,it=A.items&&A.items[i];if(!it||A.added[i])return;
   const G=A.gs[it.g],last=G&&G.its&&G.its.length?G.its.slice().sort((a,b)=>a.date.localeCompare(b.date)).pop():null;
@@ -10065,7 +10072,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v310';
+const APPVER=/*ver*/'v311';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
