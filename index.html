@@ -3938,6 +3938,36 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #an2 .aystats>div{min-height:65px;border:0;background:color-mix(in srgb,#a7b9e3 12%,var(--surface));gap:3px}
 #an2 .aystats b{font-size:17px}#an2 .ayring b{font-size:11px}
 #an2 .ayplot{max-height:350px}
+</style><style id="team-reference-v401">
+#tsSheet .tsico{width:17px;height:17px;flex:none;vertical-align:middle}
+#tsSheet .sheet-bar h2{display:flex;align-items:center;gap:9px;font-weight:750;color:var(--navy)}
+#tsSheet .sheet-bar h2 .tsico{width:22px;height:22px}
+#tsSheet .sheet-bar button{border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:var(--surface)}
+#ts .tsgb button{display:inline-flex;align-items:center;gap:5px;border-radius:24px;height:33px;box-shadow:0 2px 5px #172c5c0b}
+#ts .tsgb button.on,#ts .tsov button.on{background:linear-gradient(135deg,#153d91,#081b63);color:white}
+#ts .tsmodebar .tstabs{border:1px solid var(--line);box-shadow:0 2px 5px #172c5c10;border-radius:10px;padding:2px}
+#ts .tsmodebar .tstabs button{display:flex;align-items:center;justify-content:center;gap:5px;height:32px;font-size:12px}
+#ts .tsmodebar .tstabs button.on{background:linear-gradient(135deg,#153d91,#081b63);color:white}
+#ts .tsctl{display:grid;grid-template-columns:minmax(0,1fr) auto!important;gap:8px}
+#ts .tsctl .tsov{grid-column:1/-1}
+#ts .tsnav{grid-template-columns:23px minmax(0,1fr) 23px 32px;height:36px;box-shadow:0 2px 5px #172c5c10}
+#ts .tsnav span{display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px}
+#ts .tsnav .tb{font-size:10px}
+#ts .tsmeetrow{margin:0;padding:0}
+#ts .tsmeetrow button{display:flex;align-items:center;gap:5px;height:36px;border:1px solid var(--line);background:var(--surface);box-shadow:0 2px 5px #172c5c10}
+#ts .tsov button{border-radius:22px}
+#ts #tsDay{border-radius:11px;box-shadow:0 3px 10px #172c5c12;padding:12px}
+#ts #tsDay .tsd3h{position:relative;padding-bottom:10px;gap:8px;align-items:center}
+#ts #tsDay .tsd3h:after{content:"";position:absolute;bottom:-1px;left:0;width:65px;height:2px;background:#173baf;border-radius:2px}
+#ts #tsDay .tsd3h span,#ts #tsDay .tsph em{background:color-mix(in srgb,#a7b9e3 20%,var(--surface));border-radius:20px;padding:2px 7px;color:var(--ink-2)}
+#ts #tsDay .tsd3h .tstotal{margin-left:auto;background:none;padding:0;font-size:11px}
+#ts #tsDay .tspr{grid-template-columns:minmax(56px,auto) minmax(0,1fr);gap:10px}
+#ts #tsDay .tspr span:first-child{display:flex;align-items:center;gap:4px;color:var(--ink-2);border-right:1px solid var(--line);padding-right:6px}
+#ts #tsDay .tspr .tsico{width:13px;height:13px}
+#ts #tsDay .tsp.own{background:color-mix(in srgb,#a7b9e3 25%,var(--surface))}
+#ts #tsDay .tsp.own .tspr span:first-child{color:#173baf}
+#ts #tsDay .tsp.me{background:transparent;border-top:1px solid var(--line);border-radius:0;padding:7px 0}
+@media(max-width:350px){#ts .tsmodebar .tstabs button{gap:3px;font-size:11px}#ts .tsnav span{font-size:11px}#ts .tsmeetrow button{padding:0 5px;font-size:10px}}
 </style></head>
 <body>
 
@@ -4123,7 +4153,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 </div>
 
 <div class="sheet" id="tsSheet">
-  <div class="sheet-bar"><h2>팀 일정</h2><button data-close="tsSheet">닫기</button></div>
+  <div class="sheet-bar"><h2><svg class="tsico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/><circle cx="9" cy="7" r="4"/></svg>팀 일정</h2><button data-close="tsSheet">닫기</button></div>
   <div class="sheet-body"><div id="ts"></div></div>
 </div>
 
@@ -7302,7 +7332,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='팀 일정의 회의 버튼을 탭 옆으로 옮기고 연별 분석을 한 해씩 표시하도록 정리했어요. 연간 분석에 월별 완료 건수와 완료율 복합 차트, 실적 요약 카드 및 정사각형 날짜 배치를 적용했어요. 휴가·외근 시간표의 첫 시간(08)이 잘려 \'8\'로 보이던 것을 고쳐 모든 시간이 두 자리로 보여요. 연별 업무 분석은 차트를 기본으로 표시하고 예측 일정 목록을 숨겼어요. 연간 달력의 날짜 비율과 실적 표시를 정리했어요. AI가 알려 준 참고 사항(월 1회 등)을 이해하고 분석에 반영하도록 지시와 전달 방식을 고쳤어요. AI 분석이 \'월 1회\'처럼 알려 준 주기를 지켜요(같은 달에 여러 번 예측하지 않아요). 회의 화면이 선택한 조직에 맞게 바뀌었어요: 건설사업본부는 팀별, 각 팀은 인원별로 나오고, 맨 위에 공통 일정을 바로 입력할 수 있어요. 조직도에서 건설사업본부를 누르면 산하 팀 전체 인원이 팀별로 묶여 나와요. 팀 일정은 기본으로 팀 일정만 보이고, \'내 일정\'을 켜면 내 일정이 함께 나오면서 겹침을 비교해요(끄면 사라져요). 조직도 창 제목을 통일하고, 조직도의 일정 메뉴를 없앴어요. 회의 화면 버튼은 팀 일정 화면으로 옮겼어요. 팀 일정의 \'당일 일정\' 탭을 \'오늘\'로 바꾸고 전일·명일 칸은 없앴어요(날짜 화살표로 이동). 일정 목록 위에 같은 내용이 한 번 더 나오던 칩 줄을 없앴어요. 팀 일정 탭의 구성원·초대 코드·나가기 줄도 없앴어요(조직도에서 관리). 일정 입력 시 전체 너비의 여러 줄 입력창을 표시하고 조직도 구성원 목록은 간결하게 정리했습니다. 팀 일정 탭의 코드 보내기 창을 없앴어요(초대는 조직도에서). 선택한 날짜(예: 12월 3일) 옆에 ‹ › 버튼이 생겨 하루씩 넘길 수 있어요. 팀 일정 탭 순서를 건설사업본부 › 건설솔루션팀 › 프리콘팀 › CM팀으로 바꾸고, 건설사업본부를 고르면 내 공유 일정과 산하 팀 일정이 모두 보이도록 고쳤어요. 일정 찾기 창을 작게 정리하고 날짜 이동 버튼을 한 줄에 배치하며 빠른 날짜 버튼을 전체 너비에 맞췄습니다. 달력 아래 목록에서 팀 버튼을 뺐어요(내 일정 위주, 팀 일정은 팀 탭). 일정 공유 화면을 조직도 팀·이름 검색 방식으로 정리하고 안내는 하단 NOTE로 통합했습니다. 달력 휴가·외근을 휴가와 출장 인원수로 한 줄씩 표시하고 휴가·외근만 선택한 경우 해당 날짜의 오늘 탭 명단을 엽니다. 미니창은 설정 > 유틸리티에서만 표시하며 미지원 기기는 PC 전용으로 안내합니다. 분류 설정 글자 크기와 폴더 선택 버튼을 정리하고 모바일 달력 일정 제목을 작게 표시합니다. 더보기에서 디자인 버튼을 뺐어요(설정 > 디자인에서 열어요). 더보기에서 연동 버튼을 뺐어요(설정 > 타 캘린더 연동에서 열어요). 더보기에서 미니창 버튼을 빼고 설정 > 유틸리티에서 열도록 했어요. 더보기의 휴가·외근·의견·검색도 같은 곳에서 열어요. 메인 화면에는 내 일정만 보여요(팀원 일정은 팀 탭에서만 확인). 설정 > 디자인에는 화면 구성만 남겼어요. 입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
+const RELNOTE='팀 일정에 아이콘과 원형 선택 버튼, 날짜 옆 회의 버튼, 일정 건수 배지를 적용했어요. 팀 일정의 회의 버튼을 탭 옆으로 옮기고 연별 분석을 한 해씩 표시하도록 정리했어요. 연간 분석에 월별 완료 건수와 완료율 복합 차트, 실적 요약 카드 및 정사각형 날짜 배치를 적용했어요. 휴가·외근 시간표의 첫 시간(08)이 잘려 \'8\'로 보이던 것을 고쳐 모든 시간이 두 자리로 보여요. 연별 업무 분석은 차트를 기본으로 표시하고 예측 일정 목록을 숨겼어요. 연간 달력의 날짜 비율과 실적 표시를 정리했어요. AI가 알려 준 참고 사항(월 1회 등)을 이해하고 분석에 반영하도록 지시와 전달 방식을 고쳤어요. AI 분석이 \'월 1회\'처럼 알려 준 주기를 지켜요(같은 달에 여러 번 예측하지 않아요). 회의 화면이 선택한 조직에 맞게 바뀌었어요: 건설사업본부는 팀별, 각 팀은 인원별로 나오고, 맨 위에 공통 일정을 바로 입력할 수 있어요. 조직도에서 건설사업본부를 누르면 산하 팀 전체 인원이 팀별로 묶여 나와요. 팀 일정은 기본으로 팀 일정만 보이고, \'내 일정\'을 켜면 내 일정이 함께 나오면서 겹침을 비교해요(끄면 사라져요). 조직도 창 제목을 통일하고, 조직도의 일정 메뉴를 없앴어요. 회의 화면 버튼은 팀 일정 화면으로 옮겼어요. 팀 일정의 \'당일 일정\' 탭을 \'오늘\'로 바꾸고 전일·명일 칸은 없앴어요(날짜 화살표로 이동). 일정 목록 위에 같은 내용이 한 번 더 나오던 칩 줄을 없앴어요. 팀 일정 탭의 구성원·초대 코드·나가기 줄도 없앴어요(조직도에서 관리). 일정 입력 시 전체 너비의 여러 줄 입력창을 표시하고 조직도 구성원 목록은 간결하게 정리했습니다. 팀 일정 탭의 코드 보내기 창을 없앴어요(초대는 조직도에서). 선택한 날짜(예: 12월 3일) 옆에 ‹ › 버튼이 생겨 하루씩 넘길 수 있어요. 팀 일정 탭 순서를 건설사업본부 › 건설솔루션팀 › 프리콘팀 › CM팀으로 바꾸고, 건설사업본부를 고르면 내 공유 일정과 산하 팀 일정이 모두 보이도록 고쳤어요. 일정 찾기 창을 작게 정리하고 날짜 이동 버튼을 한 줄에 배치하며 빠른 날짜 버튼을 전체 너비에 맞췄습니다. 달력 아래 목록에서 팀 버튼을 뺐어요(내 일정 위주, 팀 일정은 팀 탭). 일정 공유 화면을 조직도 팀·이름 검색 방식으로 정리하고 안내는 하단 NOTE로 통합했습니다. 달력 휴가·외근을 휴가와 출장 인원수로 한 줄씩 표시하고 휴가·외근만 선택한 경우 해당 날짜의 오늘 탭 명단을 엽니다. 미니창은 설정 > 유틸리티에서만 표시하며 미지원 기기는 PC 전용으로 안내합니다. 분류 설정 글자 크기와 폴더 선택 버튼을 정리하고 모바일 달력 일정 제목을 작게 표시합니다. 더보기에서 디자인 버튼을 뺐어요(설정 > 디자인에서 열어요). 더보기에서 연동 버튼을 뺐어요(설정 > 타 캘린더 연동에서 열어요). 더보기에서 미니창 버튼을 빼고 설정 > 유틸리티에서 열도록 했어요. 더보기의 휴가·외근·의견·검색도 같은 곳에서 열어요. 메인 화면에는 내 일정만 보여요(팀원 일정은 팀 탭에서만 확인). 설정 > 디자인에는 화면 구성만 남겼어요. 입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -10718,17 +10748,17 @@ function tsTable(k){
 /* 당일 일정 탭: 전일 · 당일 · 명일을 함께 표시 */
 function tsDay3(k){
   const fm=x=>{const d=fromYmd(x);return `${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})`;};
-  const sec=(x,lab,cur)=>`<section class="tsd3${cur?' cur':''}"><h4 class="tsd3h"><b>${lab}</b><span>${fm(x)}</span></h4>${tsDay(x,!cur)}</section>`;
+  const sec=(x,lab,cur)=>`<section class="tsd3${cur?' cur':''}"><h4 class="tsd3h"><b>${lab==='오늘'?'오늘 일정':lab}</b><span>${fm(x)}</span><span class="tstotal">총 ${tsTeam(x).filter(t=>!t.mine).length+(TS2.ovMe?tsMineAll(x).length:0)}건</span></h4>${tsDay(x,!cur)}</section>`;
   return sec(k,k===TODAY?'오늘':'일정',true);}
 function tsDay(k,lite){
   const tl=tsTeam(k),by={};tl.filter(x=>!x.mine).forEach(x=>(by[x.uid]=by[x.uid]||{who:x.who,uid:x.uid,rows:[]}).rows.push(x));
-  let h=Object.values(by).map(g=>`<div class="tsp"><div class="tsph"><i style="background:${ownerCol(g.uid)}"></i><b>${esc(g.who)}</b><em>${g.rows.length}건</em></div>${g.rows.map(x=>`<div class="tspr${x.done?' dn':''}"><span>${x.time?x.time+(x.end?'~'+x.end:''):'종일'}</span><span>${esc(x.title)}</span></div>`).join('')}</div>`).join('')||'<div class="an2e">이 날 공개된 팀 일정이 없습니다.</div>';
+  let h=Object.values(by).map(g=>`<div class="tsp"><div class="tsph"><i style="background:${ownerCol(g.uid)}"></i><b>${esc(g.who)}</b><em>${g.rows.length}건</em></div>${g.rows.map(x=>`<div class="tspr${x.done?' dn':''}"><span>${tsIcon(x.time?'clock':'calendar')}${x.time?x.time+(x.end?'~'+x.end:''):'종일'}</span><span>${esc(x.title)}</span></div>`).join('')}</div>`).join('')||'<div class="an2e">이 날 공개된 팀 일정이 없습니다.</div>';
   if(TS2.ovVac){const v=tsVac(k);if(v.length)h+=`<div class="tsp"><div class="tsph"><i style="background:#d9822b"></i><b>휴가 · 외근</b><em>${v.length}명</em></div>${v.map(x=>`<div class="tspr"><span>${esc(x.kind)}</span><span>${esc(x.name)}</span></div>`).join('')}</div>`;}
   if(TS2.ovMe&&!lite){const my=tsMineAll(k),ov=[];
     tl.filter(x=>x.time&&!x.mine).forEach(t=>{const a=toMin(t.time),b=t.end&&toMin(t.end)>a?toMin(t.end):a+60;
       my.filter(i=>i.time).forEach(i=>{const c=toMin(i.time),d=i.endTime&&toMin(i.endTime)>c?toMin(i.endTime):c+60;if(a<d&&c<b)ov.push(`${t.time} ${esc(t.who)} ${esc(t.title)} ↔ 내 ${i.time} ${esc(i.title)}`);});});
-    if(my.length)h+=`<div class="tsp own"><div class="tsph"><i style="background:${ownerCol(tsMeId())}"></i><b>내 일정</b><em>${my.length}건</em></div>${my.slice().sort((p,q)=>(p.time||'99:99')<(q.time||'99:99')?-1:1).map(x=>`<div class="tspr${x.done?' dn':''}"><span>${x.time?x.time+(x.endTime?'~'+x.endTime:''):'종일'}</span><span>${esc(x.title)}</span></div>`).join('')}</div>`;
-    h+=`<div class="tsp me"><div class="tsph"><i style="background:#6b7280"></i><b>내 일정과 비교</b><em>내 일정 ${my.length}건</em></div>${ov.length?ov.slice(0,4).map(x=>`<div class="tspr"><span>겹침</span><span>${x}</span></div>`).join(''):`<div class="tspr"><span>확인</span><span>${my.length?'시간이 겹치는 팀 일정이 없습니다.':'이 날 내 일정이 없습니다.'}</span></div>`}</div>`;}
+    if(my.length)h+=`<div class="tsp own"><div class="tsph"><i style="background:${ownerCol(tsMeId())}"></i><b>내 일정</b><em>${my.length}건</em></div>${my.slice().sort((p,q)=>(p.time||'99:99')<(q.time||'99:99')?-1:1).map(x=>`<div class="tspr${x.done?' dn':''}"><span>${tsIcon(x.time?'clock':'calendar')}${x.time?x.time+(x.endTime?'~'+x.endTime:''):'종일'}</span><span>${esc(x.title)}</span></div>`).join('')}</div>`;
+    h+=`<div class="tsp me"><div class="tsph"><i style="background:#6b7280"></i><b>내 일정과 비교</b><em>내 일정 ${my.length}건</em></div>${ov.length?ov.slice(0,4).map(x=>`<div class="tspr"><span>${tsIcon('clock')}겹침</span><span>${x}</span></div>`).join(''):`<div class="tspr"><span>${tsIcon('calendar')}확인</span><span>${my.length?'시간이 겹치는 팀 일정이 없습니다.':'이 날 내 일정이 없습니다.'}</span></div>`}</div>`;}
   return h;}
 const tsLink=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'?g='+encodeURIComponent(c);
 function tsQr(txt){try{const q=qrcode(0,'M');q.addData(txt);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true});}catch(e){return '';}}
@@ -10764,6 +10794,7 @@ function tsMemoHtml(){
 let _tsTouch=0,_tsPend=0;
 document.addEventListener('touchstart',()=>{_tsTouch=1;},{passive:true,capture:true});
 ['touchend','touchcancel'].forEach(n=>document.addEventListener(n,()=>{_tsTouch=0;if(_tsPend){_tsPend=0;setTimeout(()=>{try{tsRender();}catch(_){}},60);}},{passive:true,capture:true}));
+const tsIcon=k=>({users:"<svg class=\"tsico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/></svg>",calendar:"<svg class=\"tsico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 3v4m10-4v4M3 10h18\"/></svg>",grid:"<svg class=\"tsico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 3v4m10-4v4M3 10h18m-14 4h1m4 0h1m4 0h1m-11 3h1m4 0h1\"/></svg>",clock:"<svg class=\"tsico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l4 2\"/></svg>",memo:"<svg class=\"tsico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M15 5l4 4M10 14l1-4 8-8 4 4-8 8-5 1z\"/></svg>",monitor:"<svg class=\"tsico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"13\" rx=\"1\"/><path d=\"M12 16v5m-5 0h10\"/></svg>",building:"<svg class=\"tsico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 21h18M5 21V8h5m0 13V3h7v18m0-12h3v12M13 7h1m-1 4h1m-1 4h1M7 12h1m-1 4h1\"/></svg>",bell:"<svg class=\"tsico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4\"/></svg>"}[k]||'');
 function tsRender(){
   const el=$('ts');if(!el)return;
   if(_tsTouch&&el.querySelector('.tsscr')){_tsPend=1;return;}
@@ -10772,14 +10803,15 @@ function tsRender(){
   const g0=TS2.groups.find(g=>g.id===TS2.gid);
   const _rk=n=>({'건설사업본부':0,'건설솔루션팀':1,'프리콘팀':2,'CM팀':3}[n]??9);
   const _chips=[...(team&&team.id?[{id:'team',name:team.name||'내 팀'}]:[]),...TS2.groups.filter(g=>!(team&&team.name===g.name)).map(g=>({id:g.id,name:g.name}))].map((c,i)=>({...c,i})).sort((a,b)=>(_rk(a.name)-_rk(b.name))||(a.i-b.i));
-  const gbar=`<div class="tsgb">${_chips.map(c=>`<button data-tsg="${c.id}" class="${TS2.gid===c.id?'on':''}">${esc(c.name)}</button>`).join('')}<button data-tsg="__new" class="add">+ 그룹 만들기</button><button data-tsg="__join" class="add">코드로 참여</button></div>
+  const gbar=`<div class="tsgb">${_chips.map(c=>`<button data-tsg="${c.id}" class="${TS2.gid===c.id?'on':''}">${c.name==='건설사업본부'?tsIcon('building'):''}${esc(c.name)}</button>`).join('')}<button data-tsg="__new" class="add">+ 그룹 만들기</button><button data-tsg="__join" class="add">코드로 참여</button></div>
     ${TS2.form==='new'?`<div class="tsgf"><input id="tsGname" maxlength="30" placeholder="그룹 이름 (예: 가마지천 현장팀)" autocomplete="off"><button id="tsGmake">만들기</button></div>`:''}
     ${TS2.form==='join'?`<div class="tsgf"><input id="tsGcode" maxlength="12" placeholder="초대 코드 6자리" autocomplete="off"><button id="tsGjoin">참여</button></div>`:''}
     ${(TS2.inv||[]).map(v=>`<div class="tsiv"><span><b>${esc(v.from_name||'팀원')}</b>님이 <b>${esc(v.group_name)}</b> 그룹에 초대했습니다</span><button data-tsiv="${v.id}" data-y="1">참여</button><button data-tsiv="${v.id}" data-y="0" class="no">거절</button></div>`).join('')}`;
+  const meet=team&&team.id?`<div class="tsmeetrow"><button class="vbtn alt sm" data-tsmeet="1">${tsIcon('monitor')}회의 화면</button></div>`:'';
   const tog=`<div class="tsov"><span>함께 보기</span><button data-tso="me" class="${TS2.ovMe?'on':''}">내 일정</button><button data-tso="vac" class="${TS2.ovVac?'on':''}">휴가 일정</button></div>`;
-  el.innerHTML=gbar+`<div class="tsmodebar"><div class="tstabs">${['오늘','달력','시간표','메모'].map((t,i)=>`<button data-tspg="${i}" class="${TS2.pg===i?'on':''}">${t}</button>`).join('')}</div>${team&&team.id?'<div class="tsmeetrow"><button class="vbtn alt sm" data-tsmeet="1">회의 화면</button></div>':''}</div>
-    ${TS2.pg===1?`<div class="tsctl"><div class="tsnav"><button data-tsn="-1">‹</button><span>${y}년 ${m+1}월</span><button data-tsn="1">›</button><button data-tsn="0" class="tb">오늘</button></div>${tog}</div>`
-     :`<div class="tsctl"><div class="tsnav"><button data-tsdn="-1">‹</button><span>${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})</span><button data-tsdn="1">›</button><button data-tsdn="0" class="tb">오늘</button></div>${tog}</div>`}
+  el.innerHTML=gbar+`<div class="tsmodebar"><div class="tstabs">${['오늘','달력','시간표','메모'].map((t,i)=>`<button data-tspg="${i}" class="${TS2.pg===i?'on':''}">${tsIcon(['calendar','grid','clock','memo'][i])}${t}</button>`).join('')}</div></div>
+    ${TS2.pg===1?`<div class="tsctl"><div class="tsnav"><button data-tsn="-1">‹</button><span>${tsIcon('calendar')}${y}년 ${m+1}월</span><button data-tsn="1">›</button><button data-tsn="0" class="tb">오늘</button></div>${meet}${tog}</div>`
+     :`<div class="tsctl"><div class="tsnav"><button data-tsdn="-1">‹</button><span>${tsIcon('calendar')}${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})</span><button data-tsdn="1">›</button><button data-tsdn="0" class="tb">오늘</button></div>${meet}${tog}</div>`}
     <div class="tsvp" id="tsVp"><div class="tstrack" style="transform:translateX(${-25*TS2.pg}%)">
      <div class="tspg ${TS2.pg===0?'on':''}"><div class="card an2c" id="tsDay">${tsDay3(TS2.day)}</div></div>
      <div class="tspg ${TS2.pg===1?'on':''}"><div class="tscal card">${tsCal()}<div class="mono"><span>건수 = 공개된 팀 일정</span><span>점 = 기록한 사람</span><span>날짜를 누르면 그 날 일정으로 이동합니다</span></div></div></div>
@@ -11016,7 +11048,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v400';
+const APPVER=/*ver*/'v401';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
