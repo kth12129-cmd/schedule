@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v415">
+<meta name="app-ver" content="v416">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -4019,6 +4019,30 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #an2 .aystats .aycheck{display:grid;place-items:center;background:#1b9d83;color:white;border-radius:50%;width:17px;height:17px;font-size:12px}
 #an2 .aystats b{font-size:19px}#an2 .ayring{width:49px;height:49px;background:conic-gradient(#173bb6 var(--p),#dce3f3 0)}#an2 .ayring b{font-size:12px}
 #an2 .aydetail{margin:6px 0 10px}
+#anSheet.an-desktop{padding-bottom:12px}
+#anSheet.an-desktop .sheet-body{max-width:none;padding:0 clamp(16px,2vw,32px) 12px}
+#an2 .an-desktop-filter{display:flex;align-items:center;gap:8px;margin:8px 0 10px;color:var(--ink-2);font-size:13px}
+#an2 .an-desktop-filter select{width:auto;max-width:75%;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
+#an2 .an-desktop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#an2 .an-desktop-grid>.aycard{min-width:0;margin:0;padding:0 10px 9px}
+#an2 .an-desktop-year{grid-column:1/-1}
+#an2 .an-desktop-grid .ayhead{padding:8px 0;flex-wrap:wrap}
+#an2 .an-desktop-grid .aystats>div{min-height:56px;gap:2px}
+#an2 .an-desktop-grid .ayring{width:32px;height:32px}
+#an2 .an-desktop-grid .aystats b{font-size:15px}
+#an2 .an-desktop-grid .ayring b{font-size:11px}
+#an2 .an-desktop-grid .aylegend{margin:6px 0 0}
+#an2 .an-desktop-grid .ayplot text{font-size:12px}
+#an2 .an-desktop-period{display:flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap}
+#an2 .an-desktop-period button{min-width:30px;min-height:30px;padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
+#an2 .an-desktop-bars{display:grid;gap:2px;margin:4px 0 8px}
+#an2 .an-desktop-bar{min-width:0;text-align:center;font-size:10px;color:var(--ink-2)}
+#an2 .an-desktop-bar>span{display:block;min-height:1.4em;white-space:nowrap}
+#an2 .an-desktop-track{height:clamp(26px,6vh,66px);display:flex;align-items:end;border-bottom:1px solid var(--line)}
+#an2 .an-desktop-track>i{display:block;width:75%;margin:0 auto;background:#b4c6f1;border-radius:3px 3px 0 0}
+#an2 .an-desktop-predictions{margin-top:10px}
+#an2 .an-desktop-predictions>summary{cursor:pointer;width:fit-content}
+@media(max-width:650px){#an2 .an-desktop-grid{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body>
 
@@ -10361,6 +10385,7 @@ $('shBtn').onclick=async()=>{closeFind();renderShare();$('shSheet').classList.ad
 
 /* ── 업무 분석 : 지난 일정으로 앞으로의 업무를 예상 ── */
 const AN2={scale:'week',mode:'cal',cat:'',anchor:TODAY,who:'me'};
+const an2Desktop={week:TODAY,month:TODAY,year:fromYmd(TODAY).getFullYear(),predictions:false};
 const AN2SYN=[[/기성금?/g,'기성'],[/전표/g,'전표'],[/자금\s*집행(\s*요청)?|집행\s*요청/g,'자금집행'],[/자금\s*계획(\s*변경)?/g,'자금계획'],[/투입\s*공사비|투입비/g,'투입비'],[/품의서?|기안서?/g,'품의'],[/정산서?/g,'정산'],[/보고서?/g,'보고'],[/회의|미팅|협의/g,'회의'],[/집계표?/g,'집계'],[/증빙서?/g,'증빙']];
 function an2Strip(t){
   let x=(t||'').replace(/^\s*\d{1,2}:\d{2}(\s*~\s*\d{1,2}:\d{2})?\s*/,'');
@@ -10548,17 +10573,18 @@ function an2AnnualStats(y){
  const n=rows.length,d=done.reduce((a,b)=>a+b,0);return {total,done,n,d,p:n?Math.round(d/n*100):null};
 }
 function an2AnnualSummary(a){return `<div class="aystats"><div>${tsIcon('calendar')}<b>${a.n}건</b><small>총 업무 수</small></div><div><span class="aycheck">✓</span><b>${a.d}건</b><small>완료 건수</small></div><div><span class="ayring" style="--p:${a.p||0}%"><b>${a.p===null?'—':a.p+'%'}</b></span><small>달성률</small></div></div>`;}
-function an2AnnualPlot(a){
- const max=Math.max(4,Math.ceil(Math.max(...a.total)/4)*4), X=m=>44+m*29,Y=v=>190-v/max*164,R=v=>190-v*1.64;
+function an2AnnualPlot(a,width=420,height=220){
+ const base=height-30,plotHeight=base-26;
+ const max=Math.max(4,Math.ceil(Math.max(...a.total)/4)*4), X=m=>width===420?44+m*29:30+(m+.5)*(width-71)/12,Y=v=>base-v/max*plotHeight,R=v=>base-v/100*plotHeight;
  let g='',prev=null;
- for(let j=0;j<=4;j++){const yy=190-j*41;g+=`<path d="M30 ${yy}H379" stroke="currentColor" opacity=".12"/><text x="25" y="${yy+3}" text-anchor="end">${max*j/4}</text><text x="385" y="${yy+3}">${j*25}%</text>`;}
- for(let m=0;m<12;m++){const x=X(m),p=a.total[m]?a.done[m]/a.total[m]*100:null;g+=`<rect x="${x-8}" y="${Y(a.done[m])}" width="16" height="${190-Y(a.done[m])}" rx="3" fill="#b4c6f1"><title>${m+1}월 완료 ${a.done[m]}건 / 등록 ${a.total[m]}건</title></rect><text x="${x}" y="208" text-anchor="middle">${m+1}월</text>`;if(p!==null){if(prev)g+=`<path d="M${prev[0]} ${prev[1]}L${x} ${R(p)}" stroke="#173bb6" stroke-width="2.3" fill="none"/>`;g+=`<circle cx="${x}" cy="${R(p)}" r="3" fill="white" stroke="#173bb6" stroke-width="1.8"><title>${m+1}월 완료율 ${Math.round(p)}%</title></circle>`;prev=[x,R(p)];}else prev=null;}
- return `<div class="aylegend"><span><i style="background:#b4c6f1"></i>완료 건수</span><span><i style="background:#173bb6"></i>달성률(%)</span></div><svg class="ayplot" viewBox="0 0 420 220" role="img" aria-label="월별 완료 건수 및 완료율">${g}</svg>`;
+ for(let j=0;j<=4;j++){const yy=base-j*plotHeight/4;g+=`<path d="M30 ${yy}H${width-41}" stroke="currentColor" opacity=".12"/><text x="25" y="${yy+3}" text-anchor="end">${max*j/4}</text><text x="${width-35}" y="${yy+3}">${j*25}%</text>`;}
+ for(let m=0;m<12;m++){const x=X(m),p=a.total[m]?a.done[m]/a.total[m]*100:null;g+=`<rect x="${x-8}" y="${Y(a.done[m])}" width="16" height="${base-Y(a.done[m])}" rx="3" fill="#b4c6f1"><title>${m+1}월 완료 ${a.done[m]}건 / 등록 ${a.total[m]}건</title></rect><text x="${x}" y="${base+18}" text-anchor="middle">${m+1}월</text>`;if(p!==null){if(prev)g+=`<path d="M${prev[0]} ${prev[1]}L${x} ${R(p)}" stroke="#173bb6" stroke-width="2.3" fill="none"/>`;g+=`<circle cx="${x}" cy="${R(p)}" r="3" fill="white" stroke="#173bb6" stroke-width="1.8"><title>${m+1}월 완료율 ${Math.round(p)}%</title></circle>`;prev=[x,R(p)];}else prev=null;}
+ return `<div class="aylegend"><span><i style="background:#b4c6f1"></i>완료 건수</span><span><i style="background:#173bb6"></i>달성률(%)</span></div><svg class="ayplot" viewBox="0 0 ${width} ${height}" role="img" aria-label="월별 완료 건수 및 완료율">${g}</svg>`;
 }
 function an2BarIcon(){return '<svg class="tsico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="13" width="5" height="9" rx="1.5"/><rect x="10" y="8" width="5" height="14" rx="1.5"/><rect x="17" y="2" width="5" height="20" rx="1.5"/></svg>';}
 function an2YearSelect(y){const ys=new Set([y,y-1,y+1,fromYmd(TODAY).getFullYear()]);an2Items().forEach(i=>{const v=fromYmd(i.date).getFullYear();if(Number.isFinite(v))ys.add(v);});return '<select id="ayYear" aria-label="분석 연도">'+[...ys].sort((a,b)=>b-a).map(v=>'<option value="'+v+'"'+(v===y?' selected':'')+'>'+v+'년</option>').join('')+'</select>';}
-function an2VolData(){
-  const y=fromYmd(AN2.anchor).getFullYear(),cur=today.getFullYear(),cm=today.getMonth();
+function an2VolData(y){
+  const cur=today.getFullYear(),cm=today.getMonth();
   const years={};for(let k=y-2;k<=y;k++){const a=an2AnnualStats(k);if(a.n)years[k]=a.total.slice();}
   const upto=y<cur?12:y===cur?cm:0;
   return {y,next:y+1,years,upto};}
@@ -10569,9 +10595,9 @@ function an2VolLocal(D){
   const base=rec.length?rec.slice(-6).reduce((a,b)=>a+b,0)/Math.min(6,rec.length):0;
   return Array.from({length:12},(_,m)=>{const v=ks.filter(k=>done(k,m)&&D.years[k][m]>0).map(k=>D.years[k][m]);
     return Math.round(v.length?v.reduce((a,b)=>a+b,0)/v.length:base);});}
-async function an2VolRun(){
+async function an2VolRun(y=fromYmd(AN2.anchor).getFullYear()){
   const A=AN2.ai;if(A.busy)return;
-  const D=an2VolData();
+  const D=an2VolData(y);
   if(!Object.keys(D.years).length){A.err='월별 실적이 부족해요';an2Render();return;}
   A.busy=true;A.err='';an2Render();
   let res=null;
@@ -10582,9 +10608,9 @@ async function an2VolRun(){
   else{A.vol={y:D.next,months:an2VolLocal(D),note:'같은 달 실적 평균 기준 단순 추정',src:'local'};
     if(typeof SB==='undefined'||!SB||!session)A.err='로그인 전이라 단순 추정으로 표시해요';else A.err='AI 연결이 어려워 단순 추정으로 표시해요';}
   an2Render();}
-function an2VolCard(){
+function an2VolCard(y0=fromYmd(AN2.anchor).getFullYear()){
   const A=AN2.ai,v=A&&A.vol;if(!v)return '';
-  const y0=fromYmd(AN2.anchor).getFullYear();if(v.y!==y0+1)return '';
+  if(v.y!==y0+1)return '';
   const tot=v.months.reduce((a,b)=>a+b,0),max=Math.max(4,Math.ceil(Math.max(...v.months)/4)*4),X=m=>44+m*29,Y=n=>150-n/max*124;
   let g='';for(let j=0;j<=4;j++){const yy=150-j*31;g+=`<path d="M30 ${yy}H379" stroke="currentColor" opacity=".12"/><text x="25" y="${yy+3}" text-anchor="end">${Math.round(max*j/4)}</text>`;}
   v.months.forEach((n,m)=>{const x=X(m);g+=`<rect x="${x-8}" y="${Y(n)}" width="16" height="${150-Y(n)}" rx="3" fill="#d9b88a"><title>${m+1}월 추정 ${n}건</title></rect><text x="${x}" y="${Y(n)-4}" text-anchor="middle" style="font-size:9px">${n}</text><text x="${x}" y="168" text-anchor="middle">${m+1}월</text>`;});
@@ -10687,8 +10713,8 @@ function an2TopHTML(pats){
   const A=AN2.ai;
   return `<button type="button" id="an2Go" aria-label="AI 분석${A.items?' 다시 실행':''}"${A.busy?' disabled aria-busy="true"':''}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/></svg><span>${A.busy?'분석 중…':A.items?'다시 분석':'AI 분석'}</span></button>`;
 }
-function an2AiBox(pats){
-  const A=AN2.ai,r=an2Range(),gh=an2Ghosts(null),idx=[];
+function an2AiBox(pats,r=an2Range()){
+  const A=AN2.ai,gh=an2Ghosts(null),idx=[];
   if(A.items)A.items.forEach((it,i)=>{if(it.date>=r.from&&it.date<=r.to&&gh.some(x=>x.date===it.date&&x.title===an2AiTitle(it,A.gs&&A.gs[it.g])))idx.push(i);});
   const rows=idx.sort((a,b)=>A.items[a].date.localeCompare(A.items[b].date)).map(i=>{const it=A.items[i],g=A.gs[it.g];return `<div class="anPredRow"><span>${md(it.date)}</span><b>${esc(an2AiTitle(it,g))}</b><button class="vbtn alt sm" data-aiadd="${i}">추가</button></div>`;}).join('');
   const rs=an2Rules().map(r=>`<div class="an2r"><span class="t">${esc(r.t)}</span><button type="button" data-trdel="${r.id}" aria-label="삭제">✕</button></div>`).join('');
@@ -10706,9 +10732,9 @@ function an2AiErr(d,res){
   if(c==='parse')return 'AI 답을 읽지 못했어요. 다시 눌러 주세요.'+(d.stop==='max_tokens'?' (답이 길어 잘림)':'');
   if(c.startsWith('api_'))return 'AI 오류('+c.slice(4)+')'+(d.msg?' · '+String(d.msg).slice(0,60):'');
   return 'AI 처리 오류'+(d.msg?' · '+String(d.msg).slice(0,60):'');}
-async function an2AiRun(){
+async function an2AiRun(scale=AN2.scale){
   const A=AN2.ai;if(A.busy)return;
-  if(AN2.scale==='year')return an2VolRun();
+  if(scale==='year')return an2VolRun();
   const oldCat=AN2.cat;let gs;try{AN2.cat='';gs=an2AiGroups(an2Pat());}finally{AN2.cat=oldCat;}
   if(gs.length<2){A.err='반복된 기록이 부족해요';an2Render();return;}
   if(typeof SB==='undefined'||!SB||!session){A.err='로그인 후 사용할 수 있어요';an2Render();return;}
@@ -10742,7 +10768,7 @@ function an2TrAdd(){
   toastMsg(ks?(n?`추정 ${n}묶음을 뺐어요`:'저장했어요 · 해당하는 반복 업무는 없어요'):'저장했어요 · 다음 추정부터 AI가 따라요');}
 function an2TrDel(id){
   store.settings=store.settings||{};store.settings.aiTrain=an2Rules().filter(r=>r.id!==id);store.settingsMt=NOW();save();an2Render();toastMsg('삭제했어요 · 추정에 다시 나와요');}
-$('an2HeadAction').addEventListener('click',e=>{if(e.target.closest('#an2Go')&&!AN2.ai.busy&&AN2.who==='me')an2AiRun();});
+$('an2HeadAction').addEventListener('click',e=>{if(e.target.closest('#an2Go')&&!AN2.ai.busy&&AN2.who==='me'){if(isPC())an2VolRun(an2Desktop.year);else an2AiRun();}});
 $('an2').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='an2Tr'&&!e.isComposing){e.preventDefault();an2TrAdd();}});
 $('an2').addEventListener('click',e=>{
 
@@ -10756,7 +10782,59 @@ function an2Guide(){
   const rows=queue.slice(0,5).map(i=>`<div class="anGuideRow"><div><b>${esc(i.title||'제목 없음')}</b><small>${esc((catsOf(i)[0]||{}).name||'미분류')} · ${md(i.date)}${i.time?' · '+esc(i.time):''}${i.pri?' · 중요':''}</small></div><span class="${i.date<TODAY?'late':''}">${i.date<TODAY?'기한 지남':i.date===TODAY?'오늘':'예정'}</span></div>`).join('');
   return `<section class="anGuide"><div class="anGuideHead"><b>지금 무엇부터 할까요?</b><small>오늘 기준 · 선택 분류</small></div><div class="anGuideStats"><div><small>기한 지남</small><strong class="late">${over.length}</strong></div><div><small>오늘 남은 일</small><strong>${due.length}</strong></div><div><small>다음 7일</small><strong>${next.length}</strong></div></div><p>${over.length?'기한이 지난 일부터 확인하고, 완료 여부와 변경된 기한을 정리하세요.':due.length?'오늘 남은 업무의 마감과 준비물을 먼저 확인하세요.':next.length?'다가오는 업무의 자료와 협의 일정을 미리 확인하세요.':'현재 등록된 긴급 업무가 없습니다. 새로운 업무가 있는지 확인하세요.'}</p>${rows||'<div class="an2e">표시할 미완료 일정이 없습니다.</div>'}${queue.length>5?'<small>우선 확인할 5건 표시 · 나머지는 일정 목록에서 확인하세요.</small>':''}<div class="anGuideFoot">선택 기간: 전체 ${period.length}건 · 완료 표시 ${period.filter(i=>i.done).length}건 · 미완료 ${period.filter(i=>!i.done).length}건</div></section>`;
 }
+function an2DesktopRange(period){
+  const anchor=an2Desktop[period],date=fromYmd(anchor),year=date.getFullYear(),month=date.getMonth();
+  if(period==='week'){
+    const from=startOfWeek(anchor),to=addDays(from,6);
+    return {from,to,label:from.slice(0,4)+'년 '+md(from)+' ~ '+(to.slice(0,4)===from.slice(0,4)?'':to.slice(0,4)+'년 ')+md(to)};
+  }
+  return {from:ymd(new Date(year,month,1)),to:ymd(new Date(year,month+1,0)),label:year+'년 '+(month+1)+'월'};
+}
+function an2DesktopPeriod(period,title,rows){
+  const {from,to,label}=an2DesktopRange(period),nDays=diffDays(to,from)+1;
+  const dates=Array.from({length:nDays},(_,i)=>addDays(from,i));
+  const counts=new Map(dates.map(date=>[date,{n:0,d:0}]));
+  let n=0,d=0;
+  for(const item of rows){
+    const count=counts.get(item.date);
+    if(!count)continue;
+    count.n++;
+    n++;
+    if(item.done){count.d++;d++;}
+  }
+  const max=Math.max(1,...Array.from(counts.values(),count=>count.d));
+  const bars=dates.map((date,i)=>{
+    const {n,d}=counts.get(date),day=fromYmd(date).getDate();
+    const dayLabel=period==='week'||i===0||day%5===0||i===nDays-1?day:'';
+    return `<div class="an-desktop-bar" title="${date} · 완료 ${d}건 / 등록 ${n}건"><span>${d&&(period==='week'||d===max)?d:''}</span><div class="an-desktop-track"><i style="height:${d/max*100}%"></i></div><span>${dayLabel}</span></div>`;
+  }).join('');
+  return `<section class="aycard ref"><div class="ayhead"><h3 class="aytitle">${an2BarIcon()}${title} 실적</h3>
+    <div class="an-desktop-period" data-an-period="${period}"><button type="button" data-an-step="-1" aria-label="이전 ${title}">‹</button><span>${label}</span><button type="button" data-an-step="1" aria-label="다음 ${title}">›</button><button type="button" data-an-step="0" aria-label="${title} 현재 기간">오늘</button></div></div>
+    <div class="an-desktop-bars" role="img" aria-label="${title} 일별 완료 건수" style="grid-template-columns:repeat(${nDays},minmax(0,1fr))">${bars}</div>${an2AnnualSummary({n,d,p:n?Math.round(d/n*100):null})}</section>`;
+}
+function an2DesktopRender(){
+  const active=document.activeElement;
+  const step=active?.closest('[data-an-period]')?.dataset.anPeriod;
+  const stepValue=active?.dataset.anStep;
+  const y=an2Desktop.year,rows=an2Items(),annual=an2AnnualStats(y);
+  const inset=Math.max(16,Math.min(32,innerWidth*.02));
+  const width=Math.max(320,Math.floor($('anSheet').clientWidth-2*inset-24));
+  const height=Math.round(Math.max(150,Math.min(350,innerHeight*.31)));
+  $('an2HeadAction').innerHTML=an2TopHTML();
+  $('an2').innerHTML=`<label class="an-desktop-filter"><span>분류</span><select id="an2Cat"><option value="">분류 전체</option>${store.cats.map(c=>`<option value="${c.id}"${AN2.cat===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+    <div class="an-desktop-grid">${an2DesktopPeriod('week','주간',rows)}${an2DesktopPeriod('month','월간',rows)}
+      <section class="aycard ref an-desktop-year"><div class="ayhead"><h3 class="aytitle">${an2BarIcon()}연도별 실적 현황</h3>${an2YearSelect(y)}</div>${an2AnnualPlot(annual,width,height)}${an2AnnualSummary(annual)}</section>
+    </div>
+    ${AN2.ai.err?`<div class="an2st" role="alert">${esc(AN2.ai.err)}</div>`:''}${an2VolCard(y)}
+    <details class="an-desktop-predictions"${an2Desktop.predictions?' open':''}><summary>반복 일정 분석</summary><button type="button" class="vbtn alt" id="an2Repeat"${AN2.ai.busy?' disabled':''}>AI 반복 일정 분석</button>${an2AiBox(null,an2DesktopRange('month'))}</details>`;
+  $('an2').querySelector('.an-desktop-predictions').addEventListener('toggle',e=>{an2Desktop.predictions=e.target.open;});
+  if(step)$('an2').querySelector(`[data-an-period="${step}"] [data-an-step="${stepValue}"]`)?.focus({preventScroll:true});
+  else if(['an2Cat','ayYear','an2Go'].includes(active?.id))$(active.id)?.focus({preventScroll:true});
+}
 function an2Render(){
+  const desktop=isPC();
+  $('anSheet').classList.toggle('an-desktop',desktop);
+  if(desktop){an2DesktopRender();return;}
   const pats=an2Pat();
   const sc=[['week','주별'],['month','월별'],['year','연별']],md2=[['cal','달력으로 보기'],['bar','차트로 보기']];
   /* 분석은 내 일정만. 인수인계 허가를 받은 사람만 고르는 기능은 차후 개발 */
@@ -10777,8 +10855,19 @@ function an2Render(){
   $('an2').innerHTML=h;
   const y=$('an2y');if(y)y.scrollLeft=0;
   const mw=document.querySelector('#an2 .mgw');if(mw){const r=an2Range(),W=AN2.scale==='week'?24:14,n=diffDays(TODAY,r.from);mw.scrollLeft=Math.max(0,(n-4)*W);}}
-$('an2').addEventListener('change',e=>{if(e.target.id==='ayYear'){const d=fromYmd(AN2.anchor);d.setFullYear(+e.target.value,0,1);AN2.anchor=ymd(d);an2Render();}else if(e.target.id==='an2Cat'){AN2.cat=e.target.value;an2Render();}else if(e.target.id==='an2Who'){AN2.who=e.target.value;if(AN2.who!=='me')AN2.cat='';an2Render();}});
+$('an2').addEventListener('change',e=>{if(e.target.id==='ayYear'&&isPC()){an2Desktop.year=+e.target.value;an2Render();}else if(e.target.id==='ayYear'){const d=fromYmd(AN2.anchor);d.setFullYear(+e.target.value,0,1);AN2.anchor=ymd(d);an2Render();}else if(e.target.id==='an2Cat'){AN2.cat=e.target.value;an2Render();}else if(e.target.id==='an2Who'){AN2.who=e.target.value;if(AN2.who!=='me')AN2.cat='';an2Render();}});
 $('an2').addEventListener('click',e=>{
+  const step=e.target.closest('[data-an-step]');
+  if(step){
+    const period=step.closest('[data-an-period]').dataset.anPeriod,n=+step.dataset.anStep;
+    const date=fromYmd(an2Desktop[period]);
+    if(!n)an2Desktop[period]=TODAY;
+    else if(period==='week')an2Desktop.week=addDays(an2Desktop.week,n*7);
+    else an2Desktop.month=ymd(new Date(date.getFullYear(),date.getMonth()+n,1));
+    an2Render();
+    return;
+  }
+  if(e.target.closest('#an2Repeat')){an2AiRun('month');return;}
   const ay=e.target.closest('[data-aytab]');if(ay){if(ay.dataset.aytab==='annual'){AN2.ayDetail=false;AN2.scale='year';AN2.mode='bar';}else if(ay.dataset.aytab==='chart'){AN2.ayDetail=true;AN2.scale='month';AN2.mode='bar';}else{AN2.ayDetail=!AN2.ayDetail;}an2Render();return;}
   const sc=e.target.closest('[data-sc2]'),m=e.target.closest('[data-m2]'),sh=e.target.closest('[data-sh]');
   if(sc){AN2.scale=sc.dataset.sc2;if(AN2.scale==='year')AN2.mode='bar';an2Render();}
@@ -10787,6 +10876,13 @@ $('an2').addEventListener('click',e=>{
       if(AN2.scale==='week')d.setDate(d.getDate()+7*n);else if(AN2.scale==='month')d.setMonth(d.getMonth()+n,1);else d.setFullYear(d.getFullYear()+n);AN2.anchor=ymd(d);}
     an2Render();}});
 runQuery=function(){an2Render();};
+let an2ResizeFrame;
+window.addEventListener('resize',()=>{
+  const sheet=$('anSheet');
+  if(!sheet.classList.contains('open')||(!isPC()&&!sheet.classList.contains('an-desktop')))return;
+  cancelAnimationFrame(an2ResizeFrame);
+  an2ResizeFrame=requestAnimationFrame(an2Render);
+});
 
 /* ── 팀 일정 전용 화면 ── */
 const TS2={mo:new Date(today.getFullYear(),today.getMonth(),1),day:TODAY,ovMe:true,ovVac:true,mcat:'전체',memos:[],chan:null,pres:[],gid:'team',groups:[],gmem:{},gitems:[],form:'',pg:0,send:null,inv:[]};
@@ -11166,7 +11262,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v415';
+const APPVER=/*ver*/'v416';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
