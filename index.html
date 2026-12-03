@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v331">
+<meta name="app-ver" content="v332">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3384,7 +3384,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 .unified-side-connect{margin-top:auto;min-height:40px;border-top:1px solid var(--line);text-align:left;color:var(--ink-2);font-size:12.5px;font-weight:650}
 @media(min-width:900px){
   html[data-ui-version="unified"] .brandbar,html[data-ui-version="unified"] header,html[data-ui-version="unified"] #banner,html[data-ui-version="unified"] #v-cal,html[data-ui-version="unified"] .composer{width:calc(100% - 232px);margin-left:232px;margin-right:0;max-width:none}
-  html[data-ui-version="unified"] .brandin,html[data-ui-version="unified"] .navbar,.view#v-cal{max-width:none}
+  html[data-ui-version="unified"] .brandin,html[data-ui-version="unified"] .navbar,html[data-ui-version="unified"] .view#v-cal{max-width:none}
   html[data-ui-version="unified"] #v-cal.view.on{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,.9fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding:12px 20px 18px}
   html[data-ui-version="unified"] #v-cal .unified-intro{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:2px 2px 4px}
   .unified-intro small{font-size:11.5px;color:var(--ink-3)}.unified-intro h1{margin:2px 0;font-size:23px;letter-spacing:-.035em;color:var(--ink)}
@@ -3418,7 +3418,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
   html[data-ui-version="unified"] .brandbar,html[data-ui-version="unified"] header,html[data-ui-version="unified"] #banner,html[data-ui-version="unified"] #v-cal,html[data-ui-version="unified"] .composer{width:100%;margin-left:0;margin-right:0}
   html[data-ui-version="unified"] #v-cal.view.on{display:flex;flex-direction:column;gap:8px;padding:0 10px 12px;max-width:620px}
   html[data-ui-version="unified"] #v-cal .unified-intro{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px}
-  html[data-ui-version="unified"] .unified-intro h1{font-size:19px}.unified-intro p{font-size:11px}
+  html[data-ui-version="unified"] .unified-intro h1{font-size:19px}html[data-ui-version="unified"] .unified-intro p{font-size:11px}
   .unified-intro-actions button{height:32px;padding:0 9px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:11px;font-weight:650}
   .unified-intro-actions button.primary{background:var(--navy);border-color:var(--navy);color:#fff}
   html[data-ui-version="unified"] #v-cal>.cal-pane{order:0;display:flex!important;flex-direction:column;height:58vh;min-height:340px;flex:none;padding:4px 6px 6px}
@@ -6815,7 +6815,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='휴대폰 화면 선택 칸을 없앴어요. 이제 4면 화면(오늘·메모·달력·팀)이 기본이에요.';
+const RELNOTE='PC 화면 비율을 이전으로 되돌렸어요. PC에서는 알림 허용 없이 접속 중인 창에 알림창이 바로 떠요(휴대폰만 허용 여부를 정해요).';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -6964,7 +6964,7 @@ const tmrItems=k=>ordAll(k).filter(i=>!i.done&&!i.hid&&!(hidePri&&(i.pri||i.tn))
 function renderBanner(){
   const k=addDays(TODAY,1),its=tmrItems(k),dls=deadlinesOn(k),n=its.length+dls.length;
   if(!n){$('banner').innerHTML='';return;}
-  const perm=('Notification'in window)?Notification.permission:'x';
+  const perm=isPC()?'pc':('Notification'in window)?Notification.permission:'x';
   const line=[...dls.map(x=>`${x.label} · ${x.stage} 기한`),
     ...its.map(i=>(i.pri?'★ ':'')+(i.time?i.time+' ':'')+i.title)].join(' · ');
   $('banner').innerHTML=`<div class="banner"><b>내일 ${n}건</b>
@@ -6979,13 +6979,15 @@ function tomorrowRows(){
     ...tmrItems(k).map(i=>(i.pri?'★ ':'')+(i.time?i.time+' ':'')+i.title)];
 }
 function fire(title,body){
+  if(isPC()){try{ntcShow(title,body);}catch(_){}
+    if(!('Notification'in window)||Notification.permission!=='granted')return;}
   try{if(navigator.vibrate)navigator.vibrate([220,110,220]);}catch(e){}
   try{new Notification(title,{body,vibrate:[220,110,220],tag:'sched-daily',renotify:true,
     icon:document.querySelector('link[rel="apple-touch-icon"]').href});}catch(e){
     try{new Notification(title,{body});}catch(_){}}
 }
 function notify(){
-  if(!('Notification'in window)||Notification.permission!=='granted')return;
+  if(!isPC()&&(!('Notification'in window)||Notification.permission!=='granted'))return;
   const h=store.settings.alertH??20;
   if(new Date().getHours()<h)return;
   const rows=tomorrowRows();
@@ -7083,11 +7085,26 @@ function briefCheck(){
   const get=x=>{try{return localStorage.getItem(x)||'';}catch(e){return '';}},put=(x,v)=>{try{localStorage.setItem(x,v);}catch(e){}};
   const rows=briefData().todos.filter(t=>!t.done);
   if(get('brief-note')!==k){put('brief-note',k);
-    if('Notification'in window&&Notification.permission==='granted')
+    if(isPC()||('Notification'in window&&Notification.permission==='granted'))
       fire(rows.length?`오늘 일정 ${rows.length}건`:'오늘 일정이 등록되지 않았습니다',rows.slice(0,4).map(r=>(r.time?r.time+' ':'')+r.title).join('\n')||'금일 일정을 등록해주세요.');}
   if(!document.hidden&&get('brief-last')!==k){put('brief-last',k);openBrief();}
 }
 setInterval(briefCheck,60000);
+/* PC: 접속 중인 창에 일정 직전 알림창을 띄움(허용 절차 없음) */
+function pcRemind(){
+  if(!isPC()||document.hidden)return;
+  try{const n=new Date(),nm=n.getHours()*60+n.getMinutes();
+    for(const i of ordAll(TODAY)){
+      if(i.done||i.hid||!i.time)continue;const r=remVal(i);if(!r)continue;
+      const [h,m]=String(i.time).split(':').map(Number);if(isNaN(h))continue;
+      const st=h*60+(m||0);if(nm<st-r||nm>st+5)continue;
+      const key='pcrem-'+TODAY+'-'+(i.id||i.title)+'-'+i.time;
+      let seen='';try{seen=localStorage.getItem(key)||'';}catch(_){}if(seen)continue;
+      try{localStorage.setItem(key,'1');}catch(_){}
+      ntcShow((i.pri?'★ ':'')+i.time+' 일정'+(nm<st?' · '+(st-nm)+'분 전':''),i.title);}
+  }catch(_){}
+}
+setInterval(pcRemind,30000);setTimeout(pcRemind,4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(briefCheck,400);});
 setTimeout(briefCheck,2500);
 
@@ -8952,6 +8969,7 @@ function homeCal(){view=new Date(today.getFullYear(),today.getMonth(),1);calStar
 const PGS=['today','memo','cal','team'];let pgNow='cal',pgBusy=false;
 function pgPhone(){try{if(matchMedia('(max-width:820px)').matches)return true;return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600;}catch(_){return false;}}
 function pgOn(){return true;}
+function isPC(){return !pgPhone();}
 function pgActive(){return pgPhone()&&pgOn();}
 function pgTop(){try{const r=$('rc');if(!r||!pgActive())return;const t=r.getBoundingClientRect().top+scrollY;if(t>40)HTMLEL.style.setProperty('--pgTop',Math.round(t)+'px');}catch(_){}}
 function pgPaint(){HTMLEL.toggleAttribute('data-pager',pgActive());pgTop();HTMLEL.setAttribute('data-pg',pgNow);
@@ -9037,6 +9055,7 @@ function ntNext(){
   $('ntNo').onclick=()=>done(false);$('ntYes').onclick=()=>done(true);}
 const ntSeen=()=>{try{return localStorage.getItem('ty-nt-ask');}catch(_){return 'x';}};
 async function ntFirst(){
+  if(isPC())return;
   if(!session||backend!=='sb'||!SB||!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window))return;
   if(Notification.permission!=='default'||ntSeen())return;
   const ok=await ntAsk({t:'TY-Scheduler에서 알림을 보내려고 합니다',b:'오늘 일정, 일정 시작 직전, 팀원 알림을 보내 드려요.\n시각과 대상은 설정에서 바꿀 수 있어요.',no:'허용 안 함',yes:'허용'});
@@ -9047,7 +9066,7 @@ async function ncIncoming(){
   let rows=[];try{const r=await SB.from('notify_consent').select('*').eq('target',tmMe()).eq('status','pending');rows=r.data||[];}catch(_){return;}
   for(const x of rows){
     const nm=((tmMembers.find(m=>m.user_id===x.requester)||{}).name)||'팀원';
-    const ok=await ntAsk({t:nm+'님이 알림을 보내려고 합니다',b:'일정 시작 직전에 이 기기로 알림이 와요.\n설정 → 팀원 알림 허용·거절에서 언제든 바꿀 수 있어요.',no:'허용 안 함',yes:'허용'});
+    const ok=isPC()?true:await ntAsk({t:nm+'님이 알림을 보내려고 합니다',b:'일정 시작 직전에 이 기기로 알림이 와요.\n설정 → 팀원 알림 허용·거절에서 언제든 바꿀 수 있어요.',no:'허용 안 함',yes:'허용'});
     try{await SB.from('notify_consent').update({status:ok?'approved':'declined',decided_at:new Date().toISOString()}).eq('requester',x.requester).eq('target',tmMe());}catch(_){}}
   if($('ncSheet')&&$('ncSheet').classList.contains('open'))ncLoad();}
 /* 내가 팀원에게 알림을 켜면 아직 요청하지 않은 팀원에게 자동으로 허용 요청을 보냄 */
@@ -10401,7 +10420,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v331';
+const APPVER=/*ver*/'v332';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -10750,8 +10769,9 @@ function openSet(){
   $('impRem').value=String(store.settings.impRem===undefined?30:store.settings.impRem);$('impTeam').checked=!!store.settings.impTeam;
   $('briefOn').checked=!!store.settings.briefOn;$('briefTime').value=store.settings.briefTime||'07:30';
   const perm=('Notification'in window)?Notification.permission:'unsupported';
+  if(isPC()){$('permBtn2').textContent='기본 켜짐';$('permBtn2').disabled=true;}else{
   $('permBtn2').textContent=perm==='granted'?'허용됨':perm==='denied'?'차단됨':perm==='unsupported'?'지원 안 함':'허용하기';
-  $('permBtn2').disabled=false;
+  $('permBtn2').disabled=false;}
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
   const standalone=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
   $('setNote').innerHTML=ios&&!standalone
@@ -12261,6 +12281,7 @@ $('impRem').onchange=()=>{store.settings.impRem=+$('impRem').value;store.setting
 $('impTeam').onchange=()=>{store.settings.impTeam=$('impTeam').checked;store.settingsMt=NOW();save();if($('impTeam').checked)ncAutoReq();};
 $('alertH').onchange=()=>{store.settings.alertH=+$('alertH').value;store.settingsMt=NOW();save();};
 $('permBtn2').onclick=async()=>{
+  if(isPC())return;
   if(!('Notification'in window)){toastMsg('이 화면에서는 알림을 지원하지 않아요');return;}
   if(Notification.permission==='denied'){alert('알림이 차단되어 있어요.\n기기 설정 → 알림 → TY-Scheduler 에서 켜 주세요.');return;}
   if(Notification.permission==='granted'){
