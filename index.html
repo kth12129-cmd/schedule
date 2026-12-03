@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v366">
+<meta name="app-ver" content="v367">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3762,7 +3762,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
     <button class="cbtn tip-up" id="findBtn2" data-tip="날짜 찾기">⌕</button>
     <button class="catbtn tip-up" id="catBtn" data-tip="분류 선택"><i></i><span id="catName">회사 업무</span></button>
     <input id="input" placeholder="일정 입력" autocomplete="off" enterkeyhint="done">
-    <button class="pribtn wkbtn tip-up" id="wkBtn" data-tip="주 단위·범위로 지정"><span class="st">↦</span><span class="tx">주 단위</span></button>
+    <button class="pribtn wkbtn tip-up" id="wkBtn" data-tip="날짜 범위 지정"><span class="st">↦</span><span class="tx">범위</span></button>
     <button class="pribtn tip-up" id="priBtn" data-tip="중요 일정으로 표시"><span class="st">☆</span><span class="tx">중요 표시</span></button>
     <button class="send tip-up" id="send" data-tip="일정 추가" disabled><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
   </div>
@@ -3770,12 +3770,6 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 </div>
 
 <nav id="pgBar" aria-label="화면 이동"><button type="button" data-pg="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg><span>오늘</span></button><button type="button" data-pg="memo"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z"/><path d="M9 11h7M9 15h5"/></svg><span>메모</span></button><button type="button" data-pg="cal"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>달력</span></button><button type="button" data-pg="team"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="10" r="2.3"/><path d="M16.5 14.3c2.2.2 3.6 1.6 4 4"/></svg><span>팀</span></button></nav>
-<div class="wkpop" id="wkPop" role="dialog" aria-label="주 단위 일정">
-  <div class="wk-h"><b>주 단위 일정</b><span>날짜를 못 정했을 때, 주(월~금)로 지정합니다</span></div>
-  <div class="wk-nav"><button id="wkPrev" aria-label="이전 주들">‹</button><div class="wk-grid" id="wkGrid"></div><button id="wkNext" aria-label="다음 주들">›</button></div>
-  <div class="wk-sum" id="wkSum"></div>
-  <div class="wk-act"><button id="wkClr">해제</button><button id="wkOk" class="go">적용</button></div>
-</div>
 <div class="xdlg" id="remDlg"></div><div class="xdlg" id="vacDlg"></div><div class="xdlg" id="cpDlg"></div><div class="xdlg" id="exDlg"></div>
 <div class="updbar" id="updBar"><span id="updTxt"></span>
   <button id="updGo">지금 받기</button><button class="x" id="updX">×</button></div>
@@ -7031,7 +7025,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
+const RELNOTE='입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9572,9 +9566,8 @@ $('list').addEventListener('focusout',e=>{if(!e.target.closest('textarea[data-no
 
 $('input').oninput=()=>{const v=$('input').value.trim();$('send').disabled=!v;
   if(!v){$('hint').textContent='앞에 ! 를 붙이면 중요 일정으로 표시됩니다';return;}
-  const p=parseInput(v,sel),d=fromYmd(p.date);
+  const p=parseInput(v,sel);applyRgSel(p);const d=fromYmd(p.date);
   const tt=p.time?' '+p.time+(p.endTime?'~'+p.endTime:''):'';
-  if(!p.wk&&wkSel){p.wk=true;p.date=wkMon(wkSel.s);p.endDate=wkFri(wkSel.e);}
   const dd=p.wk?wkLabel(p):p.endDate?`${d.getMonth()+1}/${d.getDate()}~${md(p.endDate)}`:`${d.getMonth()+1}/${d.getDate()} ${WD[d.getDay()]}`;
   const cn=(p.cats||[]).map(id=>{const c=store.cats.find(x=>x.id===id);return c?c.name:'';}).filter(Boolean);
   $('hint').textContent=`${(p.pri||priOn)?'★ ':''}${dd}${tt} · ${p.title}${cn.length?' · '+cn.join(' · '):(/산포/.test(v)?' · 산포 현장(새 분류)':'')}`;};
@@ -9584,34 +9577,14 @@ function paintPri(){const b=$('priBtn');if(!b)return;
   b.querySelector('.st').textContent=priOn?'★':'☆';
   b.dataset.tip=priOn?'중요 표시 해제':'중요 일정으로 표시';}
 $('priBtn').onclick=()=>{priOn=!priOn;paintPri();$('input').focus();};
-let wkSel=null,wkWin=0,wkTmp=null;
-function wkSumTxt(t){
-  if(!t)return'주를 누르세요. 다른 주를 한 번 더 누르면 범위(→)가 됩니다.';
-  const a=wkName(t.s),b=wkName(t.e);
-  return (t.s===t.e?`<b>${a} 중</b>`:`<b>${a} ~ ${b}</b>`)+` <span>${md(wkMon(t.s))} ~ ${md(wkFri(t.e))}</span>`;}
+var rgSel=null;
+function applyRgSel(p){if(!rgSel)return;p.wk=false;p.date=rgSel.a;p.endDate=rgSel.b>rgSel.a?rgSel.b:null;}
 function paintWk(){const b=$('wkBtn');if(!b)return;
-  b.classList.toggle('on',!!wkSel);
-  b.querySelector('.st').textContent=wkSel?'↦':'↦';
-  b.querySelector('.tx').textContent=wkSel?(wkSel.s===wkSel.e?wkName(wkSel.s)+' 중':wkName(wkSel.s)+'~'+wkName(wkSel.e)):'주 단위';}
-function wkPaintPop(){
-  const t=wkTmp;let h='';
-  for(let o=wkWin;o<wkWin+6;o++){
-    const on=t&&o>=t.s&&o<=t.e;
-    h+=`<button class="wk-c${on?' on':''}${t&&o===t.s?' st':''}${t&&o===t.e?' en':''}${o===0?' now':''}" data-o="${o}"><b>${wkCell(o)}</b><span>${md(wkMon(o))}</span><i></i></button>`;}
-  $('wkGrid').innerHTML=h;$('wkSum').innerHTML=wkSumTxt(t);}
-function wkOpen(){wkTmp=wkSel?{...wkSel}:null;wkWin=wkSel?Math.max(-1,wkSel.s):0;wkPaintPop();$('wkPop').classList.add('open');}
-function wkClose(){$('wkPop').classList.remove('open');}
-$('wkBtn').onclick=e=>{e.stopPropagation();$('wkPop').classList.contains('open')?wkClose():wkOpen();};
-$('wkPrev').onclick=()=>{wkWin-=3;wkPaintPop();};
-$('wkNext').onclick=()=>{wkWin+=3;wkPaintPop();};
-$('wkGrid').onclick=e=>{const c=e.target.closest('[data-o]');if(!c)return;const o=+c.dataset.o;
-  if(wkTmp&&wkTmp.s===wkTmp.e&&o>wkTmp.s)wkTmp={s:wkTmp.s,e:o};else wkTmp={s:o,e:o};
-  wkPaintPop();};
-$('wkClr').onclick=()=>{wkSel=null;paintWk();wkClose();$('input').oninput&&$('input').oninput();};
-$('wkOk').onclick=()=>{wkSel=wkTmp?{...wkTmp}:null;paintWk();wkClose();$('input').focus();$('input').oninput&&$('input').oninput();};
-$('wkPop').addEventListener('click',e=>e.stopPropagation());
-document.addEventListener('click',e=>{if($('wkPop').classList.contains('open')&&!e.target.closest('#wkBtn'))wkClose();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')wkClose();});
+  const f=k=>{const d=fromYmd(k);return (d.getMonth()+1)+'/'+d.getDate();};
+  b.classList.toggle('on',!!rgSel);
+  b.querySelector('.tx').textContent=rgSel?(rgSel.b>rgSel.a?f(rgSel.a)+'~'+f(rgSel.b):f(rgSel.a)):'범위';}
+function rgOpenNew(){RG.id='__new';RG.a=rgSel?rgSel.a:sel;RG.b=rgSel?rgSel.b:sel;RG.wait=false;const d=fromYmd(RG.a);RG.m=new Date(d.getFullYear(),d.getMonth(),1);rgPaint();$('rgBack').classList.add('on');}
+$('wkBtn').onclick=e=>{e.stopPropagation();rgOpenNew();};
 function shareCmd(v){
   const on=/(공유|공개).*(싶|해줘|해 줘|하자|해라|바꿔|전환|설정|할게)/.test(v)&&!/비공개|공유\s*(안|취소|해제)/.test(v);
   const off=/비공개|나만\s*보|공유\s*(취소|해제)/.test(v);
@@ -9627,13 +9600,13 @@ function shareCmd(v){
 function add(){const v=$('input').value.trim();if(!v)return;
   if(shareCmd(v)){$('input').value='';$('send').disabled=true;return;}
   ensureSites(v);const p=parseInput(v,sel);
-  if(!p.wk&&wkSel){p.wk=true;p.date=wkMon(wkSel.s);p.endDate=wkFri(wkSel.e);}
+  applyRgSel(p);
   store.items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
     date:p.date,endDate:p.endDate,wk:p.wk?1:0,time:p.time,endTime:p.endTime,title:p.title,pri:p.pri||priOn,
     cats:p.cats&&p.cats.length?p.cats:addCats(),cat:(p.cats&&p.cats[0])||addCats()[0],...(p.rem!=null?{rem:p.rem}:{}),...(p.tn?{tn:1}:{}),
     note:'',done:false,doneAt:null,mt:NOW()});
   save();$('input').value='';$('send').disabled=true;
-  priOn=false;paintPri();wkSel=null;paintWk();
+  priOn=false;paintPri();rgSel=null;paintWk();
   $('hint').textContent='앞에 ! 를 붙이면 중요 일정으로 표시됩니다';
   goto(p.date);renderBanner();}
 $('send').onclick=add;
@@ -10682,7 +10655,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v366';
+const APPVER=/*ver*/'v367';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -12664,7 +12637,7 @@ function rgOpenStat(){const [a,b]=stBounds();RG.id='__stat';RG.a=a;RG.b=b;RG.wai
 function rgClose(){$('rgBack').classList.remove('on');RG.id=null;}
 function rgTxt(k){const d=fromYmd(k);return (d.getMonth()+1)+'/'+d.getDate()+'('+rgWD[d.getDay()]+')';}
 function rgPaint(){
-  const it=store.items.find(x=>x.id===RG.id),ST=RG.id==='__stat';if(!it&&!ST){rgClose();return;}
+  const it=store.items.find(x=>x.id===RG.id),ST=RG.id==='__stat',NW=RG.id==='__new';if(!it&&!ST&&!NW){rgClose();return;}
   const y=RG.m.getFullYear(),m=RG.m.getMonth(),first=new Date(y,m,1),start=new Date(y,m,1-first.getDay());
   let g=rgWD.map(w=>`<div class="wd">${w}</div>`).join('');
   for(let n=0;n<42;n++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+n),k=ymd(d);
@@ -12673,12 +12646,12 @@ function rgPaint(){
     if(k>=RG.a&&k<=RG.b)cl.push('in');if(k===RG.a)cl.push('s');if(k===RG.b)cl.push('e');if(k===TODAY)cl.push('td');
     g+=`<div class="${cl.join(' ')}" data-d="${k}"><i></i><span>${d.getDate()}</span></div>`;}
   const days=Math.round((fromYmd(RG.b)-fromYmd(RG.a))/864e5)+1;
-  $('rgBox').innerHTML=`<h4><span>${ST?'실적 기간 선택':'기간 변경'}</span><button type="button" id="rgX" aria-label="닫기">✕</button></h4>
+  $('rgBox').innerHTML=`<h4><span>${ST?'실적 기간 선택':NW?'일정 기간 선택':'기간 변경'}</span><button type="button" id="rgX" aria-label="닫기">✕</button></h4>
     <div class="rgin"><label>시작<input type="date" id="rgA" value="${RG.a}"></label><label>끝<input type="date" id="rgB" value="${RG.b}"></label></div>
     <div class="rgnav"><button type="button" id="rgP" aria-label="이전 달">‹</button><b>${y}년 ${m+1}월</b><button type="button" id="rgN" aria-label="다음 달">›</button></div>
     <div id="rgGrid">${g}</div>
     <div id="rgSum">${RG.wait?'끝나는 날을 눌러 주세요':`${rgTxt(RG.a)}${RG.b>RG.a?' ~ '+rgTxt(RG.b)+' · '+days+'일':' · 하루'}`}</div>
-    <div class="rgbt"><button type="button" id="rgOne">${ST?'이번 주':'하루로'}</button><button type="button" id="rgCancel">취소</button><button type="button" class="pr" id="rgOk">적용</button></div>`;
+    <div class="rgbt"><button type="button" id="rgOne">${ST?'이번 주':NW?'범위 해제':'하루로'}</button><button type="button" id="rgCancel">취소</button><button type="button" class="pr" id="rgOk">적용</button></div>`;
 }
 function rgSet(a,b){if(!a||!b)return;if(a>b){const t=a;a=b;b=t;}RG.a=a;RG.b=b;}
 function rgDay(ev){const el=document.elementFromPoint(ev.clientX,ev.clientY);const c=el&&el.closest&&el.closest('#rgGrid .dd');return c?c.dataset.d:null;}
@@ -12701,10 +12674,11 @@ $('rgBack').addEventListener('click',e=>{
   if(t===$('rgBack')||t.closest('#rgX')||t.closest('#rgCancel')){rgClose();return;}
   if(t.closest('#rgP')){RG.m=new Date(RG.m.getFullYear(),RG.m.getMonth()-1,1);rgPaint();return;}
   if(t.closest('#rgN')){RG.m=new Date(RG.m.getFullYear(),RG.m.getMonth()+1,1);rgPaint();return;}
-  if(t.closest('#rgOne')){if(RG.id==='__stat'){const m=monOf(TODAY);rgSet(m,addDays(m,6));}else rgSet(RG.a,RG.a);RG.wait=false;rgPaint();return;}
+  if(t.closest('#rgOne')){if(RG.id==='__new'){rgSel=null;rgClose();paintWk();try{$('input').oninput&&$('input').oninput();}catch(_){}return;}if(RG.id==='__stat'){const m=monOf(TODAY);rgSet(m,addDays(m,6));}else rgSet(RG.a,RG.a);RG.wait=false;rgPaint();return;}
   if(t.closest('#rgOk')){
     if(RG.id==='__stat'){const m=monOf(TODAY),isWk=RG.a===m&&RG.b===addDays(m,6);stCustom=isWk?null:{a:RG.a,b:RG.b};try{if(stCustom)localStorage.setItem('st-cust',JSON.stringify(stCustom));else localStorage.removeItem('st-cust');}catch(_){}
       stFl=null;rgClose();renderCalStat();stPaint();toastMsg(isWk?'이번 주 실적으로 돌아왔어요':'실적 기간을 바꿨어요');return;}
+    if(RG.id==='__new'){rgSel={a:RG.a,b:RG.b};rgClose();paintWk();try{$('input').focus();$('input').oninput&&$('input').oninput();}catch(_){}return;}
     const it=store.items.find(x=>x.id===RG.id);if(!it){rgClose();return;}
     it.date=RG.a;it.endDate=RG.b>RG.a?RG.b:null;
     if(!it.endDate)it.wk=0;else if(it.wk&&!(fromYmd(it.date).getDay()===1&&fromYmd(it.endDate).getDay()===5))it.wk=0;
