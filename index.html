@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v349">
+<meta name="app-ver" content="v350">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -119,6 +119,7 @@ header{flex:none;position:relative;z-index:25;background:color-mix(in srgb,var(-
 .hsec-cal{flex:6;padding-left:4px}
 .hsec-list{flex:2.6}
 .hsec-memo{flex:4}
+#vacBtn,#vocBtn,#findBtn,#miniBtn{display:none!important}
 .mo-btn,.yr-btn{font-size:25px;font-weight:700;letter-spacing:-.035em;line-height:1.1;flex:none;color:var(--navy)}
 .yr-btn{color:color-mix(in srgb,var(--navy) 58%,transparent);display:flex;align-items:baseline;gap:3px}
 .yr-btn .cv{font-size:12px;color:var(--ink-3)}
@@ -3845,8 +3846,12 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
   <div class="setrow"><label>팀 업무 현황</label><button id="tmOpen2">열기</button></div>
   <div class="setrow"><label>일정 공유</label><button id="shBtn">열기</button></div>
   <div class="setrow"><label>캘린더 연동</label><button id="calOpen2">열기</button></div>
+  </div></div>
+  <div class="sg"><div class="sg-h">유틸리티</div><div class="sg-b">
   <div class="setrow"><label>휴가ㆍ외근</label><a id="vacOpen2" href="https://tongyang-dashboard.vercel.app/" target="_blank" rel="noopener noreferrer" style="margin-left:auto;font-weight:600;color:var(--navy)">열기</a></div>
   <div class="setrow"><label>의견 게시판</label><button id="vocOpen2">열기</button></div>
+  <div class="setrow"><label>날짜 · 일정 검색</label><button id="findOpen2">열기</button></div>
+  <div class="setrow" id="miniRow"><label>미니 창 (항상 위)</label><button id="miniOpen2">열기</button></div>
   </div></div>
   <div class="sg"><div class="sg-h">계정 · 데이터</div><div class="sg-b">
   <div class="setrow"><label>계정 · 기기 연동</label><button id="acctBtn">열기</button></div>
@@ -3860,7 +3865,6 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
   <div class="setrow"><label>PC에 설치</label><button id="instBtn">방법 보기</button></div>
   <div class="setrow"><label>휴대폰에 설치 (안드로이드 · 아이폰)</label><button id="instPhone">안내 보기</button></div>
   </div></div>
-  <div class="setrow phonly"><label>의견 게시판</label><button id="setVoc">열기</button></div>
   <div class="setrow phonly"><label>업무 분석</label><button id="setAn">열기</button></div>
   <div class="note-s" id="setNote"></div>
 </div>
@@ -6920,7 +6924,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요.';
+const RELNOTE='더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -10542,7 +10546,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v349';
+const APPVER=/*ver*/'v350';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -11160,7 +11164,7 @@ $('addCat').onclick=()=>{
   if(nw){try{nw.scrollIntoView({block:'center'});}catch(_){}nw.focus();nw.select();}};
 $('addFolder').onclick=()=>{const fl=ensureFolders();fl.push({id:'f'+Date.now().toString(36),name:'새 폴더'});folderSave();catSetFO={};renderCats();
   const ins=[...$('catList').querySelectorAll('.cfname')];const l=ins[ins.length-1];if(l){l.focus();l.select();}};
-$('setVoc').onclick=()=>{closeFind();$('vocBtn').click();};
+
 $('setAn').onclick=()=>{closeFind();$('analyBtn').click();};
 $('catSetBtn').onclick=()=>{closeFind();renderCats();$('catSheet').classList.add('open');};
 (function(){const b=$('capAiBtn');if(!b)return;const paint=()=>{b.textContent=capAiPref()==='1'?'켬':'끔';};paint();
@@ -11395,7 +11399,9 @@ async function openMini(){
   pipWin.addEventListener('pagehide',()=>{pipWin=null;pipHost=null;});
 }
 $('miniBtn').onclick=openMini;
-if(!MINI_OK)$('miniBtn').style.display='none';
+if(!MINI_OK){$('miniBtn').style.display='none';$('miniRow').style.display='none';}
+$('miniOpen2').onclick=()=>{try{$('setPop').classList.remove('open');$('popBack').classList.remove('open');}catch(e){}openMini();};
+$('findOpen2').onclick=()=>{try{$('setPop').classList.remove('open');$('popBack').classList.remove('open');}catch(e){}openFind(false);};
 
 /* ── 캡처 이미지로 일정 등록 ── */
 function shrinkImage(file,cb){
