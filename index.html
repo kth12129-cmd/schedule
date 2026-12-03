@@ -2311,6 +2311,7 @@ html .cal-pane,html .rightcol{transition:opacity .14s ease}html.lay-sw .cal-pane
 .rmogh button{height:26px;padding:0 10px;border:1px solid var(--line);border-radius:7px;font-size:12px;font-weight:600;color:var(--ink-2)}
 .rmogh button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .rmorgbox .rmem{max-height:none;overflow:visible;margin-top:0}
+.rmem button.rmoff,.rmem button:disabled{opacity:.4;background:var(--field,#f2f3f6);color:var(--ink-3)}
 
 .aikv{display:grid;grid-template-columns:44px 1fr;gap:8px 10px;margin:10px 0 4px;font-size:14px;line-height:1.4;align-items:baseline}.aikv b{color:var(--ink-3);font-size:12px;font-weight:650}
 
@@ -7138,15 +7139,23 @@ let remId=null,remSt=null;
 /* 알림: 받는 사람(나/팀원 선택) · 시간·분 다이얼 · 진동 · 5분마다 반복 */
 const rmMem=()=>{try{return (tmMembers||[]).filter(m=>m.user_id!==tmMe());}catch(_){return [];}};
 const RM_TEAMS=['건설솔루션팀','프리콘팀','CM팀'];
-function rmTeams(){try{if(!orgD)return [];const me=tmMe(),ids=new Set(rmMem().map(m=>m.user_id));
-  return RM_TEAMS.map(n=>{const un=orgD.units.find(u=>u.name===n);if(!un)return null;
+function rmOrgPeople(){try{if(!orgD)return [];const me=tmMe();return orgD.people.filter(p=>!(me&&p.user_id===me));}catch(_){return [];}}
+function rmAllIds(){const o=new Set(rmMem().map(m=>m.user_id));rmOrgPeople().forEach(p=>{if(p.user_id)o.add(p.user_id);});return [...o];}
+function rmNameOf(id){const m=rmMem().find(x=>x.user_id===id);if(m)return tmName(m);const p=rmOrgPeople().find(x=>x.user_id===id);return p?p.name:'팀원';}
+function rmTeams(){try{if(!orgD)return [];
+  return RM_TEAMS.map(n=>{const un=orgD.units.find(u=>u.name===n);if(!un)return {n,u:[],all:0};
     const sub=(typeof orgSubIds==='function')?orgSubIds(un.id):[un.id];
-    const u=[...new Set(orgD.people.filter(p=>sub.includes(p.unit_id)&&p.user_id&&p.user_id!==me&&ids.has(p.user_id)).map(p=>p.user_id))];
-    return u.length?{n,u}:null;}).filter(Boolean);}catch(_){return [];}}
-function rmGroups(){const mem=rmMem(),tm=rmTeams(),seen=new Set(),out=[];
-  tm.forEach(t=>{const ms=t.u.map(id=>mem.find(m=>m.user_id===id)).filter(Boolean);ms.forEach(m=>seen.add(m.user_id));out.push({n:t.n,team:true,ms});});
-  const rest=mem.filter(m=>!seen.has(m.user_id));if(rest.length)out.push({n:tm.length?'소속 없음':'팀원',team:false,ms:rest});return out;}
-function rmOrgHtml(S){return '<div class="rmorgbox">'+rmGroups().map(g=>`<div class="rmog"><div class="rmogh"><b>${esc(g.n)}</b>${g.team?`<button data-rtm="${esc(g.n)}" class="${g.ms.every(m=>S.tu.includes(m.user_id))?'on':''}">팀 전체</button>`:''}</div><div class="rmem">${g.ms.map(m=>`<button data-rt="${esc(m.user_id)}" class="${S.tu.includes(m.user_id)?'on':''}">${esc(tmName(m))}</button>`).join('')}</div></div>`).join('')+'</div>';}
+    const pp=rmOrgPeople().filter(p=>sub.includes(p.unit_id));
+    return {n,u:[...new Set(pp.filter(p=>p.user_id).map(p=>p.user_id))],all:pp.length};});}catch(_){return [];}}
+function rmGroups(){const out=[],tm=rmTeams(),seen=new Set();
+  tm.forEach(t=>{const un=orgD.units.find(u=>u.name===t.n);const sub=un?((typeof orgSubIds==='function')?orgSubIds(un.id):[un.id]):[];
+    const pp=rmOrgPeople().filter(p=>sub.includes(p.unit_id));pp.forEach(p=>seen.add(p.id));
+    out.push({n:t.n,team:true,ms:pp.map(p=>({id:p.user_id||'',name:p.name,ok:!!p.user_id}))});});
+  const rest=rmOrgPeople().filter(p=>!seen.has(p.id));
+  if(rest.length)out.push({n:'소속 없음',team:false,ms:rest.map(p=>({id:p.user_id||'',name:p.name,ok:!!p.user_id}))});
+  if(!out.length){const mm=rmMem();if(mm.length)out.push({n:'팀원',team:false,ms:mm.map(m=>({id:m.user_id,name:tmName(m),ok:true}))});}
+  return out;}
+function rmOrgHtml(S){return '<div class="rmorgbox">'+rmGroups().map(g=>{const ids=g.ms.filter(m=>m.ok).map(m=>m.id);return `<div class="rmog"><div class="rmogh"><b>${esc(g.n)}</b>${g.team&&ids.length?`<button data-rtm="${esc(g.n)}" class="${ids.every(x=>S.tu.includes(x))?'on':''}">팀 전체</button>`:''}</div><div class="rmem">${g.ms.length?g.ms.map(m=>m.ok?`<button data-rt="${esc(m.id)}" class="${S.tu.includes(m.id)?'on':''}">${esc(m.name)}</button>`:`<button disabled class="rmoff" title="앱 미가입">${esc(m.name)}</button>`).join(''):'<span class="rmno">구성원 없음</span>'}</div></div>`;}).join('')+'</div>';}
 const rmLblTxt=n=>{n=+n||0;if(!n)return '알림 안 함';const h=Math.floor(n/60),m=n%60;return (h?h+'시간':'')+(h&&m?' ':'')+(m?m+'분':'')+' 전';};
 const RM_VIB={once:[220],twice:[200,120,200],long:[400,160,400,160,400,160,400],none:0},RM_VT={once:'진동 1회',twice:'진동 2회',long:'연속 진동',none:'무음'};
 function rmDial(total,dis){const h=Math.floor(total/60),m=total%60;
@@ -7158,17 +7167,17 @@ function remPvHtml(){const it=store.items.find(i=>i.id===remId);if(!it||!it.time
   const who=S.to!=='me'&&S.tu.length?'나와 팀원 '+S.tu.length+'명':'나에게';
   return `<div class="rmpv"><b>${esc(it.time)} ${esc(it.title)}</b><span>${who} · ${rmLblTxt(S.min)} · ${RM_VT[S.vib]||''}${+S.rep?' · '+S.rep+'분마다':''}</span></div>`;}
 function remOpen(id){const it=store.items.find(i=>i.id===id);if(!it)return;remId=id;
-  const dv=store.settings.impRem===undefined?30:(+store.settings.impRem||0),all=rmMem().map(m=>m.user_id);
+  const dv=store.settings.impRem===undefined?30:(+store.settings.impRem||0),all=rmAllIds(),own=rmMem().map(m=>m.user_id);
   remSt={to:it.tn?(it.tg?'team':'mem'):'me',min:it.rem!=null?+it.rem:(it.pri?remVal(it):dv),vib:RM_VIB[it.vib]!==undefined?it.vib:'once',rep:it.rep?String(it.rep):'0',
-    tu:Array.isArray(it.tu)?it.tu.filter(x=>all.includes(x)):all.slice()};
+    tu:Array.isArray(it.tu)?it.tu.filter(x=>all.includes(x)):own.slice()};
   $('remDlg').classList.add('on');remPaint();if(!orgD){try{orgLoad().then(()=>{if($('remDlg').classList.contains('on')&&remSt)remPaint();}).catch(()=>{});}catch(_){}}}
 function remPaint(){const it=store.items.find(i=>i.id===remId);if(!it)return;const S=remSt,noT=!it.time,mem=rmMem();
   const seg=(k,arr)=>`<div class="rmseg">${arr.map(([v,l])=>`<button data-rk="${k}" data-rv="${v}" class="${String(S[k])===String(v)?'on':''}"${noT&&k!=='to'?' disabled':''}>${l}</button>`).join('')}</div>`;
   const allOn=mem.length&&mem.every(m=>S.tu.includes(m.user_id));
   const tms=rmTeams();
-  const whoT=S.to==='team'?`<div class="rml">받을 팀 <span class="rmsub">나에게도 함께 가요</span></div>`+(tms.length?`<div class="rmem">${tms.map(t=>`<button data-rtm="${esc(t.n)}" class="${t.u.every(x=>S.tu.includes(x))?'on':''}">${esc(t.n)}</button>`).join('')}</div>`:'<div class="rmno">팀 정보를 불러오는 중이거나 등록된 팀이 없어요. \'팀원에게\'로 고를 수 있어요.</div>'):'';
-  const nm=rmMem().filter(m=>S.tu.includes(m.user_id)).map(m=>tmName(m));
-  const whoM=S.to==='mem'?`<div class="rml">받을 팀원 <span class="rmsub">나에게도 함께 가요</span></div>`+(mem.length?`<button class="rmorg" data-rorg="1"><span>조직도에서 선택</span><b>${nm.length?esc(nm.length>3?nm.slice(0,3).join(', ')+' 외 '+(nm.length-3)+'명':nm.join(', ')):'선택 안 함'}</b><i>${S.org?'▾':'▸'}</i></button>${S.org?rmOrgHtml(S):''}`:'<div class="rmno">아직 등록된 팀원이 없어요.</div>'):'';
+  const whoT=S.to==='team'?`<div class="rml">받을 팀 <span class="rmsub">나에게도 함께 가요</span></div>`+(tms.length?`<div class="rmem">${tms.map(t=>t.u.length?`<button data-rtm="${esc(t.n)}" class="${t.u.every(x=>S.tu.includes(x))?'on':''}">${esc(t.n)}</button>`:`<button disabled class="rmoff" title="가입한 팀원이 없어요">${esc(t.n)}</button>`).join('')}</div>`:'<div class="rmno">팀 정보를 불러오는 중이에요. 잠시 후 다시 열어 주세요.</div>'):'';
+  const nm=S.tu.map(rmNameOf);
+  const whoM=S.to==='mem'?`<div class="rml">받을 팀원 <span class="rmsub">나에게도 함께 가요</span></div>`+(mem.length||rmOrgPeople().length?`<button class="rmorg" data-rorg="1"><span>조직도에서 선택</span><b>${nm.length?esc(nm.length>3?nm.slice(0,3).join(', ')+' 외 '+(nm.length-3)+'명':nm.join(', ')):'선택 안 함'}</b><i>${S.org?'▾':'▸'}</i></button>${S.org?rmOrgHtml(S):''}`:'<div class="rmno">아직 등록된 팀원이 없어요.</div>'):'';
   const who=whoM+whoT;
   $('remDlg').innerHTML=`<div class="xd-card rmcard"><div class="rmh"><b>알림 설정</b><span>${esc(it.title)}</span></div>
     <div class="rml">보내기</div>${seg('to',[['me','나에게'],['team','팀별'],['mem','팀원에게']])}${who}
@@ -7212,7 +7221,7 @@ $('remDlg').onclick=e=>{
   const m=e.target.closest('[data-rm]');if(!m)return;
   if(m.dataset.rm==='ok'){const it=store.items.find(i=>i.id===remId);if(it){it.pri=true;
     if(it.time){it.rem=+remSt.min||0;it.vib=remSt.vib;if(+remSt.rep&&remSt.min)it.rep=+remSt.rep;else delete it.rep;}
-    const all=rmMem().map(x=>x.user_id);
+    const all=rmAllIds();
     if(remSt.to!=='me'&&(remSt.tu.length||!all.length)){it.tn=1;if(remSt.to==='team')it.tg=1;else delete it.tg;if(remSt.tu.length&&remSt.tu.length<all.length)it.tu=remSt.tu.slice();else delete it.tu;if(!isShared(it))it.share=1;}
     else{delete it.tn;delete it.tu;delete it.tg;}
     if(it.tn)ncAutoReq();touch(it);toastMsg(it.time&&remSt.min?(it.tn?(it.tu?'나와 팀원 '+it.tu.length+'명에게 ':'나와 팀원에게 '):'')+rmLblTxt(remSt.min)+'에 알립니다'+(it.rep?' ('+it.rep+'분마다)':''):'중요 표시했습니다');}}
@@ -7425,7 +7434,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='알림 설정의 \'팀원에게\'는 \'조직도에서 선택\'을 눌러 팀별로 묶인 조직도에서 사람을 고르게 바꿨어요. \'팀별\'은 팀 버튼을 바로 눌러 선택해요.';
+const RELNOTE='알림 설정에서 \'팀별\'은 건설솔루션팀·프리콘팀·CM팀이 모두 보이고, \'팀원에게\'의 조직도 선택은 CM팀뿐 아니라 조직도의 전체 팀원을 팀별로 묶어 보여줘요(앱 미가입자는 흐리게).';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
