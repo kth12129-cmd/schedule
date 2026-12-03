@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v313">
+<meta name="app-ver" content="v314">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6683,7 +6683,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='팀 일정 화면에서 내 팀과 이름이 같은 그룹 칩은 숨겨 CM팀이 두 번 나오지 않게 했어요. 조직도의 CM팀은 건설사업본부 아래 건설솔루션팀·프리콘팀과 나란히 보여요.';
+const RELNOTE='일정 공개 대상을 고르는 목록에서도 내 팀과 이름이 같은 그룹은 숨겨 CM팀이 한 번만 보이게 했어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -7567,7 +7567,7 @@ function shClose(){if(shPop){shPop.remove();shPop=null;}}
 async function shPick(kind,obj,x,y){
   shClose();
   if(!(TS2.groups&&TS2.groups.length)){try{await tsLoadGroups();}catch(_){}}
-  const aud=[...(team&&team.id?[{k:'team',n:team.name||'내 팀'}]:[]),...(TS2.groups||[]).map(g=>({k:g.id,n:g.name}))];
+  const aud=[...(team&&team.id?[{k:'team',n:team.name||'내 팀'}]:[]),...(TS2.groups||[]).filter(g=>!(team&&team.name===g.name)).map(g=>({k:g.id,n:g.name}))];
   const isItem=kind==='item';
   const cur=()=>isItem?(isShared(obj)?shTo(obj):[]):(obj.share?(Array.isArray(obj.to)?obj.to:null):[]);
   const el=document.createElement('div');el.className='shpop';
@@ -10110,7 +10110,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v313';
+const APPVER=/*ver*/'v314';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
