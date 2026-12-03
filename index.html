@@ -10,7 +10,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v324">
+<meta name="app-ver" content="v326">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6725,7 +6725,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='새 버전이 올라오면 앱이 열릴 때 스스로 최신으로 받아요. 더 이상 "최신으로 받기"를 누르지 않아도 돼요.';
+const RELNOTE='화면을 좌우로 밀 때 더 잘 넘어가요. 메모 화면 어디서든 밀 수 있고, 짧고 빠르게 밀거나 살짝 비스듬해도 인식돼요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8843,12 +8843,15 @@ document.getElementById('pgBar').addEventListener('click',e=>{const b=e.target.c
   document.addEventListener('touchstart',e=>{t=null;if(!pgActive()||e.touches.length!==1)return;
     if(document.querySelector('.sheet.open:not(#tsSheet),#welcome.on,#shx.on'))return;
     const el=e.target,x=e.touches[0].clientX,y=e.touches[0].clientY;if(!el||!el.closest)return;
-    if(el.closest('input,textarea,select,[contenteditable],.tlwrap,.tsscr,.tsgb,.tst,.mgw,.an2y,.wkpop,.xd-card'))return;
-    const edge=x<28||x>innerWidth-28;if(el.closest('#grid')&&!edge)return;
-    t={x,y,edge,li:!!el.closest('li.item')};},{passive:true});
+    /* 입력칸은 글자를 고르는 중이거나 키보드가 열려 있을 때만 제외 (메모 화면은 대부분이 입력칸이라 평소엔 밀어서 넘어가야 함) */
+    const fld=el.closest('input,textarea,select,[contenteditable]');if(fld&&(document.activeElement===fld||fld.tagName==='SELECT'||fld.type==='range'))return;
+    if(el.closest('.tlwrap,.tsscr,.tsgb,.tst,.mgw,.an2y,.wkpop,.xd-card'))return;
+    const edge=x<44||x>innerWidth-44;if(el.closest('#grid')&&!edge)return;
+    t={x,y,edge,ts:Date.now(),li:!!el.closest('li.item')};},{passive:true});
   document.addEventListener('touchend',e=>{if(!t)return;const o=t;t=null;
-    const dx=e.changedTouches[0].clientX-o.x,dy=e.changedTouches[0].clientY-o.y;
-    if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.5)return;
+    const dx=e.changedTouches[0].clientX-o.x,dy=e.changedTouches[0].clientY-o.y,ms=Date.now()-o.ts;
+    const need=ms<260?40:56;
+    if(Math.abs(dx)<need||Math.abs(dy)>Math.abs(dx)*.75)return;
     if(dx>0&&o.li&&!o.edge)return;
     const n=PGS.indexOf(pgNow)+(dx<0?1:-1);if(n<0||n>=PGS.length)return;
     window._pgSw=true;setTimeout(()=>{window._pgSw=false;},50);pgGo(PGS[n],dx<0?1:-1);},{passive:true,capture:true});})();
@@ -10264,7 +10267,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v324';
+const APPVER=/*ver*/'v326';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
