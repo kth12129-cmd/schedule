@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v393">
+<meta name="app-ver" content="v394">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3234,6 +3234,7 @@ html.authwait #grid .ev,html.authwait #list,html.authwait #banner,html.authwait 
 .om .om-n .om-av{display:none}
 .omh-a{flex-wrap:wrap;row-gap:6px}.omh-a .vbtn{white-space:nowrap}.omh-a b{white-space:nowrap}.omh-a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .omh{height:auto!important;min-height:44px}
+.om-gh{margin:12px 2px 4px;padding:6px 10px;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;font-size:13px}.om-gh em{font-style:normal;font-weight:500;opacity:.8;margin-left:6px;font-size:12px}
 .om-tm{font-size:12px;color:var(--ink-3);margin-right:2px;white-space:nowrap}
 .om-ei,.om-pi{height:32px;border:1px solid transparent;border-radius:7px;background:transparent;padding:0 8px;font-size:13px;color:var(--ink);min-width:0;width:100%}
 .om-ei:hover,.om-ei:focus{border-color:var(--fieldline);background:var(--field)}
@@ -7218,7 +7219,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='팀 일정은 기본으로 팀 일정만 보이고, \'내 일정\'을 켜면 내 일정이 함께 나오면서 겹침을 비교해요(끄면 사라져요). 조직도 창 제목을 통일하고, 조직도의 일정 메뉴를 없앴어요. 회의 화면 버튼은 팀 일정 화면으로 옮겼어요. 팀 일정의 \'당일 일정\' 탭을 \'오늘\'로 바꾸고 전일·명일 칸은 없앴어요(날짜 화살표로 이동). 일정 목록 위에 같은 내용이 한 번 더 나오던 칩 줄을 없앴어요. 팀 일정 탭의 구성원·초대 코드·나가기 줄도 없앴어요(조직도에서 관리). 일정 입력 시 전체 너비의 여러 줄 입력창을 표시하고 조직도 구성원 목록은 간결하게 정리했습니다. 팀 일정 탭의 코드 보내기 창을 없앴어요(초대는 조직도에서). 선택한 날짜(예: 12월 3일) 옆에 ‹ › 버튼이 생겨 하루씩 넘길 수 있어요. 팀 일정 탭 순서를 건설사업본부 › 건설솔루션팀 › 프리콘팀 › CM팀으로 바꾸고, 건설사업본부를 고르면 내 공유 일정과 산하 팀 일정이 모두 보이도록 고쳤어요. 일정 찾기 창을 작게 정리하고 날짜 이동 버튼을 한 줄에 배치하며 빠른 날짜 버튼을 전체 너비에 맞췄습니다. 달력 아래 목록에서 팀 버튼을 뺐어요(내 일정 위주, 팀 일정은 팀 탭). 일정 공유 화면을 조직도 팀·이름 검색 방식으로 정리하고 안내는 하단 NOTE로 통합했습니다. 달력 휴가·외근을 휴가와 출장 인원수로 한 줄씩 표시하고 휴가·외근만 선택한 경우 해당 날짜의 오늘 탭 명단을 엽니다. 미니창은 설정 > 유틸리티에서만 표시하며 미지원 기기는 PC 전용으로 안내합니다. 분류 설정 글자 크기와 폴더 선택 버튼을 정리하고 모바일 달력 일정 제목을 작게 표시합니다. 더보기에서 디자인 버튼을 뺐어요(설정 > 디자인에서 열어요). 더보기에서 연동 버튼을 뺐어요(설정 > 타 캘린더 연동에서 열어요). 더보기에서 미니창 버튼을 빼고 설정 > 유틸리티에서 열도록 했어요. 더보기의 휴가·외근·의견·검색도 같은 곳에서 열어요. 메인 화면에는 내 일정만 보여요(팀원 일정은 팀 탭에서만 확인). 설정 > 디자인에는 화면 구성만 남겼어요. 입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
+const RELNOTE='조직도에서 건설사업본부를 누르면 산하 팀 전체 인원이 팀별로 묶여 나와요. 팀 일정은 기본으로 팀 일정만 보이고, \'내 일정\'을 켜면 내 일정이 함께 나오면서 겹침을 비교해요(끄면 사라져요). 조직도 창 제목을 통일하고, 조직도의 일정 메뉴를 없앴어요. 회의 화면 버튼은 팀 일정 화면으로 옮겼어요. 팀 일정의 \'당일 일정\' 탭을 \'오늘\'로 바꾸고 전일·명일 칸은 없앴어요(날짜 화살표로 이동). 일정 목록 위에 같은 내용이 한 번 더 나오던 칩 줄을 없앴어요. 팀 일정 탭의 구성원·초대 코드·나가기 줄도 없앴어요(조직도에서 관리). 일정 입력 시 전체 너비의 여러 줄 입력창을 표시하고 조직도 구성원 목록은 간결하게 정리했습니다. 팀 일정 탭의 코드 보내기 창을 없앴어요(초대는 조직도에서). 선택한 날짜(예: 12월 3일) 옆에 ‹ › 버튼이 생겨 하루씩 넘길 수 있어요. 팀 일정 탭 순서를 건설사업본부 › 건설솔루션팀 › 프리콘팀 › CM팀으로 바꾸고, 건설사업본부를 고르면 내 공유 일정과 산하 팀 일정이 모두 보이도록 고쳤어요. 일정 찾기 창을 작게 정리하고 날짜 이동 버튼을 한 줄에 배치하며 빠른 날짜 버튼을 전체 너비에 맞췄습니다. 달력 아래 목록에서 팀 버튼을 뺐어요(내 일정 위주, 팀 일정은 팀 탭). 일정 공유 화면을 조직도 팀·이름 검색 방식으로 정리하고 안내는 하단 NOTE로 통합했습니다. 달력 휴가·외근을 휴가와 출장 인원수로 한 줄씩 표시하고 휴가·외근만 선택한 경우 해당 날짜의 오늘 탭 명단을 엽니다. 미니창은 설정 > 유틸리티에서만 표시하며 미지원 기기는 PC 전용으로 안내합니다. 분류 설정 글자 크기와 폴더 선택 버튼을 정리하고 모바일 달력 일정 제목을 작게 표시합니다. 더보기에서 디자인 버튼을 뺐어요(설정 > 디자인에서 열어요). 더보기에서 연동 버튼을 뺐어요(설정 > 타 캘린더 연동에서 열어요). 더보기에서 미니창 버튼을 빼고 설정 > 유틸리티에서 열도록 했어요. 더보기의 휴가·외근·의견·검색도 같은 곳에서 열어요. 메인 화면에는 내 일정만 보여요(팀원 일정은 팀 탭에서만 확인). 설정 > 디자인에는 화면 구성만 남겼어요. 입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8016,7 +8017,16 @@ const orgSite=()=>location.origin+location.pathname.replace(/index\.html$/,'');
 const invText=(who,link,gname,code)=>`[TY-Scheduler] ${who?who+'님이 ':''}일정 앱에 초대했습니다\n${gname?`그룹: ${gname}\n`:''}\n① 아래 링크를 누르세요 (아이폰은 사파리, 안드로이드는 크롬)\n${link}\n② 가입하면 ${code?'초대 코드가 자동으로 입력돼요':'바로 사용할 수 있어요'}\n③ 공유 버튼 → "홈 화면에 추가"하면 앱처럼 열려요${code?`\n\n(코드가 안 들어가면 직접 입력: ${code})`:''}`;
 
 const orgG=()=>typeof orgSel==='string'&&orgSel.startsWith('g:')?orgSel.slice(2):null;
-function orgGPeople(gid){const out=[];
+function orgGPeople(gid){
+  const g0=(TS2.groups||[]).find(x=>x.id===gid);
+  if(g0&&g0.name==='건설사업본부'&&orgD){const out=[],seen=new Set();
+    const add=(p,t)=>{const k=p.user_id?'u'+p.user_id:'p'+p.id;if(seen.has(k))return;seen.add(k);out.push({...p,_team:t});};
+    orgGKids(gid).forEach(d=>{const un=orgD.units.find(u=>u.name===d.name);
+      (un?orgD.people.filter(p=>p.unit_id===un.id):orgGPeopleBase(d.id)).forEach(p=>add(p,d.name));});
+    orgGPeopleBase(gid).forEach(p=>add(p,'건설사업본부'));
+    return out;}
+  return orgGPeopleBase(gid);}
+function orgGPeopleBase(gid){const out=[];
   ((TS2.gpl||{})[gid]||[]).forEach(p=>out.push(p));
   (TS2.gmem[gid]||[]).forEach(m=>{if(out.some(p=>p.user_id===m.user_id))return;const p=orgD&&orgD.people.find(x=>x.user_id===m.user_id);
     out.push(p||{id:'u'+m.user_id,name:m.name||'이름 없음',title:'',unit_id:null,is_leader:false,user_id:m.user_id,phone:'',email:'',name_ok:false});});
@@ -8055,10 +8065,12 @@ function orgMembersHTML(){
   const me=tmMe(),q=orgQ.trim();
   let ppl=orgVisible();
   if(!ppl.length)return orgG()?'<div class="vempty">이 그룹에는 아직 사람이 없어요. 팀 목록에서 사람을 끌어다 놓거나 선택해서 추가하세요.</div>':'<div class="vempty">이 조직에는 아직 등록된 구성원이 없어요.</div>';
+  let lastT=null;
   return orgSmsInfo()+orgHead()+orgGBar()+ppl.map(p=>{
     const m=p.user_id?tmMembers.find(x=>x.user_id===p.user_id):null,abs=m&&tmAbsent(m,TODAY);
-    const gx=orgG(),path=gx?((TS2.groups.find(x=>x.id===gx)||{}).name||'그룹'):orgPath(p.unit_id).slice(-3).map(u=>u.name).join(' › ');
-    return `<div class="om${orgEd===p.id?' om-expanded':''}" data-pid="${p.id}" data-ld="${p.is_leader?1:0}"><label class="om-ck"><input type="checkbox" data-ophs="${p.id}"${orgPh.has(p.id)?' checked':''}></label>
+    const gx=orgG(),path=gx?(p._team||((TS2.groups.find(x=>x.id===gx)||{}).name||'그룹')):orgPath(p.unit_id).slice(-3).map(u=>u.name).join(' › ');
+    const gh=(gx&&p._team&&p._team!==lastT)?(lastT=p._team,`<div class="om-gh">${esc(p._team)} <em>${ppl.filter(z=>z._team===p._team).length}명</em></div>`):'';
+    return gh+`<div class="om${orgEd===p.id?' om-expanded':''}" data-pid="${p.id}" data-ld="${p.is_leader?1:0}"><label class="om-ck"><input type="checkbox" data-ophs="${p.id}"${orgPh.has(p.id)?' checked':''}></label>
       <div class="om-b"><div class="om-n">${(!gx&&!q&&ppl.length>1)?'<button type="button" class="grip" data-grm="'+p.id+'" title="끌어서 순서 바꾸기" aria-label="순서 바꾸기">⠿</button>':''}<span class="om-tm">${esc(path)}</span><span class="om-av" draggable="true" data-odrag="${p.id}" title="끌어서 그룹에 넣기">${esc(p.name.charAt(0))}</span><i class="om-d${p.user_id?' on':''}" title="${p.user_id?'앱 사용 중':'미가입'}"></i><b>${esc(p.name)}</b><span>${esc(p.title||'')}</span>
         ${p.is_leader?'<em class="tmb lead">팀장</em>':''}${p.user_id===me?'<em class="tmb">나</em>':''}${abs?`<em class="tmb st-${m.status}">${esc(tmLabel(m))}</em>`:''}${p.name_ok?'<em class="om-ok" title="본인이 이름을 확인함 · 다른 사람은 바꿀 수 없음">✓</em>':(p.user_id&&p.user_id===me?'<button class="om-cf2" data-onc="1" title="이름이 맞으면 눌러 고정하세요">이름 확인</button>':'')}</div></div>
       ${p.user_id?`<span class="om-em" title="가입한 메일">${esc(p.email||'')}</span>`:`<input class="om-ei" type="email" data-emid="${p.id}" value="${esc(p.email||'')}" placeholder="회사 메일 입력" autocomplete="off">`}
@@ -10854,7 +10866,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v393';
+const APPVER=/*ver*/'v394';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
