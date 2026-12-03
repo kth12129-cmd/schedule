@@ -3798,6 +3798,21 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #v-cal .cell .ev.vacsum .evn{display:none!important}
 #v-cal .cell .ev.vacsum .evt{color:var(--ink)!important;display:block!important;font-weight:500!important;overflow:visible!important}
 #v-cal .cell .vacline{display:block;white-space:nowrap;line-height:1.3}
+#shBody .shcompact{padding:12px;margin-top:8px;border-radius:10px;box-shadow:none}
+#shBody .shcompact h3{font-size:13px;margin:0;color:var(--ink);font-weight:650}
+#shBody .shadd,#shBody .shpick{display:flex;gap:6px;margin-top:9px}
+#shBody .shadd input,#shBody .shpick input,#shBody #shUnit{min-width:0;flex:1;border:1px solid var(--line);background:var(--field);border-radius:7px;padding:7px 9px;font-size:13px!important;box-sizing:border-box}
+#shBody .shadd button,#shBody .shpick button{font-size:12px;padding:0 10px;min-height:34px;border-radius:7px;background:var(--field);color:var(--navy);border:1px solid var(--line)}
+#shBody #shUnit{width:100%;margin-top:8px}
+#shBody #shResults{max-height:240px;overflow:auto;margin-top:6px}
+#shBody .shrow{font-size:13px;padding:7px 0;gap:6px}
+#shBody .shrow small{display:block;font-size:10px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis}
+#shBody .shrow button{font-size:11px;white-space:nowrap}
+#shBody .shrow button:disabled{opacity:.5}
+#shBody .shmsg:empty{display:none}
+#shBody .shnote{margin:20px 4px 8px;padding:10px 2px;border-top:1px solid var(--line);color:var(--ink-2)}
+#shBody .shnote h3{font-size:10px;letter-spacing:.12em;color:var(--ink-2);margin:0 0 6px}
+#shBody .shnote p{font-size:11px;line-height:1.6;margin:4px 0}
 </style></head>
 <body>
 
@@ -7163,7 +7178,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='달력 휴가·외근을 휴가와 출장 인원수로 한 줄씩 표시하고 휴가·외근만 선택한 경우 해당 날짜의 오늘 탭 명단을 엽니다. 미니창은 설정 > 유틸리티에서만 표시하며 미지원 기기는 PC 전용으로 안내합니다. 분류 설정 글자 크기와 폴더 선택 버튼을 정리하고 모바일 달력 일정 제목을 작게 표시합니다. 더보기에서 디자인 버튼을 뺐어요(설정 > 디자인에서 열어요). 더보기에서 연동 버튼을 뺐어요(설정 > 타 캘린더 연동에서 열어요). 더보기에서 미니창 버튼을 빼고 설정 > 유틸리티에서 열도록 했어요. 더보기의 휴가·외근·의견·검색도 같은 곳에서 열어요. 메인 화면에는 내 일정만 보여요(팀원 일정은 팀 탭에서만 확인). 설정 > 디자인에는 화면 구성만 남겼어요. 입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
+const RELNOTE='일정 공유 화면을 조직도 팀·이름 검색 방식으로 정리하고 안내는 하단 NOTE로 통합했습니다. 달력 휴가·외근을 휴가와 출장 인원수로 한 줄씩 표시하고 휴가·외근만 선택한 경우 해당 날짜의 오늘 탭 명단을 엽니다. 미니창은 설정 > 유틸리티에서만 표시하며 미지원 기기는 PC 전용으로 안내합니다. 분류 설정 글자 크기와 폴더 선택 버튼을 정리하고 모바일 달력 일정 제목을 작게 표시합니다. 더보기에서 디자인 버튼을 뺐어요(설정 > 디자인에서 열어요). 더보기에서 연동 버튼을 뺐어요(설정 > 타 캘린더 연동에서 열어요). 더보기에서 미니창 버튼을 빼고 설정 > 유틸리티에서 열도록 했어요. 더보기의 휴가·외근·의견·검색도 같은 곳에서 열어요. 메인 화면에는 내 일정만 보여요(팀원 일정은 팀 탭에서만 확인). 설정 > 디자인에는 화면 구성만 남겼어요. 입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9950,28 +9965,32 @@ function renderShare(){
   const box=$('shBody');if(!box)return;
   if(backend!=='sb'||!session){box.innerHTML='<div class="card"><div class="shmsg">일정을 공유하려면 먼저 로그인해야 합니다. 설정 → 계정 · 기기 연동에서 로그인하세요.</div></div>';return;}
   const me=(session.user.email||'').toLowerCase();
+  const units=(orgD&&orgD.units)||[],people=(orgD&&orgD.people)||[];
+  const teamName=p=>{try{return orgPath(p.unit_id).map(u=>u.name).join(' / ');}catch(_){return '';}};
+  const email=p=>String(p.email||'').trim().toLowerCase();
+  const candidates=people.filter(p=>p.user_id!==session.user.id&&email(p)!==me);
+  const personFor=em=>people.find(p=>email(p)===String(em).toLowerCase());
   box.innerHTML=`
-  <div class="card"><h3>내 이름 (상대방에게 보이는 이름)</h3>
-    <div class="shadd"><input class="shname" id="shName" value="${esc(myName())}" placeholder="예) 김태현 대리" maxlength="20"><button id="shNameSave">저장</button></div></div>
-  <div class="card"><h3>내 일정을 보여줄 사람</h3>
-    ${myShares.length?myShares.map(r=>`<div class="shrow"><span class="nm">${esc(r.viewer_email)}</span><button data-shdel="${esc(r.viewer_email)}">삭제</button></div>`).join(''):'<div class="shmsg">아직 없습니다. 아래에 이메일을 적고 추가하세요.</div>'}
-    <div class="shadd"><input id="shEmail" type="email" placeholder="상대방 이메일" autocomplete="off"><button id="shAdd">추가</button></div>
-    <div class="shmsg" id="shMsg"></div></div>
-  <div class="card"><div class="shmsg">공개할 일정 분류는 설정 → 일반 → 분류 설정에서 관리하세요.</div></div>
-  <div class="card"><h3>나에게 공유한 사람</h3>
-    ${inShares.length?inShares.map(r=>`<label class="shrow"><input type="checkbox" data-shview="${r.owner_id}" ${viewOff.has(r.owner_id)?'':'checked'}><span class="nm">${esc(r.owner_name||'이름 없음')}</span><span class="sm">내 달력에 표시</span></label>`).join(''):'<div class="shmsg">아직 나에게 일정을 공유한 사람이 없습니다. 상대방이 내 이메일('+esc(me)+')을 추가하면 여기에 나타납니다.</div>'}</div>
-  <div class="card"><div class="shmsg">공개한 일정은 <b>제목·날짜·시간·분류·메모</b>가 보입니다(인수인계용). 첨부 이미지와 비공개 일정은 보이지 않고, 상대방은 볼 수만 있습니다.</div></div>`;
+  <div class="card shcompact"><h3>내 이름</h3><div class="shadd"><input class="shname" id="shName" value="${esc(myName())}" maxlength="20"><button id="shNameSave">저장</button></div></div>
+  <div class="card shcompact"><h3>내 일정을 보여줄 사람</h3>
+    ${myShares.map(r=>{const p=personFor(r.viewer_email);return `<div class="shrow"><span class="nm">${esc(p?p.name:r.viewer_email)}${p?'<small>'+esc(teamName(p))+'</small>':''}</span><button data-shdel="${esc(r.viewer_email)}">삭제</button></div>`;}).join('')}
+    <div class="shpick"><input id="shSearch" placeholder="팀 또는 이름 검색" autocomplete="off"><button id="shOrgToggle" aria-expanded="false">조직도 ▾</button></div>
+    <div id="shOrgPanel" hidden><select id="shUnit" aria-label="팀 선택"><option value="">전체 조직</option>${units.map(u=>`<option value="${esc(String(u.id))}">${esc(teamName({unit_id:u.id})||u.name)}</option>`).join('')}</select></div>
+    <div id="shResults" hidden></div><div class="shmsg" id="shMsg" role="status"></div></div>
+  <div class="card shcompact"><h3>나에게 공유한 사람</h3>
+    ${inShares.map(r=>`<label class="shrow"><input type="checkbox" data-shview="${esc(r.owner_id)}" ${viewOff.has(r.owner_id)?'':'checked'}><span class="nm">${esc(r.owner_name||'이름 없음')}</span><span class="sm">달력 표시</span></label>`).join('')}</div>
+  <aside class="shnote"><h3>NOTE</h3><p>공개할 일정 분류는 설정 → 일반 → 분류 설정에서 관리합니다.</p><p>공개 일정의 제목·날짜·시간·분류·메모만 공유됩니다. 첨부 이미지와 비공개 일정은 제외되며 상대방은 열람만 가능합니다.</p></aside>`;
+  const paint=()=>{const q=$('shSearch').value.trim().toLowerCase(),u=$('shUnit').value,open=!$('shOrgPanel').hidden,results=$('shResults');results.hidden=!q&&!open;if(results.hidden)return;
+    const ids=u?new Set(orgSubIds(units.find(x=>String(x.id)===u).id).map(String)):null;
+    const rows=candidates.filter(p=>(!ids||ids.has(String(p.unit_id)))&&(!q||[p.name,p.title,teamName(p)].join(' ').toLowerCase().includes(q)));
+    results.innerHTML=rows.map(p=>{const em=email(p),added=myShares.some(r=>r.viewer_email===em);return `<div class="shrow"><span class="nm">${esc(p.name)} <small>${esc(teamName(p))}</small></span><button data-shpick="${esc(em)}" ${!em||added?'disabled':''}>${added?'등록됨':em?'추가':'메일 미등록'}</button></div>`;}).join('')||'<div class="shmsg">검색 결과 없음</div>';};
+  $('shSearch').oninput=paint;$('shUnit').onchange=paint;$('shOrgToggle').onclick=()=>{const p=$('shOrgPanel');p.hidden=!p.hidden;$('shOrgToggle').setAttribute('aria-expanded',String(!p.hidden));paint();};
+  $('shResults').onclick=async e=>{const b=e.target.closest('[data-shpick]');if(!b||b.disabled)return;const em=b.dataset.shpick;if(!em||em===me)return;b.disabled=true;
+    const {error}=await SB.from('shares').upsert({owner_id:session.user.id,viewer_email:em,owner_name:myName()});if(error){$('shMsg').textContent='추가 실패: '+error.message;b.disabled=false;return;}await loadShares();syncShared();};
   $('shNameSave').onclick=async()=>{
     store.settings=store.settings||{};store.settings.name=$('shName').value.trim();store.settingsMt=NOW();save();
     try{await SB.from('shares').update({owner_name:myName()}).eq('owner_id',session.user.id);}catch(e){}
     sharedHash={};syncShared();toastMsg('저장했습니다');};
-  $('shAdd').onclick=async()=>{
-    const em=$('shEmail').value.trim().toLowerCase(),msg=t=>$('shMsg').textContent=t;
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg('이메일 형식이 올바르지 않습니다.');return;}
-    if(em===me){msg('본인 이메일은 추가할 수 없습니다.');return;}
-    const {error}=await SB.from('shares').upsert({owner_id:session.user.id,viewer_email:em,owner_name:myName()});
-    if(error){msg('추가 실패: '+error.message);return;}
-    await loadShares();syncShared();};
   box.querySelectorAll('[data-shdel]').forEach(b=>b.onclick=async()=>{
     await SB.from('shares').delete().eq('owner_id',session.user.id).eq('viewer_email',b.dataset.shdel);loadShares();});
   box.querySelectorAll('[data-shcat]').forEach(b=>b.onchange=()=>{
@@ -10045,7 +10064,7 @@ $('viewMenu').onclick=e=>{const mb=e.target.closest('[data-mine]');
   paintView();try{paintLegend();}catch(_){}closeFind();redrawAll();
   toastMsg(viewWho==='me'?'팀 보기를 해제했어요 (내 일정만 표시)':viewWho==='all'?'팀 전체 일정을 함께 표시합니다':/^g:/.test(viewWho)?'선택한 팀의 일정을 함께 표시합니다':'선택한 팀원의 일정을 함께 표시합니다');};
 paintView();
-$('shBtn').onclick=()=>{closeFind();renderShare();loadShares();$('shSheet').classList.add('open');};
+$('shBtn').onclick=async()=>{closeFind();renderShare();$('shSheet').classList.add('open');await orgLoad();await loadShares();if($('shSheet').classList.contains('open'))renderShare();};
 
 /* ── Supabase 백엔드 ── */
 
@@ -10789,7 +10808,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v383';
+const APPVER=/*ver*/'v384';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
