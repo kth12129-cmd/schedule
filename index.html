@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v357">
+<meta name="app-ver" content="v358">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3572,6 +3572,20 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #anSheet #an2Go:active{background:#065e58}
 #anSheet .sheet-bar>[data-close]{flex:none}
 @media(max-width:340px){#anSheet .sheet-bar{gap:7px}#anSheet #an2Go{padding:0 8px}}
+</style><style>
+#v-cal>.cal-pane .clegend{display:flex;align-items:center;flex-wrap:wrap!important;overflow:visible!important;gap:4px 6px!important;padding:6px 8px!important;border:0!important;order:-1;min-width:0}
+#v-cal>.cal-pane .clegend .lgt{display:none!important}
+#v-cal .clegend .lgchip{flex:1 1 0;justify-content:center;min-width:0;height:30px;padding:0 3px;font-size:12px;font-weight:500;letter-spacing:-.025em;border:0;border-radius:5px;background:transparent;color:var(--ink-2);opacity:.65;gap:4px}
+#v-cal .clegend .lgchip[aria-pressed=true]{background:var(--field);color:var(--ink);opacity:1;font-weight:650}
+#v-cal .clegend .lgchip i{width:6px;height:6px;flex:none;border-radius:50%}
+#v-cal .clegend .lgvac{display:none!important}
+#v-cal .clegend .lgnote{display:none!important}
+#v-cal .cstat{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1fr));align-items:center;gap:3px;padding:3px 8px 7px;border-bottom:1px solid var(--line);margin-bottom:3px}
+#v-cal .cstat select{width:100%;max-width:none;min-width:0;height:30px;padding:0 3px;background:transparent;border:0;font-size:12px;font-weight:500;color:var(--ink-2)}
+#v-cal .cstat button{justify-content:center;align-items:center;min-width:0;height:30px;padding:0 2px;gap:4px;border:0;border-radius:5px;background:transparent;font-size:12px;font-weight:500;color:var(--ink-2)}
+#v-cal .cstat button b{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+#v-cal .cstat button.on{background:color-mix(in srgb,var(--sc) 12%,var(--surface));box-shadow:inset 0 -2px var(--sc);color:var(--ink)}
+@media(max-width:359px){#v-cal .cstat button,#v-cal .cstat select,#v-cal .clegend .lgchip{font-size:11px}}
 </style></head>
 <body>
 
@@ -3632,10 +3646,10 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
     <div class="weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
     <div class="grid" id="grid"></div>
     <div class="clegend" id="clegend"><span class="lgt">일정 원본</span>
-      <button class="lgchip" id="lgVac" aria-pressed="false"><i style="background:#d9822b"></i>휴가 일정</button>
-      <button class="lgchip" id="lgMine" aria-pressed="true"><i style="background:#3b4fb0"></i>개인 일정</button>
-      <button class="lgchip" id="lgTeam" aria-pressed="false"><i style="background:#3a63c8"></i>팀 일정</button>
-      <button class="lgchip" id="lgExt" aria-pressed="true"><i style="background:#2f7d6b"></i>연동 캘린더</button>
+      <button class="lgchip" id="lgVac" aria-pressed="false"><i style="background:#d9822b"></i>휴가</button>
+      <button class="lgchip" id="lgMine" aria-pressed="true"><i style="background:#3b4fb0"></i>개인</button>
+      <button class="lgchip" id="lgTeam" aria-pressed="false"><i style="background:#3a63c8"></i>팀</button>
+      <button class="lgchip" id="lgExt" aria-pressed="true"><i style="background:#2f7d6b"></i>연동</button>
       <a class="lgchip lgvac" id="lgLink" href="https://tongyang-dashboard.vercel.app/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;opacity:1;color:var(--ink)">휴가ㆍ외근 ↗</a><button class="lgchip lgvac" id="lgTeamGo" type="button" style="opacity:1;color:var(--ink)" title="팀 업무 현황 창을 따로 열기">팀 일정 ↗</button><span class="lgnote" id="lgNote"></span></div>
   </div>
   <div class="rightcol" id="rc" data-rt="day">
@@ -6945,7 +6959,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
+const RELNOTE='달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9154,7 +9168,7 @@ document.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activ
 new MutationObserver(()=>{if(pgNow==='team'&&!pgBusy&&pgActive()&&!$('tsSheet').classList.contains('open'))pgGo('today',-1);}).observe($('tsSheet'),{attributes:true,attributeFilter:['class']});
 function renderCalStat(){const bx=$('calStat');if(!bx)return;
   const [sa,sb]=stBounds(),n=k=>stItems(k).length,b=(k,l)=>`<button class="${k}${stFl===k?' on':''}" data-stf="${k}" aria-pressed="${stFl===k}">${l} <b>${n(k)}</b></button>`;
-  bx.innerHTML=`<select id="csRng" aria-label="실적 기준"><option value="w"${stRng==='w'?' selected':''}>주 기준</option><option value="m"${stRng==='m'?' selected':''}>1개월 기준</option></select>${b('done','한 일')}${b('miss','못 한 일')}${b('pm','미룬 일')}`;}
+  bx.innerHTML=`<select id="csRng" aria-label="실적 기준"><option value="w"${stRng==='w'?' selected':''}>이번 주</option><option value="m"${stRng==='m'?' selected':''}>월 기준</option></select>${b('done','한 일')}${b('miss','못 한 일')}${b('pm','미룬 일')}`;}
 $('calStat').addEventListener('click',e=>{const sf=e.target.closest('[data-stf]');if(!sf)return;
   stFl=stFl===sf.dataset.stf?null:sf.dataset.stf;renderCalStat();stPaint();
   if(stFl){const n=stItems(stFl);if(!n.length)toastMsg('이 기간에 해당하는 일정이 없습니다');else{try{const k=n.map(i=>i.date).sort()[0];if(typeof calShow==='function')calShow(k);}catch(_){}}}});
@@ -10589,7 +10603,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v357';
+const APPVER=/*ver*/'v358';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
