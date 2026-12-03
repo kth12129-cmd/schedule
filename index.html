@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v340">
+<meta name="app-ver" content="v341">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3788,7 +3788,6 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
   <div class="setrow"><label>백업 불러오기</label><button id="impBtn">파일 선택</button></div>
   </div></div>
   <div class="sg"><div class="sg-h">앱</div><div class="sg-b">
-  <div class="setrow"><label>화면 상태</label><span id="diagTxt" style="font-size:12px;color:var(--ink-2);margin-left:auto;text-align:right;line-height:1.5;word-break:break-all"></span><button id="pgFix">새 화면 켜기</button></div>
   <div class="setrow"><label>버전</label><span id="verTxt" style="font-size:13px;color:var(--ink-2);margin-left:auto"></span>
     <button id="freshBtn">최신으로 받기</button></div>
   <div class="setrow"><label>PC에 설치</label><button id="instBtn">방법 보기</button></div>
@@ -6854,7 +6853,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='"보기"는 "팀 선택"으로 바꿔 "더 보기" 안으로, "설정"은 이름 옆으로 옮겼어요. "일정을 삭제했습니다 · 되돌리기" 알림은 글자를 줄여 한 줄로 보여요.';
+const RELNOTE='설정에서 "화면 상태" 줄을 없앴어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -10466,7 +10465,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v340';
+const APPVER=/*ver*/'v341';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
