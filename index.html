@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v411">
+<meta name="app-ver" content="v412">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -1441,7 +1441,6 @@ html:not([data-pager]) .list-pane{overflow-y:auto}
 html:not([data-pager]) .list-pane .list{flex:none;overflow:visible;max-height:none;min-height:0}
 html:not([data-pager]) .list-pane .memo-pane{flex:none;display:flex;flex-direction:column;margin:6px 10px 12px;border:1px solid var(--hair);border-radius:12px;box-shadow:none}
 html:not([data-pager]) .list-pane .memo-pane textarea.memo{flex:none;min-height:320px;height:320px;resize:vertical;overflow-y:auto}
-html[data-pager] #lgTeam{display:none!important}
 html:not([data-pager]) #v-cal .clegend #lgTeamGo,html:not([data-pager]) #v-cal .clegend #lgLink{display:inline-flex!important;flex:1 1 0;justify-content:center;min-width:0}
 html:not([data-pager]) #rtTabs [data-rt="time"]{display:none!important}
 html:not([data-pager]) .list-pane .tl-pane{flex:none;display:block;margin:6px 10px 12px;border:1px solid var(--hair);border-radius:12px;box-shadow:none;height:auto;min-height:0}
@@ -1551,6 +1550,7 @@ html[data-layout="list"] .st-cols{grid-template-columns:1fr 1fr}
 /* v89 */
 a.hbtn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .clegend{flex:0 0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px 3px;font-size:12px;color:var(--ink-2);border-top:1px solid var(--line,rgba(128,128,128,.18))}
+html[data-pager] #lgTeam,html[data-pager] #lgLink,html[data-pager] #lgTeamGo{display:none!important}
 .clegend .lgt{font-weight:700;letter-spacing:.04em;color:var(--ink-3,var(--ink-2));margin-right:2px}
 .lgchip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:13px;border:1px solid var(--fieldline,rgba(128,128,128,.3));background:transparent;color:var(--ink-2);font-size:12px;font-weight:600;cursor:pointer;opacity:.6}
 .lgchip i{width:8px;height:8px;border-radius:2px;display:inline-block}
@@ -7372,7 +7372,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='PC 모드: 달력 아래에 \'휴가·외근 창 ↗\' 버튼을 \'팀 일정 창 ↗\' 왼쪽에 추가했어요(누르면 대시보드가 열려요). 폰 화면은 그대로예요.';
+const RELNOTE='폰 화면의 달력 아래에 잘못 보이던 \'팀 일정\' 버튼을 없앴어요(폰은 이전과 같아요). 팀 일정·휴가·외근 버튼은 PC 화면에만 있어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -11137,7 +11137,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v411';
+const APPVER=/*ver*/'v412';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
