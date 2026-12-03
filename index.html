@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<script>(function(){try{var m=localStorage.getItem('ty-mode');if(m==='pc'&&Math.min(screen.width,screen.height)<=900){document.querySelector('meta[name=viewport]').setAttribute('content','width=1280, maximum-scale=1, viewport-fit=cover');}}catch(_){}})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="TY-Scheduler">
@@ -11,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v403">
+<meta name="app-ver" content="v404">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -4149,6 +4150,9 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
       <button class="ui-version-card" data-ui-version="classic"><b>기존 화면</b><span>현재 사용 중인 달력과 기능 배치</span></button>
       <button class="ui-version-card" data-ui-version="unified"><b>통합 일정</b><span>새 화면 · 개인 일정과 팀 가용성을 한눈에</span></button>
     </div>
+    <div class="ds-h">이 기기 화면 모드</div>
+    <div class="ds-opts" id="dsMode"></div>
+    <div class="hint-txt" style="margin:6px 2px 10px">모드는 이 기기에만 저장되고 다른 기기와 동기화되지 않아요.</div>
     <div class="ds-h" id="dsLayTitle">화면 구성</div>
     <div class="ds-opts" id="dsLay"></div>
     <div class="ds-now" id="dsNow"></div>
@@ -7354,7 +7358,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='연도 분석에서 AI 분석을 누르면 월별 실적을 바탕으로 내년 월별 업무 수량을 추정해요. \'AI 답을 읽지 못했어요\' 오류의 원인(AI가 생각에 답 길이를 다 써서 잘림)을 고쳤어요. 연간 업무 분석에 아이콘 메뉴, 카드 내부 연도 선택, 달성률 차트와 실적 요약 아이콘을 적용했어요. 팀 일정에 아이콘과 원형 선택 버튼, 날짜 옆 회의 버튼, 일정 건수 배지를 적용했어요. 팀 일정의 회의 버튼을 탭 옆으로 옮기고 연별 분석을 한 해씩 표시하도록 정리했어요. 연간 분석에 월별 완료 건수와 완료율 복합 차트, 실적 요약 카드 및 정사각형 날짜 배치를 적용했어요. 휴가·외근 시간표의 첫 시간(08)이 잘려 \'8\'로 보이던 것을 고쳐 모든 시간이 두 자리로 보여요. 연별 업무 분석은 차트를 기본으로 표시하고 예측 일정 목록을 숨겼어요. 연간 달력의 날짜 비율과 실적 표시를 정리했어요. AI가 알려 준 참고 사항(월 1회 등)을 이해하고 분석에 반영하도록 지시와 전달 방식을 고쳤어요. AI 분석이 \'월 1회\'처럼 알려 준 주기를 지켜요(같은 달에 여러 번 예측하지 않아요). 회의 화면이 선택한 조직에 맞게 바뀌었어요: 건설사업본부는 팀별, 각 팀은 인원별로 나오고, 맨 위에 공통 일정을 바로 입력할 수 있어요. 조직도에서 건설사업본부를 누르면 산하 팀 전체 인원이 팀별로 묶여 나와요. 팀 일정은 기본으로 팀 일정만 보이고, \'내 일정\'을 켜면 내 일정이 함께 나오면서 겹침을 비교해요(끄면 사라져요). 조직도 창 제목을 통일하고, 조직도의 일정 메뉴를 없앴어요. 회의 화면 버튼은 팀 일정 화면으로 옮겼어요. 팀 일정의 \'당일 일정\' 탭을 \'오늘\'로 바꾸고 전일·명일 칸은 없앴어요(날짜 화살표로 이동). 일정 목록 위에 같은 내용이 한 번 더 나오던 칩 줄을 없앴어요. 팀 일정 탭의 구성원·초대 코드·나가기 줄도 없앴어요(조직도에서 관리). 일정 입력 시 전체 너비의 여러 줄 입력창을 표시하고 조직도 구성원 목록은 간결하게 정리했습니다. 팀 일정 탭의 코드 보내기 창을 없앴어요(초대는 조직도에서). 선택한 날짜(예: 12월 3일) 옆에 ‹ › 버튼이 생겨 하루씩 넘길 수 있어요. 팀 일정 탭 순서를 건설사업본부 › 건설솔루션팀 › 프리콘팀 › CM팀으로 바꾸고, 건설사업본부를 고르면 내 공유 일정과 산하 팀 일정이 모두 보이도록 고쳤어요. 일정 찾기 창을 작게 정리하고 날짜 이동 버튼을 한 줄에 배치하며 빠른 날짜 버튼을 전체 너비에 맞췄습니다. 달력 아래 목록에서 팀 버튼을 뺐어요(내 일정 위주, 팀 일정은 팀 탭). 일정 공유 화면을 조직도 팀·이름 검색 방식으로 정리하고 안내는 하단 NOTE로 통합했습니다. 달력 휴가·외근을 휴가와 출장 인원수로 한 줄씩 표시하고 휴가·외근만 선택한 경우 해당 날짜의 오늘 탭 명단을 엽니다. 미니창은 설정 > 유틸리티에서만 표시하며 미지원 기기는 PC 전용으로 안내합니다. 분류 설정 글자 크기와 폴더 선택 버튼을 정리하고 모바일 달력 일정 제목을 작게 표시합니다. 더보기에서 디자인 버튼을 뺐어요(설정 > 디자인에서 열어요). 더보기에서 연동 버튼을 뺐어요(설정 > 타 캘린더 연동에서 열어요). 더보기에서 미니창 버튼을 빼고 설정 > 유틸리티에서 열도록 했어요. 더보기의 휴가·외근·의견·검색도 같은 곳에서 열어요. 메인 화면에는 내 일정만 보여요(팀원 일정은 팀 탭에서만 확인). 설정 > 디자인에는 화면 구성만 남겼어요. 입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
+const RELNOTE='설정 > 디자인에서 \'이 기기 화면 모드\'(자동/폰/PC)를 고를 수 있어요. 고른 모드는 이 기기에만 저장되어 PC·폰 동기화와 상관없이 화면 크기가 유지돼요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9107,6 +9111,7 @@ function curSkinKey(){try{return localStorage.getItem('skin')||HTMLEL.getAttribu
 function paintDs(){
   const lc=$('dsLay'),tc=$('dsTheme');if(!lc||!tc)return;
   const uv=$('uiVersion');if(uv)uv.querySelectorAll('[data-ui-version]').forEach(b=>b.classList.toggle('on',b.dataset.uiVersion===uiVersion));
+  const mc=$('dsMode');if(mc){const cm=tyMode();mc.innerHTML=[['auto','자동'],['phone','폰 모드'],['pc','PC 모드']].map(x=>`<button class="ds-chip${cm===x[0]?' on':''}" data-mode="${x[0]}">${x[1]}</button>`).join('');}
   lc.innerHTML=LAYS.map(l=>`<button class="ds-chip${layout===l.k?' on':''}" data-lay="${l.k}" title="${l.d}">${l.n}</button>`).join('');
   const ck=curSkinKey();
   tc.innerHTML=SKINS.map(x=>`<button class="ds-chip${ck===x.key?' on':''}" data-skin="${x.key}" data-full="${x.name}" title="${x.name}"><span class="ds-sw"><i style="background:${x.sw[0]}"></i><i style="background:${x.sw[3]}"></i></span><span class="ds-t">${x.name}</span></button>`).join('');
@@ -9135,6 +9140,7 @@ function applyLook(key){
   paintDs();try{renderMonth();renderDay();}catch(e){}
 }
 $('themeSel').onchange=()=>{if($('themeSel').value)applyLook($('themeSel').value);};
+$('dsMode').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;try{localStorage.setItem('ty-mode',b.dataset.mode);}catch(_){}toastMsg('화면 모드를 적용합니다');setTimeout(()=>location.reload(),300);};
 $('dsLay').onclick=e=>{const b=e.target.closest('[data-lay]');if(b)setLayout(b.dataset.lay);};
 $('dsTheme').onclick=e=>{const b=e.target.closest('[data-skin]');if(b){applyLook(b.dataset.skin);const x=SKINS.find(z=>z.key===b.dataset.skin);if(x)toastMsg('색상: '+x.name);}};
 $('dsFont').onclick=e=>{const b=e.target.closest('[data-font]');if(b)applyFont(b.dataset.font);};
@@ -9577,7 +9583,8 @@ $('moBtn').onclick=()=>{if(tab==='cal'&&(view.getFullYear()!==today.getFullYear(
 function homeCal(){view=new Date(today.getFullYear(),today.getMonth(),1);calStart=null;sel=TODAY;renderMonth();goto(TODAY);}
 /* 휴대폰 4면: 오늘 · 메모 · 달력 · 팀 (밀어서 넘김 + 아래 탭) */
 const PGS=['today','memo','cal','team'];let pgNow='cal',pgBusy=false;
-function pgPhone(){try{if(matchMedia('(max-width:820px)').matches)return true;return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600;}catch(_){return false;}}
+function tyMode(){try{var m=localStorage.getItem('ty-mode');return m==='phone'||m==='pc'?m:'auto';}catch(_){return 'auto';}}
+function pgPhone(){try{var tm=tyMode();if(tm==='phone')return true;if(tm==='pc')return false;if(matchMedia('(max-width:820px)').matches)return true;return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600;}catch(_){return false;}}
 function pgOn(){return true;}
 function isPC(){return !pgPhone();}
 function pgActive(){return pgPhone()&&pgOn();}
@@ -11107,7 +11114,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v403';
+const APPVER=/*ver*/'v404';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
