@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v335">
+<meta name="app-ver" content="v336">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6820,7 +6820,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='PC 당일 화면: 할 일은 창 폭에 맞춰 같은 높이의 칸으로 가지런히 놓이고, 휴가·외근 상자는 창 가로 폭 전체로 맞춰져요.';
+const RELNOTE='일정 직전 알림을 간략하게 바꿨어요. 알림 제목은 일정 이름, 본문은 "09:00 · 30분 후" 한 줄로 나가요(앱 이름은 넣지 않아요).';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -7106,7 +7106,7 @@ function pcRemind(){
       const key='pcrem-'+TODAY+'-'+(i.id||i.title)+'-'+i.time;
       let seen='';try{seen=localStorage.getItem(key)||'';}catch(_){}if(seen)continue;
       try{localStorage.setItem(key,'1');}catch(_){}
-      ntcShow((i.pri?'★ ':'')+i.time+' 일정'+(nm<st?' · '+(st-nm)+'분 전':''),i.title);}
+      ntcShow(String(i.title||'').slice(0,22),i.time+(nm<st?' · '+(st-nm)+'분 후':''));}
   }catch(_){}
 }
 setInterval(pcRemind,30000);setTimeout(pcRemind,4000);
@@ -10430,7 +10430,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v335';
+const APPVER=/*ver*/'v336';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
