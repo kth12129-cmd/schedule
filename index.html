@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v356">
+<meta name="app-ver" content="v357">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6945,7 +6945,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
+const RELNOTE='팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9808,7 +9808,7 @@ function paintView(){
   const ow=viewOwners();
   const row=(v,label,sub,dot)=>`<button data-v="${v}" class="${viewWho===v?'on':''}"><i style="background:${dot}"></i>${esc(label)}<em class="csm">${sub||''}</em><span class="ck">${viewWho===v?'✓':''}</span></button>`;
   const drow=t=>`<button data-dt="${t}" class="${dashTeam===t?'on':''}"><i style="background:${DASH_TS[t]||'var(--navy)'}"></i>${esc(dashTL(t))}<em class="csm"></em><span class="ck">${dashTeam===t?'✓':''}</span></button>`;
-  $('viewMenu').innerHTML='<div class="kbd">휴가·외근 볼 팀 · 모든 팀 공개(시범 운영) · 팀 일정은 아래 팀 탭</div>'+DASH_TEAMS.map(drow).join('')
+  $('viewMenu').innerHTML='<div class="kbd">팀 선택 · 휴가·외근과 팀 일정에 함께 적용 · 공개된 일정은 모두 볼 수 있어요</div>'+DASH_TEAMS.map(drow).join('')
     +(canPick()?((ow.length?'<div class="kbd">팀원별로 보기 · 팀장 전용</div>':'')+ow.map(o=>row(o.id,o.name+(o.title?' '+o.title:''),onlineSet.has(o.id)?'접속 중':'',onlineSet.has(o.id)?'#2f9e63':'var(--line)')).join('')):'');
   const b=$('viewBtn');b.classList.toggle('act',viewWho!=='me');
   b.dataset.tip=viewWho==='me'?'내 일정만 표시 중 · 눌러서 팀 보기':viewWho==='all'?'팀 전체 일정 표시 중':/^g:/.test(viewWho)?'선택한 팀 일정 표시 중':'선택한 팀원 일정 표시 중';
@@ -9838,7 +9838,7 @@ $('viewMenu').onclick=e=>{const mb=e.target.closest('[data-mine]');
   if(mb){showMine=!showMine;try{localStorage.setItem('showMine',showMine?'1':'0');}catch(_){}paintView();try{paintLegend();}catch(_){}redrawAll();toastMsg(showMine?'내 일정을 표시합니다':'내 일정을 숨깁니다');return;}
   const dt=e.target.closest('[data-dt]');
   if(dt){dashTeam=dt.dataset.dt;try{localStorage.setItem('dash-team',dashTeam);}catch(_){}paintView();try{paintLegend();}catch(_){}redrawAll();
-    try{const q=$('dashTeamBtn');if(q)q.textContent=dashTL(dashTeam);}catch(_){}toastMsg(dashTL(dashTeam)+' 표시');return;}
+    try{const q=$('dashTeamBtn');if(q)q.textContent=dashTL(dashTeam);}catch(_){}try{scopeApply(dashTeam);}catch(_){}toastMsg(dashTL(dashTeam)+' 표시');return;}
   const b=e.target.closest('[data-v]');if(!b)return;
   if(!/^(me|all|g:)/.test(b.dataset.v)&&!canPick()){toastMsg('팀원 개별 보기는 팀장만 할 수 있어요');return;}
   viewWho=(b.dataset.v===viewWho)?'me':b.dataset.v;try{localStorage.setItem('viewWho',viewWho);}catch(_){}
@@ -10224,7 +10224,13 @@ const TSCATS=['공지','업무','참석','기타'];
 const tsMeId=()=>session&&session.user&&session.user.id;
 const tsIsGrp=()=>TS2.gid!=='team';
 const tsMembers=()=>tsIsGrp()?(TS2.gmem[TS2.gid]||[]):(tmMembers||[]);
-const tsSrc=()=>tsIsGrp()?TS2.gitems:(teamItems||[]);
+const hqG=()=>{try{return (TS2.groups||[]).find(g=>g.name==='건설사업본부')||null;}catch(_){return null;}};
+const tsIsHQ=()=>{const g=hqG();return !!g&&TS2.gid===g.id;};
+const tsSrc=()=>tsIsGrp()?(tsIsHQ()?(()=>{const m=new Map();[...(TS2.gitems||[]),...(teamItems||[])].forEach(x=>m.set((x.owner||'')+':'+(x.item_id||x.id||''),x));return [...m.values()];})():TS2.gitems):(teamItems||[]);
+/* 한 번만 고르는 팀: 팀 창(dashTeam) ↔ 팀 탭(TS2.gid) 연동 */
+function scopeGid(name){const hq=hqG();if(name==='전체')return hq?hq.id:'team';if(team&&team.name===name)return 'team';const g=(TS2.groups||[]).find(x=>x.name===name);return g?g.id:null;}
+function scopeName(gid){if(gid==='team')return team&&team.name?team.name:null;const g=(TS2.groups||[]).find(x=>x.id===gid);if(!g)return null;return g.name==='건설사업본부'?'전체':(DASH_TS[g.name]?g.name:null);}
+async function scopeApply(name){const gid=scopeGid(name);if(!gid)return;TS2.gid=gid;TS2.form='';TS2.send=null;try{await tsLoadGItems();}catch(_){}try{tsRender();}catch(_){}try{tsLoadMemos();}catch(_){}}
 /* 이름 찾기: 팀 구성원 → 조직도 가입자 → 일정에 적힌 작성자 이름 순. 끝까지 못 찾을 때만 '팀원' */
 const tsNameOf=(uid,o)=>{const m=tsMembers().find(x=>x.user_id===uid)||(tmMembers||[]).find(x=>x.user_id===uid);
   if(m&&m.name)return m.name;
@@ -10376,12 +10382,15 @@ async function tsLoadGroups(){
     if(my!==window._tlg)return; /* 더 새로운 불러오기가 있으면 이 결과는 버림(중복 방지) */
     TS2.groups=g.data||[];TS2.gmem=gmem;TS2.gpp={};TS2.gpl=gpl;
     if(tsIsGrp()&&!TS2.groups.some(x=>x.id===TS2.gid))TS2.gid='team';
+    {const gg=scopeGid(dashTeam);if(gg)TS2.gid=gg;}
     await tsLoadGItems();}catch(e){}}
 async function tsLoadGItems(){
   TS2.gitems=[];if(!tsIsGrp())return;
-  const ids=(TS2.gmem[TS2.gid]||[]).map(x=>x.user_id).filter(u=>u!==tsMeId());if(!ids.length)return;
+  const hqOn=tsIsHQ();
+  const ids=hqOn?[...new Set([].concat(...Object.values(TS2.gmem||{}).map(a=>a.map(x=>x.user_id)),(tmMembers||[]).map(x=>x.user_id)).filter(Boolean))].filter(u=>u!==tsMeId())
+    :(TS2.gmem[TS2.gid]||[]).map(x=>x.user_id).filter(u=>u!==tsMeId());if(!ids.length)return;
   try{const r=await SB.from('shared_items').select('owner_id,item_id,data').in('owner_id',ids);
-    TS2.gitems=(r.data||[]).map(x=>({owner:x.owner_id,item_id:x.item_id,...x.data})).filter(o=>shVis(o.to,TS2.gid));}catch(e){}}
+    TS2.gitems=(r.data||[]).map(x=>({owner:x.owner_id,item_id:x.item_id,...x.data})).filter(o=>hqOn?(!Array.isArray(o.to)||o.to.some(a=>a==='team'||a===TS2.gid||(TS2.groups||[]).some(g=>g.id===a))):shVis(o.to,TS2.gid));}catch(e){}}
 async function tsOpen(form){
   if(backend!=='sb'||!session){toastMsg('로그인하면 볼 수 있습니다');return;}
   if(!team){try{await loadTeam();}catch(e){}}
@@ -10554,7 +10563,9 @@ $('ts').addEventListener('click',async e=>{
     if(v==='__join'){TS2.form=TS2.form==='join'?'':'join';tsRender();return;}
     if(v==='__leave'){if(!confirm('이 그룹에서 나갈까요? 나가도 다시 초대 코드로 참여할 수 있습니다.'))return;
       try{await SB.rpc('group_leave',{p_gid:TS2.gid});}catch(_){}TS2.gid='team';await tsLoadGroups();tsRender();tsLoadMemos();return;}
-    TS2.gid=v;TS2.form='';TS2.send=null;await tsLoadGItems();tsRender();tsLoadMemos();return;}
+    TS2.gid=v;TS2.form='';TS2.send=null;
+    {const nm=scopeName(v);if(nm){dashTeam=nm;try{localStorage.setItem('dash-team',dashTeam);}catch(_){}try{renderMonth();renderDay();paintLegend();}catch(_){}}}
+    await tsLoadGItems();tsRender();tsLoadMemos();return;}
   if(e.target.id==='tsGmake'){const nm=$('tsGname').value.trim();if(!nm)return;
     const r=await SB.rpc('group_create',{p_name:nm,p_my_name:tsNameOf(tsMeId())});
     if(r.error){toastMsg(r.error.message||'그룹을 만들지 못했습니다');return;}
@@ -10578,7 +10589,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v356';
+const APPVER=/*ver*/'v357';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
