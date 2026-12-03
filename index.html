@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v379">
+<meta name="app-ver" content="v380">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3764,6 +3764,15 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #briefSheet #briefOn:checked{background:var(--navy)}
 #briefSheet #briefOn:checked:before{transform:translateX(15px)}
 #briefSheet #pushMsg:empty{display:none}
+#briefSheet{inset:auto;top:50%;left:50%;width:min(420px,94vw);height:auto;max-height:85dvh;min-height:0;padding:0;border-radius:12px;transform:translate(-50%,calc(-50% + 12px));box-shadow:0 12px 48px #0003}
+#briefSheet.open{transform:translate(-50%,-50%)}
+#briefSheet .sheet-bar{min-height:40px;padding:8px 12px}
+#briefSheet .sheet-bar h2{font-size:16px}
+#briefSheet .sheet-body{flex:0 1 auto;min-height:0;overflow:auto;padding:10px 12px}
+#briefSheet .setrow{min-height:36px;padding:4px 10px}
+#briefSheet .bp-h{margin:10px 2px 5px}
+#briefSheet .bp-n{padding:9px;gap:7px}
+#briefSheet .bp-actions{margin-top:8px}
 </style></head>
 <body>
 
@@ -10752,7 +10761,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v379';
+const APPVER=/*ver*/'v380';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
