@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v312">
+<meta name="app-ver" content="v313">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6683,7 +6683,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='문자·메일·QR 보내기 버튼을 "공유" 하나로 합치고, 누르면 애플식 공유 창(메시지·메일·카카오톡·더 보기, 링크 복사, QR 저장)이 떠요. 카카오톡은 휴대폰 공유 창에서 바로 보낼 수 있어요. 팀 일정 달력 칸이 길게 늘어나던 문제와 현황의 한 일·못 한 일·미룬 일 칸 크기를 줄였고, 같은 이름의 팀과 그룹은 "CM팀 그룹"으로 구분해 보여줘요.';
+const RELNOTE='팀 일정 화면에서 내 팀과 이름이 같은 그룹 칩은 숨겨 CM팀이 두 번 나오지 않게 했어요. 조직도의 CM팀은 건설사업본부 아래 건설솔루션팀·프리콘팀과 나란히 보여요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9872,7 +9872,7 @@ function tsRender(){
   try{const o=el.querySelector('#tsTable .tsscr');if(o&&o.scrollTop>0)window._tsKeep=o.scrollTop;}catch(_){}const y=TS2.mo.getFullYear(),m=TS2.mo.getMonth(),d=fromYmd(TS2.day);
   const hasTeam=!!tsTid();
   const g0=TS2.groups.find(g=>g.id===TS2.gid);
-  const gbar=`<div class="tsgb">${team&&team.id?`<button data-tsg="team" class="${TS2.gid==='team'?'on':''}">${esc(team.name||'내 팀')}</button>`:''}${TS2.groups.map(g=>`<button data-tsg="${g.id}" class="${TS2.gid===g.id?'on':''}">${esc(g.name)}${team&&team.name===g.name?' 그룹':''}</button>`).join('')}<button data-tsg="__new" class="add">+ 그룹 만들기</button><button data-tsg="__join" class="add">코드로 참여</button></div>
+  const gbar=`<div class="tsgb">${team&&team.id?`<button data-tsg="team" class="${TS2.gid==='team'?'on':''}">${esc(team.name||'내 팀')}</button>`:''}${TS2.groups.filter(g=>!(team&&team.name===g.name)).map(g=>`<button data-tsg="${g.id}" class="${TS2.gid===g.id?'on':''}">${esc(g.name)}</button>`).join('')}<button data-tsg="__new" class="add">+ 그룹 만들기</button><button data-tsg="__join" class="add">코드로 참여</button></div>
     ${TS2.form==='new'?`<div class="tsgf"><input id="tsGname" maxlength="30" placeholder="그룹 이름 (예: 가마지천 현장팀)" autocomplete="off"><button id="tsGmake">만들기</button></div>`:''}
     ${TS2.form==='join'?`<div class="tsgf"><input id="tsGcode" maxlength="12" placeholder="초대 코드 6자리" autocomplete="off"><button id="tsGjoin">참여</button></div>`:''}
     ${g0?`<div class="tsgi"><span>구성원 ${(TS2.gmem[g0.id]||[]).length}명 · ${(TS2.gmem[g0.id]||[]).map(m=>esc(m.name||'이름 없음')).join(', ')}</span><span class="cd">초대 코드 <b>${esc(g0.code)}</b></span><button data-tsg="__send" class="sd">코드 보내기</button><button data-tsg="__leave">나가기</button></div>`:''}${g0&&TS2.send?tsSendHtml(g0):''}${(TS2.inv||[]).map(v=>`<div class="tsiv"><span><b>${esc(v.from_name||'팀원')}</b>님이 <b>${esc(v.group_name)}</b> 그룹에 초대했습니다</span><button data-tsiv="${v.id}" data-y="1">참여</button><button data-tsiv="${v.id}" data-y="0" class="no">거절</button></div>`).join('')}`;
@@ -10110,7 +10110,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v312';
+const APPVER=/*ver*/'v313';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
