@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v350">
+<meta name="app-ver" content="v351">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6412,7 +6412,7 @@ const isShared=i=>i.share!==undefined&&i.share!==null?!!i.share:catsOf(i).some(c
 let otherItems=[],myShares=[],inShares=[];
 const viewOff=new Set((()=>{try{return JSON.parse(localStorage.getItem('sh-off')||'[]');}catch(e){return [];}})());
 const ownerName=o=>o.owner_name||o.owner_label||'';
-let viewWho=(()=>{try{if(!localStorage.getItem('vw346')){localStorage.setItem('vw346','1');localStorage.setItem('vw191','1');localStorage.setItem('viewWho','all');return 'all';}if(!localStorage.getItem('vw191')){localStorage.setItem('vw191','1');localStorage.setItem('viewWho','me');return 'me';}return localStorage.getItem('viewWho')||'me';}catch(e){return 'me';}})();
+let viewWho=(()=>{try{if(!localStorage.getItem('vw351')){localStorage.setItem('vw351','1');localStorage.setItem('vw191','1');localStorage.setItem('viewWho','me');return 'me';}if(!localStorage.getItem('vw191')){localStorage.setItem('vw191','1');localStorage.setItem('viewWho','me');return 'me';}return localStorage.getItem('viewWho')||'me';}catch(e){return 'me';}})();
 function canPick(){try{const me=session&&session.user.id,r=((tmMembers||[]).find(x=>x.user_id===me)||{}).role;return r==='leader'||r==='owner';}catch(_){return false;}}
 function tsGrpSafe(){try{return TS2.groups||[];}catch(_){return [];}}
 function grpOwn(id){try{return new Set(((TS2.gmem||{})[id]||[]).map(x=>x.user_id));}catch(_){return new Set();}}
@@ -6924,7 +6924,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요.';
+const RELNOTE='팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9779,7 +9779,7 @@ function paintView(){
   const ow=viewOwners();
   const row=(v,label,sub,dot)=>`<button data-v="${v}" class="${viewWho===v?'on':''}"><i style="background:${dot}"></i>${esc(label)}<em class="csm">${sub||''}</em><span class="ck">${viewWho===v?'✓':''}</span></button>`;
   const drow=t=>`<button data-dt="${t}" class="${dashTeam===t?'on':''}"><i style="background:${DASH_TS[t]||'var(--navy)'}"></i>${esc(dashTL(t))}<em class="csm"></em><span class="ck">${dashTeam===t?'✓':''}</span></button>`;
-  $('viewMenu').innerHTML='<div class="kbd">볼 범위 · 모든 팀 공개(시범 운영) · 팀 색으로 구분</div>'+DASH_TEAMS.map(drow).join('')
+  $('viewMenu').innerHTML='<div class="kbd">휴가·외근 볼 팀 · 모든 팀 공개(시범 운영) · 팀 일정은 아래 팀 탭</div>'+DASH_TEAMS.map(drow).join('')
     +(canPick()?((ow.length?'<div class="kbd">팀원별로 보기 · 팀장 전용</div>':'')+ow.map(o=>row(o.id,o.name+(o.title?' '+o.title:''),onlineSet.has(o.id)?'접속 중':'',onlineSet.has(o.id)?'#2f9e63':'var(--line)')).join('')):'');
   const b=$('viewBtn');b.classList.toggle('act',viewWho!=='me');
   b.dataset.tip=viewWho==='me'?'내 일정만 표시 중 · 눌러서 팀 보기':viewWho==='all'?'팀 전체 일정 표시 중':/^g:/.test(viewWho)?'선택한 팀 일정 표시 중':'선택한 팀원 일정 표시 중';
@@ -9808,8 +9808,7 @@ $('viewBtn').onclick=()=>{closeFind();paintView();$('viewPop').classList.add('op
 $('viewMenu').onclick=e=>{const mb=e.target.closest('[data-mine]');
   if(mb){showMine=!showMine;try{localStorage.setItem('showMine',showMine?'1':'0');}catch(_){}paintView();try{paintLegend();}catch(_){}redrawAll();toastMsg(showMine?'내 일정을 표시합니다':'내 일정을 숨깁니다');return;}
   const dt=e.target.closest('[data-dt]');
-  if(dt){dashTeam=dt.dataset.dt;try{localStorage.setItem('dash-team',dashTeam);}catch(_){}
-    {const g=dashTeam==='전체'?null:tsGrpSafe().find(g=>g.name===dashTeam);viewWho=g?'g:'+g.id:'all';try{localStorage.setItem('viewWho',viewWho);}catch(_){}}paintView();try{paintLegend();}catch(_){}redrawAll();
+  if(dt){dashTeam=dt.dataset.dt;try{localStorage.setItem('dash-team',dashTeam);}catch(_){}paintView();try{paintLegend();}catch(_){}redrawAll();
     try{const q=$('dashTeamBtn');if(q)q.textContent=dashTL(dashTeam);}catch(_){}toastMsg(dashTL(dashTeam)+' 표시');return;}
   const b=e.target.closest('[data-v]');if(!b)return;
   if(!/^(me|all|g:)/.test(b.dataset.v)&&!canPick()){toastMsg('팀원 개별 보기는 팀장만 할 수 있어요');return;}
@@ -10546,7 +10545,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v350';
+const APPVER=/*ver*/'v351';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
