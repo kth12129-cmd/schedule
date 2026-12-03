@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v405">
+<meta name="app-ver" content="v406">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -1433,6 +1433,13 @@ html[data-layout="list"] .rightcol{flex:1}
 html[data-layout="list"] .rightcol .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));column-gap:14px;align-content:start;columns:auto;column-count:auto}
 html:not([data-pager])[data-layout="list"] .rightcol .list{grid-template-columns:minmax(0,1fr);column-gap:0}
 html:not([data-pager])[data-layout="list"] .rightcol .list .item{grid-template-columns:28px minmax(0,1fr) auto;align-items:center}
+/* PC 모드: 목록 보기·메모 탭 없음, 메모는 당일 칸 맨 아래 */
+html:not([data-pager]) #rtTabs [data-rt="memo"],html:not([data-pager]) #layBar [data-l="list"]{display:none!important}
+html:not([data-pager]) .list-pane{overflow-y:auto}
+html:not([data-pager]) .list-pane .list{flex:none;overflow:visible;max-height:none;min-height:0}
+html:not([data-pager]) .list-pane .memo-pane{flex:none;display:flex;flex-direction:column;margin:6px 10px 12px;border:1px solid var(--hair);border-radius:12px;box-shadow:none}
+html:not([data-pager]) .list-pane .memo-pane textarea.memo{flex:none;min-height:150px;height:150px;resize:vertical;overflow-y:auto}
+
 html[data-layout="list"] .rightcol .list>li{break-inside:auto;min-width:0}
 html[data-layout="list"] .rightcol .list>.dashbox{grid-column:1/-1;max-width:none;margin:12px 0 4px}
 }
@@ -7360,7 +7367,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='PC 목록 화면에서 일정이 좁은 칸으로 쪼개지던 것을 한 줄 전체 폭 행으로 바꿨어요. 폰 화면은 그대로예요.';
+const RELNOTE='PC 모드: \'목록\' 보기와 메모 탭을 없애고, 당일 칸에 일정 → 휴가·외근 → 메모 순으로 보여요. 폰 화면은 그대로예요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9591,8 +9598,12 @@ function pgOn(){return true;}
 function isPC(){return !pgPhone();}
 function pgActive(){return pgPhone()&&pgOn();}
 function pgTop(){try{const r=$('rc');if(!r||!pgActive())return;const t=r.getBoundingClientRect().top+scrollY;if(t>40)HTMLEL.style.setProperty('--pgTop',Math.round(t)+'px');}catch(_){}}
+function pcFix(){try{const lp=document.querySelector('.list-pane'),mp=document.querySelector('.memo-pane'),br=document.querySelector('.botrow');if(!lp||!mp||!br)return;
+  const pg=HTMLEL.hasAttribute('data-pager');
+  if(!pg){if(mp.parentNode!==lp)lp.appendChild(mp);if(layout==='list')setLayout('focus');if(rtab==='memo')setRT('day');}
+  else if(mp.parentNode!==br)br.appendChild(mp);}catch(_){}}
 function pgPaint(){HTMLEL.toggleAttribute('data-pager',pgActive());pgTop();HTMLEL.setAttribute('data-pg',pgNow);
-  document.querySelectorAll('#pgBar [data-pg]').forEach(b=>b.classList.toggle('on',b.dataset.pg===pgNow));}
+  document.querySelectorAll('#pgBar [data-pg]').forEach(b=>b.classList.toggle('on',b.dataset.pg===pgNow));pcFix();}
 async function pgGo(k,dir,day){
   if(!pgActive()||!PGS.includes(k)||pgBusy)return;
   if(k==='team'&&!session){toastMsg('로그인하면 팀 일정을 볼 수 있어요');return;}
@@ -11116,7 +11127,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v405';
+const APPVER=/*ver*/'v406';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
