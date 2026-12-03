@@ -7,10 +7,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="TY-Scheduler">
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");d.setAttribute("data-ui-version",localStorage.getItem("ui-version")==="unified"?"unified":"classic");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus");document.documentElement.setAttribute("data-ui-version","classic")}</script>
+<script>try{localStorage.setItem('ui-version','classic');document.documentElement.setAttribute('data-ui-version','classic');}catch(_){}</script>
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v328">
+<meta name="app-ver" content="v329">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3609,8 +3610,8 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
   <div class="sheet-bar"><h2>디자인</h2><button data-close="dsSheet">완료</button></div>
   <div class="sheet-body">
     <div class="ds-h">휴대폰 화면</div><div class="ds-opts" id="dsPg"></div>
-    <div class="ds-h">화면 버전</div>
-    <div class="ui-version-opts" id="uiVersion">
+    <div class="ds-h" style="display:none">화면 버전</div>
+    <div class="ui-version-opts" id="uiVersion" style="display:none">
       <button class="ui-version-card" data-ui-version="classic"><b>기존 화면</b><span>현재 사용 중인 달력과 기능 배치</span></button>
       <button class="ui-version-card" data-ui-version="unified"><b>통합 일정</b><span>새 화면 · 개인 일정과 팀 가용성을 한눈에</span></button>
     </div>
@@ -6814,7 +6815,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='휴가·외근 시간별 표를 좌우로 밀어 볼 수 있어요. 다른 창을 밀 때 화면이 넘어가지 않게 했고, 분류 창은 아래로 끌면 내려가요(3분의 1 넘게 끌면 닫힘).';
+const RELNOTE='화면은 하나로 정리했어요(오늘·메모·달력·팀). 통합 일정 화면과 화면 버전 선택은 없앴어요. 휴가·외근 시간별 표는 좌우로 밀어 보고, 분류 창은 아래로 끌면 내려가요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -10402,7 +10403,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v328';
+const APPVER=/*ver*/'v329';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
