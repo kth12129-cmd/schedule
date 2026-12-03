@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v337">
+<meta name="app-ver" content="v340">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3231,6 +3231,9 @@ html.authwait #grid .ev,html.authwait #list,html.authwait #banner,html.authwait 
 html.noauth .logintop,html.authin .logintop{display:block}
 .logintop.in{background:var(--surface);color:var(--navy);border:1px solid var(--line);font-weight:600;line-height:24px}
 .logintop:hover{filter:brightness(1.12)}
+.setTop{flex:none;margin-left:6px;height:26px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--navy);font:600 12.5px/24px inherit;font-family:inherit;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:0}
+.setTop svg{display:none}.setTop span{display:inline}.setTop:hover{filter:brightness(.96)}
+@media(max-width:700px){.setTop{padding:0 9px;font-size:12px}}
 html.noauth:has(#authSheet.open) .logintop{display:none}
 @media(max-width:700px){.logintop{height:26px;padding:0 10px;font-size:12px}}
 .ntc{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:9990;width:min(340px,calc(100vw - 32px));display:none;flex-direction:column;gap:8px}
@@ -3261,11 +3264,10 @@ html.noauth:has(#authSheet.open) .logintop{display:none}
 .icsdrop.on{background:color-mix(in srgb,var(--navy) 8%,var(--surface));border-color:var(--navy)}
 .icsdrop button{height:38px;padding:0 18px;border-radius:8px;background:var(--navy);color:#fff;border:0;font-weight:700}
 .icsurl{margin-top:12px;font-size:13px}.icsurl summary{cursor:pointer;color:var(--ink-2);padding:6px 0}
-#viewBtn{order:0}
 #moreBtn{display:inline-flex!important;align-items:center;justify-content:center;order:1}
 #setBtn{order:2}
-.hsec-memo .hbtn.seg:not(#moreBtn):not(#setBtn):not(#viewBtn){order:3;display:none!important}
-.hsec-memo.open .hbtn.seg:not(#moreBtn):not(#setBtn):not(#viewBtn){display:inline-flex!important;animation:memoIn .28s ease-out both;animation-delay:calc(var(--i,0)*30ms)}
+.hsec-memo .hbtn.seg:not(#moreBtn):not(#setBtn){order:3;display:none!important}
+.hsec-memo.open .hbtn.seg:not(#moreBtn):not(#setBtn){display:inline-flex!important;animation:memoIn .28s ease-out both;animation-delay:calc(var(--i,0)*30ms)}
 .hsec-memo.open #moreBtn{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
 .hsec-memo.open #moreBtn svg{stroke:#fff}
 @keyframes memoIn{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
@@ -3519,7 +3521,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
       <span class="hspace"></span>
       <button class="hbtn seg" id="moreBtn" type="button" aria-expanded="false"><span>더 보기 ▸</span></button>
       <button class="hbtn" id="zoomOut" data-tip="원래 크기로">⤡</button>
-      <button class="hbtn" id="viewBtn" data-tip="누구의 일정을 볼지 선택">👥</button>
+      <button class="hbtn" id="viewBtn" data-tip="볼 팀 선택">👥</button>
       <button class="hbtn" id="tmBtn" data-tip="팀 업무 현황">👥</button>
       <button class="hbtn" id="calBtn" data-tip="외부 캘린더 연동 (구글·애플·삼성·마이크로소프트)">연동</button>
       <a class="hbtn" id="vacBtn" href="https://tongyang-dashboard.vercel.app/" target="_blank" rel="noopener noreferrer" data-tip="휴가ㆍ외근 · 건설사업본부 주간 근무계획 관리 시스템">휴가ㆍ외근</a>
@@ -3684,7 +3686,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
   <div class="catmenu" id="catMenu"></div>
 </div>
 <div class="pop left" id="viewPop">
-  <div class="pop-title">보기 대상</div>
+  <div class="pop-title">팀 선택</div>
   <div class="catmenu" id="viewMenu"></div>
 </div>
 <div id="rgBack"><div id="rgBox" role="dialog" aria-label="기간 변경"></div></div>
@@ -6291,8 +6293,11 @@ function toastMsg(msg,actLabel,act){
     el.style.cssText='position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;background:#1d1d1f;color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;display:none;align-items:center;gap:14px;box-shadow:0 4px 20px rgba(0,0,0,.25);max-width:92vw';
     document.body.appendChild(el);}
   el.innerHTML='';const sp=document.createElement('span');sp.textContent=msg;el.appendChild(sp);
+  const one=!!actLabel;/* 되돌리기 같은 버튼이 있는 알림은 글자를 줄여 한 줄로 */
+  el.style.fontSize=one?'13px':'14px';el.style.gap=one?'12px':'14px';el.style.padding=one?'9px 16px':'10px 18px';el.style.whiteSpace=one?'nowrap':'';
+  el.style.bottom=document.documentElement.hasAttribute('data-pager')?'calc(96px + env(safe-area-inset-bottom,0px))':'calc(24px + env(safe-area-inset-bottom,0px))';
   if(actLabel){const b=document.createElement('button');b.textContent=actLabel;
-    b.style.cssText='background:none;border:0;color:#2997ff;font:inherit;font-weight:600;cursor:pointer;padding:0';
+    b.style.cssText='background:none;border:0;color:#2997ff;font:inherit;font-weight:600;cursor:pointer;padding:0;white-space:nowrap';
     b.onclick=()=>{act();el.style.display='none';};el.appendChild(b);}
   el.style.display='flex';clearTimeout(toastT);toastT=setTimeout(()=>{el.style.display='none';},actLabel?5000:1800);
 }
@@ -6849,7 +6854,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='일정의 날짜(범위)를 누르면 달력이 열려요. 아이폰 사진처럼 끌어서 시작~끝을 고르거나 날짜를 직접 입력해 기간을 바꿀 수 있어요.';
+const RELNOTE='"보기"는 "팀 선택"으로 바꿔 "더 보기" 안으로, "설정"은 이름 옆으로 옮겼어요. "일정을 삭제했습니다 · 되돌리기" 알림은 글자를 줄여 한 줄로 보여요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8299,7 +8304,7 @@ $('yearWrap').addEventListener('mouseleave',()=>{zMonth=null;});
   IC.vocBtn=S('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>');
   IC.capTop=S('<path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>');
   IC.analyBtn=S('<path d="M4 19V9M10 19V5M16 19v-7M3 19.5h18"/><path d="m4 7 5-3 4 3 7-4"/>');
-  const LB={calBtn:'연동',vacBtn:'휴가ㆍ외근',viewBtn:'보기',tmBtn:'팀',dsBtn:'디자인',vocBtn:'의견',findBtn:'검색',capTop:'캡처',miniBtn:'미니창',analyBtn:'업무 분석',setBtn:'설정'};
+  const LB={calBtn:'연동',vacBtn:'휴가ㆍ외근',viewBtn:'팀 선택',tmBtn:'팀',dsBtn:'디자인',vocBtn:'의견',findBtn:'검색',capTop:'캡처',miniBtn:'미니창',analyBtn:'업무 분석',setBtn:'설정'};
   Object.keys(LB).forEach(id=>{const b=document.getElementById(id);if(!b)return;
     b.classList.remove('txt');b.classList.add('seg');b.innerHTML=(IC[id]||'')+'<span>'+LB[id]+'</span>';});
   const cur=()=>document.documentElement.getAttribute('data-theme')||'light';
@@ -8314,17 +8319,20 @@ $('yearWrap').addEventListener('mouseleave',()=>{zMonth=null;});
   apply(cur());
 })();
 
+/* 설정 버튼: 이름(로그인) 버튼 옆으로 */
+(function(){const st=document.getElementById('setBtn'),lg=document.getElementById('loginTop');if(!st||!lg)return;
+  st.classList.remove('seg','txt','hbtn');st.classList.add('setTop');lg.parentNode.insertBefore(st,lg);})();
 /* 폰: 기능 목록 접기/펼치기 */
 (function(){const mb=document.getElementById('moreBtn'),box=mb&&mb.parentNode;if(!mb)return;
-  const set=o=>{box.classList.toggle('open',o);if(o){box.scrollLeft=0;let i=0;box.querySelectorAll('.hbtn.seg').forEach(b=>{if(b!==mb&&b.id!=='setBtn'&&b.id!=='viewBtn')b.style.setProperty('--i',i++);});}mb.setAttribute('aria-expanded',o);mb.firstChild.textContent=o?'닫기':'더 보기 ▸';};
-  mb.addEventListener('click',e=>{e.stopPropagation();set(!box.classList.contains('open'));});
+  const set=o=>{box.classList.toggle('open',o);if(o){box.scrollLeft=0;let i=0;box.querySelectorAll('.hbtn.seg').forEach(b=>{if(b!==mb&&b.id!=='setBtn')b.style.setProperty('--i',i++);});}mb.setAttribute('aria-expanded',o);mb.firstChild.textContent=o?'닫기':'더 보기 ▸';};
+  mb.addEventListener('click',e=>{e.stopPropagation();const hov=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;set(hov?true:!box.classList.contains('open'));});
   /* PC: 커서를 대면 스르륵 열리고, 벗어나면 잠시 뒤 접힘 */
   if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){
     let t=null;
     mb.addEventListener('mouseenter',()=>{clearTimeout(t);if(!box.classList.contains('open'))set(true);});
     box.addEventListener('mouseenter',()=>clearTimeout(t));
     box.addEventListener('mouseleave',()=>{clearTimeout(t);t=setTimeout(()=>set(false),450);});}
-  box.addEventListener('click',e=>{const b=e.target.closest('.hbtn');if(b&&b!==mb&&b.id!=='setBtn'&&b.id!=='viewBtn')set(false);});
+  box.addEventListener('click',e=>{const b=e.target.closest('.hbtn');if(b&&b!==mb&&b.id!=='setBtn')set(false);});
   document.addEventListener('click',e=>{if(box.classList.contains('open')&&!box.contains(e.target))set(false);});
 })();
 
@@ -9691,14 +9699,12 @@ function viewOwners(){
 function paintView(){
   const ow=viewOwners();
   const row=(v,label,sub,dot)=>`<button data-v="${v}" class="${viewWho===v?'on':''}"><i style="background:${dot}"></i>${esc(label)}<em class="csm">${sub||''}</em><span class="ck">${viewWho===v?'✓':''}</span></button>`;
-  $('viewMenu').innerHTML=row('me','나만 보기','','var(--ink-3)')
-    +`<button data-mine="1" class="mine"><span class="cb${showMine?' c':''}">${showMine?'✓':''}</span>내 일정 보기<em class="csm">${showMine?'':'숨김'}</em></button>`
-    +'<div class="kbd">팀 선택</div>'
+  $('viewMenu').innerHTML='<div class="kbd">팀을 고르면 그 팀 일정이 함께 보여요 · 다시 누르면 해제</div>'
     +row('all',(team&&team.name?team.name+' 전체':'팀 전체')+' 보기','','var(--navy)')
     +tsGrpSafe().filter(g=>!(team&&team.name===g.name)).map(g=>row('g:'+g.id,g.name+' 보기','','var(--navy)')).join('')
     +(canPick()?((ow.length?'<div class="kbd">팀원별로 보기 · 팀장 전용</div>':'')+ow.map(o=>row(o.id,o.name+(o.title?' '+o.title:''),onlineSet.has(o.id)?'접속 중':'',onlineSet.has(o.id)?'#2f9e63':'var(--line)')).join('')):'');
-  const b=$('viewBtn');b.classList.toggle('act',viewWho!=='me'||!showMine);
-  b.dataset.tip=viewWho==='me'?'내 일정만 표시 중 · 눌러서 팀 일정 보기':viewWho==='all'?'팀 전체 일정 표시 중':/^g:/.test(viewWho)?'선택한 팀 일정 표시 중':'선택한 팀원 일정 표시 중';
+  const b=$('viewBtn');b.classList.toggle('act',viewWho!=='me');
+  b.dataset.tip=viewWho==='me'?'내 일정만 표시 중 · 눌러서 팀 선택':viewWho==='all'?'팀 전체 일정 표시 중':/^g:/.test(viewWho)?'선택한 팀 일정 표시 중':'선택한 팀원 일정 표시 중';
 }
 function paintPriHide(){const b=$('priHide');if(!b)return;b.classList.toggle('act',hidePri);b.setAttribute('aria-pressed',hidePri);b.textContent=hidePri?'중요 보이기':'중요 숨기기';}
 $('priHide').onclick=()=>{hidePri=!hidePri;try{localStorage.setItem('hidePri',hidePri?'1':'0');}catch(_){}paintPriHide();redrawAll();try{renderBanner();}catch(_){}toastMsg(hidePri?'중요 일정을 숨겼어요':'중요 일정을 다시 표시합니다');};
@@ -9725,9 +9731,9 @@ $('viewMenu').onclick=e=>{const mb=e.target.closest('[data-mine]');
   if(mb){showMine=!showMine;try{localStorage.setItem('showMine',showMine?'1':'0');}catch(_){}paintView();try{paintLegend();}catch(_){}redrawAll();toastMsg(showMine?'내 일정을 표시합니다':'내 일정을 숨깁니다');return;}
   const b=e.target.closest('[data-v]');if(!b)return;
   if(!/^(me|all|g:)/.test(b.dataset.v)&&!canPick()){toastMsg('팀원 개별 보기는 팀장만 할 수 있어요');return;}
-  viewWho=b.dataset.v;try{localStorage.setItem('viewWho',viewWho);}catch(_){}
+  viewWho=(b.dataset.v===viewWho)?'me':b.dataset.v;try{localStorage.setItem('viewWho',viewWho);}catch(_){}
   paintView();try{paintLegend();}catch(_){}closeFind();redrawAll();
-  toastMsg(viewWho==='me'?'내 일정만 표시합니다':viewWho==='all'?'팀 전체 일정을 함께 표시합니다':/^g:/.test(viewWho)?'선택한 팀의 일정을 함께 표시합니다':'선택한 팀원의 일정을 함께 표시합니다');};
+  toastMsg(viewWho==='me'?'팀 선택을 해제했어요 (내 일정만 표시)':viewWho==='all'?'팀 전체 일정을 함께 표시합니다':/^g:/.test(viewWho)?'선택한 팀의 일정을 함께 표시합니다':'선택한 팀원의 일정을 함께 표시합니다');};
 paintView();
 $('shBtn').onclick=()=>{closeFind();renderShare();loadShares();$('shSheet').classList.add('open');};
 
@@ -10460,7 +10466,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v337';
+const APPVER=/*ver*/'v340';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
