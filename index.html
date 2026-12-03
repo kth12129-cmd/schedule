@@ -3794,6 +3794,10 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #catSheet #catList .cfsel option{color:var(--ink)}
 #catSheet #catList .crow[data-ci]{min-height:30px;grid-template-rows:30px!important}
 @media(max-width:660px){#v-cal .cell .evt{font-size:9.5px!important;font-weight:550;line-height:1.22;letter-spacing:-.025em;-webkit-line-clamp:3}#v-cal .cell .ev{padding:1px 2px;line-height:1.22}#v-cal .cell .evs{gap:2px}}
+#v-cal .cell .ev.vacsum{background:transparent!important;border:0!important;padding:0 2px!important;opacity:1!important}
+#v-cal .cell .ev.vacsum .evn{display:none!important}
+#v-cal .cell .ev.vacsum .evt{color:var(--ink)!important;display:block!important;font-weight:500!important;overflow:visible!important}
+#v-cal .cell .vacline{display:block;white-space:nowrap;line-height:1.3}
 </style></head>
 <body>
 
@@ -7159,7 +7163,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='미니창은 설정 > 유틸리티에서만 표시하며 미지원 기기는 PC 전용으로 안내합니다. 분류 설정 글자 크기와 폴더 선택 버튼을 정리하고 모바일 달력 일정 제목을 작게 표시합니다. 더보기에서 디자인 버튼을 뺐어요(설정 > 디자인에서 열어요). 더보기에서 연동 버튼을 뺐어요(설정 > 타 캘린더 연동에서 열어요). 더보기에서 미니창 버튼을 빼고 설정 > 유틸리티에서 열도록 했어요. 더보기의 휴가·외근·의견·검색도 같은 곳에서 열어요. 메인 화면에는 내 일정만 보여요(팀원 일정은 팀 탭에서만 확인). 설정 > 디자인에는 화면 구성만 남겼어요. 입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
+const RELNOTE='달력 휴가·외근을 휴가와 출장 인원수로 한 줄씩 표시하고 휴가·외근만 선택한 경우 해당 날짜의 오늘 탭 명단을 엽니다. 미니창은 설정 > 유틸리티에서만 표시하며 미지원 기기는 PC 전용으로 안내합니다. 분류 설정 글자 크기와 폴더 선택 버튼을 정리하고 모바일 달력 일정 제목을 작게 표시합니다. 더보기에서 디자인 버튼을 뺐어요(설정 > 디자인에서 열어요). 더보기에서 연동 버튼을 뺐어요(설정 > 타 캘린더 연동에서 열어요). 더보기에서 미니창 버튼을 빼고 설정 > 유틸리티에서 열도록 했어요. 더보기의 휴가·외근·의견·검색도 같은 곳에서 열어요. 메인 화면에는 내 일정만 보여요(팀원 일정은 팀 탭에서만 확인). 설정 > 디자인에는 화면 구성만 남겼어요. 입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9028,14 +9032,14 @@ window.addEventListener('online',()=>dashSync(true));
 setTimeout(()=>dashSync(true),3000);setTimeout(()=>dashSync(true),12000);
 const DASH_ORD=['휴가','반차','외근','출장','교육','대체휴무','건강검진'];
 /* 달력 칸: 사람마다 한 줄이 아니라 '휴가 2 · 외근 1' 처럼 종류별 인원수 한 줄 */
+function vacOnly(){return lgVac&&!showMine&&viewWho==='me'&&!lgTeam&&!lgExt;}
 function dashSum(k){
-  const a=lgVac?(dashLv[k]||[]).filter(dashPick):[];if(!a.length)return null;
-  const byT=dashTeam==='전체',key=r=>byT?r.team:r.status,m={};a.forEach(r=>{(m[key(r)]=m[key(r)]||new Set()).add(r.team+'|'+r.name);});
-  const ord=byT?DASH_TEAMS.slice(1).filter(s=>m[s]).concat(Object.keys(m).filter(s=>!DASH_TS[s])):DASH_ORD.filter(s=>m[s]).concat(Object.keys(m).filter(s=>!DASH_ORD.includes(s)));
-  const seg=ord.map(s=>({s:byT?s.replace('건설솔루션팀','솔루션').replace('프리콘팀','프리콘').replace('CM팀','CM'):s,n:m[s].size,k:s})),col=x=>byT?(DASH_TS[x]||'#8a8f9e'):(DASH_COL[x]||'#d9822b');
-  return{t:seg.map(x=>x.s+' '+x.n).join(' · '),c:col(seg[0].k),oth:true,x:'vac',
-    h:seg.map(x=>`<i class="dsd" style="background:${col(x.k)}"></i>${esc(x.s)} ${x.n}`).join(' '),
-    d:seg.map(x=>x.s+' '+x.n+'명').join(' · ')};
+  const a=lgVac?(dashLv[k]||[]).filter(dashPick):[];
+  const count=ss=>new Set(a.filter(r=>ss.includes(r.status)).map(r=>r.team+'|'+r.name)).size;
+  const leave=count(['휴가','반차','대체휴무']),trip=count(['출장','외근']);
+  const rows=[leave?'휴가 '+leave:'',trip?'출장 '+trip:''].filter(Boolean);
+  if(!rows.length)return null;
+  return {t:rows.join(' · '),c:'var(--ink)',oth:true,x:'vac vacsum',h:rows.map(t=>'<span class="vacline">'+esc(t)+'</span>').join(''),d:rows.join(' · ')};
 }
 function vacOn(k,mode){
   if(!lgVac)return[];
@@ -9333,13 +9337,13 @@ function pgActive(){return pgPhone()&&pgOn();}
 function pgTop(){try{const r=$('rc');if(!r||!pgActive())return;const t=r.getBoundingClientRect().top+scrollY;if(t>40)HTMLEL.style.setProperty('--pgTop',Math.round(t)+'px');}catch(_){}}
 function pgPaint(){HTMLEL.toggleAttribute('data-pager',pgActive());pgTop();HTMLEL.setAttribute('data-pg',pgNow);
   document.querySelectorAll('#pgBar [data-pg]').forEach(b=>b.classList.toggle('on',b.dataset.pg===pgNow));}
-async function pgGo(k,dir){
+async function pgGo(k,dir,day){
   if(!pgActive()||!PGS.includes(k)||pgBusy)return;
   if(k==='team'&&!session){toastMsg('로그인하면 팀 일정을 볼 수 있어요');return;}
   pgBusy=true;const prev=pgNow;
   try{
     if(k!=='team'&&$('tsSheet').classList.contains('open'))$('tsSheet').classList.remove('open');
-    if(k==='today'||k==='memo'){setLayout('list');try{goto(TODAY);}catch(_){}setRT(k==='today'?'day':'memo');}
+    if(k==='today'||k==='memo'){setLayout('list');try{goto(day||TODAY);}catch(_){}setRT(k==='today'?'day':'memo');}
     else if(k==='cal'){setLayout('cal');openRC(false);if(prev!=='cal')homeCal();}
     else{await tsOpen();if(!$('tsSheet').classList.contains('open')){pgBusy=false;return;}}
     pgNow=k;pgPaint();
@@ -9553,6 +9557,9 @@ $('qResult').addEventListener('keydown',e=>{
 $('yearWrap').onclick=e=>{const d=e.target.closest('[data-d]');if(d){goto(d.dataset.d);return;}
   const m=e.target.closest('[data-m]');if(m){view=new Date(yearView,+m.dataset.m,1);selFollow(view);setTab('cal');}};
 $('grid').onclick=e=>{const b=e.target.closest('.cell');if(!b)return;
+  if(!e.shiftKey&&vacOnly()){const day=b.dataset.d;openNote=null;editItem=null;adding=false;
+    const reveal=()=>{const t=document.querySelector('#list .dbLeaveToggle');if(t&&t.getAttribute('aria-expanded')!=='true')t.click();const box=document.querySelector('#list .dashbox');if(box)box.scrollIntoView({block:'nearest'});};
+    if(pgActive()){pgGo('today',-1,day).then(reveal);}else{goto(day);setRT('day');openRC(true);reveal();}return;}
   if(e.target.closest('.ev.vac')&&!e.shiftKey&&typeof vacOpen==='function'&&!(dashLv[b.dataset.d]||[]).some(dashPick)){sel=b.dataset.d;try{renderMonth();renderDay();}catch(_){}vacOpen(b.dataset.d);return;}
   if(e.shiftKey){e.preventDefault();rngClick(b.dataset.d);return;}
   sel=b.dataset.d;openNote=null;editItem=null;adding=false;
@@ -10782,7 +10789,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v382';
+const APPVER=/*ver*/'v383';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
