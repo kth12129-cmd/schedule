@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v380">
+<meta name="app-ver" content="v381">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3773,6 +3773,20 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #briefSheet .bp-h{margin:10px 2px 5px}
 #briefSheet .bp-n{padding:9px;gap:7px}
 #briefSheet .bp-actions{margin-top:8px}
+
+#briefSheet:not(.open){display:none!important;visibility:hidden;pointer-events:none}
+#briefSheet.open{display:flex;visibility:visible;pointer-events:auto}
+#catPop .clist button{min-height:32px;padding:0 7px;gap:6px;border-radius:4px;font-size:13px;border-bottom:1px solid var(--hair)}
+#catPop .clist button b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#catPop .clist i{width:11px;height:11px;border-radius:50%}
+#catPop .clist .csm{font-size:10px;padding:3px 5px;margin-left:auto;background:var(--field);border-radius:4px;white-space:nowrap}
+#catPop .clist .csm.on{background:#dcece5;color:#176044}
+#catPop .clist .cdx{margin-left:0;padding:2px 5px}
+#catPop .fhd{min-height:26px;padding:3px 7px;margin-top:5px;background:var(--field);border-radius:4px;font-size:12px;gap:5px;color:var(--ink)}
+#catPop .cfoot button{min-height:32px;font-size:12px;padding:0 7px}
+#catPop .pop-title .pclose{width:24px;height:24px;border-radius:5px}
+#catPop .clist button.cur:after{display:none}
+@media(max-width:700px){#catPop{max-height:42dvh}#catPop.big{max-height:75dvh}#catPop .grab{padding:5px 0}#catPop .pop-title{font-size:12px}}
 </style></head>
 <body>
 
@@ -10761,7 +10775,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v380';
+const APPVER=/*ver*/'v381';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
