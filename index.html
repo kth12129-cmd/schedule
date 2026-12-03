@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v334">
+<meta name="app-ver" content="v335">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -528,7 +528,7 @@ textarea.memo{flex:1;min-height:0;width:100%;resize:none;background:var(--field)
 @media (hover:none){.catmenu .cdx{opacity:.7}}
 /* 휴가·외근: 달력 칸 요약 + 선택한 날 오른쪽 창(목록/시간별) */
 .evt .dsd{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:3px;vertical-align:1px}
-.dashbox{column-span:all;max-width:760px;list-style:none;margin:12px 0 4px;padding:12px 12px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff)}
+.dashbox{column-span:all;list-style:none;margin:12px 0 4px;padding:12px 12px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff)}
 .dbh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dbh b{font-size:14.5px;font-weight:700}.dbh em{font-style:normal;font-size:12px;color:var(--ink-3)}
 .dbseg{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .dbseg button{padding:3px 11px;font-size:12px;font-weight:600;color:var(--ink-2);background:transparent;border:0;cursor:pointer}
@@ -1408,6 +1408,11 @@ html[data-layout="focus"] .cal-pane{flex:7}
 html[data-layout="focus"] .rightcol{flex:4.6}
 html[data-layout="list"] .cal-pane{display:none}
 html[data-layout="list"] .rightcol{flex:1}
+@media(min-width:821px){
+html[data-layout="list"] .rightcol .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));column-gap:14px;align-content:start;columns:auto;column-count:auto}
+html[data-layout="list"] .rightcol .list>li{break-inside:auto;min-width:0}
+html[data-layout="list"] .rightcol .list>.dashbox{grid-column:1/-1;max-width:none;margin:12px 0 4px}
+}
 html[data-layout="cal"] .rightcol{position:fixed;top:0;right:0;bottom:0;width:min(480px,94vw);z-index:70;padding:14px;background:var(--page);
   border-left:1px solid var(--line);transform:translateX(104%);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:-18px 0 50px rgba(0,0,0,.25)}
 html[data-layout="cal"] body.rc-open .rightcol,html[data-layout="cal"].x body.rc-open .rightcol{transform:none}
@@ -6815,7 +6820,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='PC 당일 화면에서 휴가·외근 상자가 한쪽 칸에 갇히지 않고 창 폭에 맞게 보여요. 목록 보기에서 "출장 4"가 두 번 나오던 중복을 없앴고, "오후 · 2~5"는 "14~17시"로 표시해요.';
+const RELNOTE='PC 당일 화면: 할 일은 창 폭에 맞춰 같은 높이의 칸으로 가지런히 놓이고, 휴가·외근 상자는 창 가로 폭 전체로 맞춰져요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -10425,7 +10430,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v334';
+const APPVER=/*ver*/'v335';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
