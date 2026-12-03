@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v371">
+<meta name="app-ver" content="v372">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3649,13 +3649,18 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #setPop.incat #setMenu{display:block;grid-column:1;margin:8px 0 0;border:0;border-right:1px solid var(--line);border-radius:0;padding-right:5px}
 #setMenu button{min-height:39px;padding:7px 5px;gap:6px;border:0;border-radius:5px}
 #setMenu button b{min-width:0;font-size:12px;font-weight:500;white-space:normal}
-#setMenu button i{font-size:14px;width:16px;text-align:center;color:var(--ink-2)}
+#setMenu button i{display:flex;align-items:center;justify-content:center;width:18px;height:18px;color:var(--ink-2)}
+#setMenu button i svg{width:18px;height:18px;display:block}
+#setMenu button[aria-pressed=true] i{color:var(--navy)}
 #setMenu button[aria-pressed=true]{background:var(--field);color:var(--navy)}
 #setMenu button[aria-pressed=true] b{font-weight:700}
 #setPop.incat .sg.cur{grid-column:2;grid-row:3;margin:8px 0 0;min-width:0}
-#setPop.incat .sg .setrow{flex-wrap:wrap;gap:5px;padding:9px 0;min-height:38px}
-#setPop.incat .sg .setrow label{font-size:12px;flex:1 1 90px}
+#setPop.incat .sg .setrow{box-sizing:border-box;flex-wrap:wrap;gap:8px;padding:10px 12px;min-height:44px}
+#setPop.incat .sg .setrow label{font-size:12px;flex:1 1 65px;min-width:0;overflow-wrap:anywhere}
 #setPop.incat .sg .setrow button,#setPop.incat .sg .setrow select{font-size:11px;max-width:100%}
+#setPop.incat .sg .setrow button,#setPop.incat .sg .setrow a{flex-shrink:0;white-space:nowrap}
+#setPop.incat .sg .setrow select{min-width:0}
+#setPop.incat .sg .setrow:has(#verTxt) #freshBtn{flex-basis:100%;justify-content:flex-end}
 #setBack[hidden]{display:none!important}
 @media(max-width:660px){#v-cal>.cal-pane{padding:3px 5px!important}#v-cal .cell .evs{gap:1px;padding:0 2px 2px}#v-cal .cell .ev{padding:1px 2px;line-height:1.2}#v-cal .cell .evt{font-size:10px;letter-spacing:-.035em}}
 </style></head>
@@ -3934,15 +3939,15 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
   </div></div>
   <div class="sg"><div class="sg-h">알림</div><div class="sg-b">
   <div class="setrow"><label>아침 알림 시각</label><button id="briefOpen">설정</button></div>
-  <div class="setrow"><label>팀원 알림 허용·거절</label><button id="ncOpen">관리</button></div>
-  <div class="setrow"><label>중요 일정 직전 알림</label><select id="impRem"><option value="0">끔</option><option value="10">10분 전</option><option value="30">30분 전</option><option value="60">1시간 전</option><option value="120">2시간 전</option></select></div>
-  <div class="setrow"><label>중요 일정은 팀원에게도</label><input type="checkbox" id="impTeam" style="width:22px;height:22px;accent-color:var(--navy)"></div>
+  <div class="setrow"><label>팀원 알림 관리</label><button id="ncOpen">관리</button></div>
+  <div class="setrow"><label>중요 일정 알림</label><select id="impRem"><option value="0">끔</option><option value="10">10분 전</option><option value="30">30분 전</option><option value="60">1시간 전</option><option value="120">2시간 전</option></select></div>
+  <div class="setrow"><label>팀원 중요 알림</label><input type="checkbox" id="impTeam" style="width:22px;height:22px;accent-color:var(--navy)"></div>
   <div class="setrow"><label>하루 전 알림</label><select id="alertH"></select></div>
   <div class="setrow"><label>알림 권한</label><button id="permBtn2">허용하기</button></div>
   <div class="setrow"><label>테스트 알림</label><button id="testBtn">보내기</button></div>
   </div></div>
   <div class="sg"><div class="sg-h">팀 · 연동</div><div class="sg-b">
-  <div class="setrow"><label>팀 업무 현황</label><button id="tmOpen2">열기</button></div>
+  
   <div class="setrow"><label>일정 공유</label><button id="shBtn">열기</button></div>
   <div class="setrow"><label>캘린더 연동</label><button id="calOpen2">열기</button></div>
   </div></div>
@@ -3960,9 +3965,9 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
   </div></div>
   <div class="sg"><div class="sg-h">앱</div><div class="sg-b">
   <div class="setrow"><label>버전</label><span id="verTxt" style="font-size:13px;color:var(--ink-2);margin-left:auto"></span>
-    <button id="freshBtn">최신으로 받기</button></div>
-  <div class="setrow"><label>PC에 설치</label><button id="instBtn">방법 보기</button></div>
-  <div class="setrow"><label>휴대폰에 설치 (안드로이드 · 아이폰)</label><button id="instPhone">안내 보기</button></div>
+    <button id="freshBtn">업데이트</button></div>
+  <div class="setrow"><label>PC 설치</label><button id="instBtn">방법 보기</button></div>
+  <div class="setrow"><label>모바일 설치</label><button id="instPhone">안내 보기</button></div>
   </div></div>
   <div class="setrow phonly"><label>업무 분석</label><button id="setAn">열기</button></div>
   <div class="note-s" id="setNote"></div>
@@ -8164,7 +8169,7 @@ $('tmBody').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)ret
 function orgIndet(){const h=$('osmAll');if(h&&h.dataset.part)h.indeterminate=true;}
 async function tmOpen(){closeFind();tmView='board';tmDay=TODAY;$('tmSheet').classList.add('open');tmRender();await loadTeam();}
 $('tmBtn').onclick=tmOpen;
-$('tmOpen2').onclick=()=>{try{$('setPop').classList.remove('open');$('popBack').classList.remove('open');}catch(e){}tmOpen();};
+
 $('tmBody').addEventListener('click',async e=>{
   const t=e.target,bt=t.closest('button');if(!bt)return;const id=bt.id,me=tmMe();
   if(bt.dataset.tmd!==undefined){const v=+bt.dataset.tmd;if(v===0)tmDay=TODAY;else{const d=fromYmd(tmDay);d.setDate(d.getDate()+v);tmDay=ymd(d);}return tmRender();}
@@ -10655,7 +10660,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v371';
+const APPVER=/*ver*/'v372';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -12372,14 +12377,14 @@ $('setBtn').onclick=openSet;
 (function(){const pop=$('setPop'),menu=$('setMenu'),back=$('setBack');if(!pop||!menu||!back)return;
   const group=(name,ids)=>{const g=document.createElement('div');g.className='sg';g.innerHTML='<div class="sg-h">'+name+'</div><div class="sg-b"></div>';ids.forEach(id=>{const row=$(id)?.closest('.setrow');if(row)g.lastElementChild.appendChild(row);});pop.insertBefore(g,$('setNote'));return g;};
   const original=[...pop.querySelectorAll(':scope>.sg')];
-  const gs=[group('일반',['catSetBtn','capAiBtn']),group('디자인',['setDs']),group('알림',['briefOpen','ncOpen','impRem','impTeam','alertH','permBtn2','testBtn']),group('팀 관리',['tmOpen2','shBtn']),group('타 캘린더 연동',['calOpen2']),group('유틸리티',['vacOpen2','miniOpen2','findOpen2']),group('계정 · 데이터',['acctBtn','exOpenBtn','expBtn','impBtn']),group('의견',['vocOpen2']),group('앱 정보',['verTxt','instBtn','instPhone'])];
+  const gs=[group('일반',['catSetBtn','capAiBtn']),group('디자인',['setDs']),group('알림',['briefOpen','ncOpen','impRem','impTeam','alertH','permBtn2','testBtn']),group('팀 관리',['shBtn']),group('타 캘린더 연동',['calOpen2']),group('유틸리티',['vacOpen2','miniOpen2','findOpen2']),group('계정 · 데이터',['acctBtn','exOpenBtn','expBtn','impBtn']),group('의견',['vocOpen2']),group('앱 정보',['verTxt','instBtn','instPhone'])];
   original.forEach(g=>{if(!g.querySelector('.setrow'))g.remove();});
   $('calOpen2').closest('.setrow').querySelector('label').textContent='타 캘린더 연동';
   const ut=gs.find(g=>g.querySelector('.sg-h').textContent.trim()==='유틸리티'),an=pop.querySelector(':scope>.setrow.phonly');
   if(ut&&an){an.classList.remove('phonly');ut.querySelector('.sg-b').appendChild(an);}
   const al=gs.find(g=>g.querySelector('.sg-h').textContent.trim()==='알림'),nt=$('setNote');if(al&&nt)al.appendChild(nt);
   const sum=g=>[...g.querySelectorAll('.setrow label')].slice(0,4).map(l=>l.textContent.trim()).join(' · ');
-  const icons=['⚙','◐','♧','♙','▦','◇','▤','▱','ⓘ'];
+  const icons=["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2\"/><circle cx=\"12\" cy=\"12\" r=\"8\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-4c-1-1 0-3 2-3h2a3 3 0 0 0 3-3c0-4-4-8-9-8Z\"/><circle cx=\"7\" cy=\"10\" r=\".7\"/><circle cx=\"11\" cy=\"7\" r=\".7\"/><circle cx=\"16\" cy=\"8\" r=\".7\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"7\" r=\"3\"/><path d=\"M2 21v-3a7 7 0 0 1 14 0v3M17 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5v2\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 3v4m10-4v4M3 10h18m-13 5h8l-2-2m2 2-2 2\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 6a5 5 0 0 0-6 6L3 17a3 3 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-4 2-2-2 2-4Z\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4H3v13h5l4 4v-4h9Z\"/><path d=\"M7 9h10m-10 4h6\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6m0-10h.01\"/></svg>"];
   menu.innerHTML=gs.map((g,i)=>`<button type="button" data-sc="${i}" aria-pressed="false"><i aria-hidden="true">${icons[i]}</i><b>${g.querySelector('.sg-h').textContent}</b></button>`).join('');
   window.setCatShow=i=>{if(i==null)i=0;menu.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));gs.forEach((g,k)=>g.classList.toggle('cur',k===i));pop.classList.toggle('incat',i!=null);back.hidden=true;try{pop.scrollTop=0;}catch(_){}};
   menu.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b)setCatShow(+b.dataset.sc);});
