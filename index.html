@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v361">
+<meta name="app-ver" content="v362">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3604,7 +3604,21 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 .dashbox .dtleg{gap:9px}
 .dashbox .dbseg button.on{background:var(--navy);color:#fff}
 @media(prefers-reduced-motion:reduce){.dashbox .dbLeaveSlide{animation:none}}
-</style><style>#v-cal .clegend #lgVac{flex:1.5 1 0;white-space:nowrap}</style></head>
+</style><style>#v-cal .clegend #lgVac{flex:1.5 1 0;white-space:nowrap}</style><style>
+.dashbox .dbsum{align-items:center;gap:5px 8px;margin:8px 0 5px;padding:4px 0 6px;flex-wrap:wrap}
+.dashbox .dbsum .dtleg{display:contents}
+.dashbox .dbsum .dtleg span{font-size:10px;white-space:nowrap;padding:0}
+.dashbox .dbsum .dtleg span::before{width:5px;height:5px;margin-right:3px}
+.dashbox .dbsum .dbCount,.dashbox .dbLeaveToggle{font-size:11px;white-space:nowrap}
+.dashbox .dbsum b{font-size:11px}
+.dbLeaveToggle{border:0;background:none;padding:3px 0;color:var(--ink-2);cursor:pointer}
+.dbLeaveToggle[aria-expanded=true] span{display:inline-block;transform:rotate(180deg)}
+.dbInlineLeave{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .25s ease,opacity .2s}
+.dbInlineLeave.open{grid-template-rows:1fr;opacity:1}
+.dbInlineLeave>div{overflow:hidden;min-height:0}
+.dbNoLeave{font-size:11px;color:var(--ink-2);padding:5px 0}
+@media(prefers-reduced-motion:reduce){.dbInlineLeave{transition:none}}
+</style></head>
 <body>
 
 <aside class="unified-sidebar" id="unifiedSidebar" aria-label="통합 일정 메뉴">
@@ -8893,7 +8907,9 @@ function dashBox(k){
   const leave=a.filter(r=>['휴가','반차','대체휴무'].includes(r.status));
   const leavePeople=[...new Map(leave.map(r=>[r.team+'|'+r.name,r])).values()];
   const count=s=>new Set((by[s]||[]).map(r=>r.team+'|'+r.name)).size;
-  const summary=`<details class="dbLeave"><summary>휴가 <b>${leavePeople.length}명</b></summary><div class="dbLeaveSlide"><div>${leavePeople.length?leavePeople.map(r=>`<span>${esc(r.name)} <small>${esc(r.team)}</small></span>`).join(''):'<small>휴가자가 없습니다.</small>'}</div></div></details><span class="dbCount">출장 <b>${count('출장')}명</b></span><span class="dbCount">외근 <b>${count('외근')}명</b></span>`;
+  const outside=new Set(a.filter(r=>['출장','외근'].includes(r.status)).map(r=>r.team+'|'+r.name)).size;
+  const summary=`<button type="button" class="dbLeaveToggle" aria-expanded="false" onclick="const p=this.closest('.dashbox')||this.parentElement.parentElement;const v=p.querySelector('.dbInlineLeave');const on=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',String(on));v.classList.toggle('open',on);v.inert=!on">휴가 <b>${leavePeople.length}명</b> <span>⌄</span></button><span class="dbCount">외근 <b>${outside}명</b></span>`;
+  const leaveRows=`<div class="dbInlineLeave" inert><div>${leavePeople.length?leavePeople.map(r=>`<div class="dbr"><span class="dbn">${nm(r)}</span><span class="dbt">${esc(r.status)}</span><span class="dbp2"></span></div>`).join(''):'<div class="dbNoLeave">휴가자 없음</div>'}</div></div>`;
   const sum=ord.filter(s=>!['휴가','반차','대체휴무','출장','외근'].includes(s)).map(s=>`<span class="dbp" style="--c:${col(s)}"><i></i>${esc(s)} <b>${new Set(by[s].map(r=>r.team+'|'+r.name)).size}</b></span>`).join('');
   const part=r=>r.part==='a'?'오전':r.part==='p'?'오후':'종일';
   let body='';
@@ -8909,7 +8925,7 @@ function dashBox(k){
       return `<div class="dbg" style="--c:${col(s)}"><div class="dbgh"><i></i>${esc(s)} <b>${new Set(rs.map(r=>r.team+'|'+r.name)).size}명</b></div>`+
         rs.map(r=>`<div class="dbr"><span class="dbn">${nm(r)}</span><span class="dbt">${part(r)}${r.tm&&!/^종일$/.test(r.tm)?' · '+esc(dashTm(r)):''}</span><span class="dbp2">${esc(r.place||'')}</span></div>`).join('')+'</div>';}).join('');
   }
-  return `<div class="dbh"><b>휴가·외근</b><em>${esc(dashTL(dashTeam))} · ${people}명</em><span class="dbseg"><button data-dv="list" class="${dashView==='list'?'on':''}">목록</button><button data-dv="time" class="${dashView==='time'?'on':''}">시간별</button></span></div><div class="dbsum">${summary}${sum}</div>${all?'<div class="dtleg">'+DASH_TEAMS.slice(1).map(t=>`<span style="${dashTB(t)};--ts:${dashSoft[t]||'#8a8f9e'}">${t}</span>`).join('')+'</div>':''}${body}`;
+  return `<div class="dbh"><b>휴가·외근</b><em>${esc(dashTL(dashTeam))} · ${people}명</em><span class="dbseg"><button data-dv="list" class="${dashView==='list'?'on':''}">목록</button><button data-dv="time" class="${dashView==='time'?'on':''}">시간별</button></span></div><div class="dbsum">${summary}${sum}${all?'<div class="dtleg">'+DASH_TEAMS.slice(1).map(t=>`<span style="${dashTB(t)};--ts:${dashSoft[t]||'#8a8f9e'}">${t}</span>`).join('')+'</div>':''}</div>${leaveRows}${body}`;
 }
 function extOn(k){
   if(!lgExt||!extEv.length)return[];
@@ -10626,7 +10642,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v361';
+const APPVER=/*ver*/'v362';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
