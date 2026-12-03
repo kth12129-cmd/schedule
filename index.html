@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v358">
+<meta name="app-ver" content="v359">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3586,6 +3586,24 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #v-cal .cstat button b{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 #v-cal .cstat button.on{background:color-mix(in srgb,var(--sc) 12%,var(--surface));box-shadow:inset 0 -2px var(--sc);color:var(--ink)}
 @media(max-width:359px){#v-cal .cstat button,#v-cal .cstat select,#v-cal .clegend .lgchip{font-size:11px}}
+</style><style>
+.dashbox .dbsum{display:flex;align-items:flex-start;gap:14px;position:relative;margin:12px 0 9px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-2)}
+.dashbox .dbCount,.dashbox .dbLeave summary{white-space:nowrap;font-size:12px;font-weight:500}
+.dashbox .dbsum b{font-size:13px;color:var(--ink);font-weight:650}
+.dashbox .dbLeave{min-width:0}
+.dashbox .dbLeave summary{cursor:pointer;list-style:none}
+.dashbox .dbLeave summary::-webkit-details-marker{display:none}
+.dashbox .dbLeave summary::after{content:'⌄';margin-left:4px;color:var(--ink-2)}
+.dashbox .dbLeave[open]{flex-basis:100%}
+.dashbox .dbLeave[open] summary::after{content:'⌃'}
+.dashbox .dbLeaveSlide{padding-top:8px;animation:dbReveal .24s ease-out}
+.dashbox .dbLeaveSlide span{display:block;padding:4px 0;color:var(--ink)}
+.dashbox .dbLeaveSlide small{color:var(--ink-2);font-size:11px}
+@keyframes dbReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.dashbox .dtleg span,.dashbox .tnm{background:transparent;font-weight:500;padding:1px 3px}
+.dashbox .dtleg{gap:9px}
+.dashbox .dbseg button.on{background:var(--navy);color:#fff}
+@media(prefers-reduced-motion:reduce){.dashbox .dbLeaveSlide{animation:none}}
 </style></head>
 <body>
 
@@ -6959,7 +6977,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
+const RELNOTE='휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8865,28 +8883,33 @@ function dashTm(r){const t=String(r.tm||'').trim();
   if(!/^\d{1,2}(:\d{2})?\s*[~\-]\s*\d{1,2}(:\d{2})?$/.test(t))return t;
   const g=dashRange(r),f=m=>Math.floor(m/60)+(m%60?':'+String(m%60).padStart(2,'0'):'');return f(g[0])+'~'+f(g[1])+'시';}
 const dashClk=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const dashSoft={'건설솔루션팀':'#52749e','프리콘팀':'#56836e','CM팀':'#a77b4c'};
 function dashBox(k){
-  const a=(dashLv[k]||[]).filter(dashPick);if(!lgVac||!a.length)return null;
+  const a=(dashLv[k]||[]).filter(dashPick);if(!lgVac)return null;
   const all=dashTeam==='전체',col=s=>DASH_COL[s]||'#d9822b',nm=r=>all?`<span class="tnm" style="${dashTB(r.team)}">${esc(r.name)}<small>${esc(r.team)}</small></span>`:esc(r.name);
   const people=new Set(a.map(r=>r.team+'|'+r.name)).size;
   const by={};a.forEach(r=>{(by[r.status]=by[r.status]||[]).push(r);});
   const ord=DASH_ORD.filter(s=>by[s]).concat(Object.keys(by).filter(s=>!DASH_ORD.includes(s)));
-  const sum=ord.map(s=>`<span class="dbp" style="--c:${col(s)}"><i></i>${esc(s)} <b>${new Set(by[s].map(r=>r.team+'|'+r.name)).size}</b></span>`).join('');
+  const leave=a.filter(r=>['휴가','반차','대체휴무'].includes(r.status));
+  const leavePeople=[...new Map(leave.map(r=>[r.team+'|'+r.name,r])).values()];
+  const count=s=>new Set((by[s]||[]).map(r=>r.team+'|'+r.name)).size;
+  const summary=`<details class="dbLeave"><summary>휴가 <b>${leavePeople.length}명</b></summary><div class="dbLeaveSlide"><div>${leavePeople.length?leavePeople.map(r=>`<span>${esc(r.name)} <small>${esc(r.team)}</small></span>`).join(''):'<small>휴가자가 없습니다.</small>'}</div></div></details><span class="dbCount">출장 <b>${count('출장')}명</b></span><span class="dbCount">외근 <b>${count('외근')}명</b></span>`;
+  const sum=ord.filter(s=>!['휴가','반차','대체휴무','출장','외근'].includes(s)).map(s=>`<span class="dbp" style="--c:${col(s)}"><i></i>${esc(s)} <b>${new Set(by[s].map(r=>r.team+'|'+r.name)).size}</b></span>`).join('');
   const part=r=>r.part==='a'?'오전':r.part==='p'?'오후':'종일';
   let body='';
   if(dashView==='time'){
-    let S=8*60,E=18*60;const rows=a.map(r=>({r,g:dashRange(r)}));
+    let S=8*60,E=18*60;const rows=a.filter(r=>!['휴가','반차','대체휴무'].includes(r.status)).map(r=>({r,g:dashRange(r)}));
     rows.forEach(x=>{S=Math.min(S,Math.floor(x.g[0]/60)*60);E=Math.max(E,Math.ceil(x.g[1]/60)*60);});
     rows.sort((x,y)=>x.g[0]-y.g[0]||x.g[1]-y.g[1]||x.r.name.localeCompare(y.r.name,'ko'));
     const W=E-S;let ticks='';for(let h=S/60;h<=E/60;h+=(W>600?2:1))ticks+=`<span style="left:${(h*60-S)/W*100}%">${String(h).padStart(2,'0')}</span>`;
     body=`<div class="dbwrap"><div class="dbnames"><span class="dbsp"></span>${rows.map(x=>`<span class="dbnm dbnr">${nm(x.r)}</span>`).join('')}</div><div class="dbscr"><div class="dbtl" style="min-width:${Math.round(W/60*46+40)}px"><div class="dbax"><div class="dbtr">${ticks}</div></div>`+rows.map(x=>{const l=(x.g[0]-S)/W*100,w=Math.max(3,(x.g[1]-x.g[0])/W*100);
-      return `<div class="dbtrow"><div class="dbtr"><i class="dbbar" style="left:${l}%;width:${w}%;--c:${all&&DASH_TS[x.r.team]?DASH_TS[x.r.team]:col(x.r.status)}" title="${esc(x.r.name+' · '+x.r.status+' '+dashClk(x.g[0])+'~'+dashClk(x.g[1]))}">${esc(x.r.status)}${x.r.place?' · '+esc(x.r.place):''}</i></div></div>`;}).join('')+'</div></div></div>';
+      return `<div class="dbtrow"><div class="dbtr"><i class="dbbar" style="left:${l}%;width:${w}%;--c:${all&&dashSoft[x.r.team]?dashSoft[x.r.team]:col(x.r.status)}" title="${esc(x.r.name+' · '+x.r.status+' '+dashClk(x.g[0])+'~'+dashClk(x.g[1]))}">${esc(x.r.status)}${x.r.place?' · '+esc(x.r.place):''}</i></div></div>`;}).join('')+'</div></div></div>';
   }else{
-    body=ord.map(s=>{const rs=by[s].slice().sort((x,y)=>x.name.localeCompare(y.name,'ko'));
+    body=ord.filter(s=>!['휴가','반차','대체휴무'].includes(s)).map(s=>{const rs=by[s].slice().sort((x,y)=>x.name.localeCompare(y.name,'ko'));
       return `<div class="dbg" style="--c:${col(s)}"><div class="dbgh"><i></i>${esc(s)} <b>${new Set(rs.map(r=>r.team+'|'+r.name)).size}명</b></div>`+
         rs.map(r=>`<div class="dbr"><span class="dbn">${nm(r)}</span><span class="dbt">${part(r)}${r.tm&&!/^종일$/.test(r.tm)?' · '+esc(dashTm(r)):''}</span><span class="dbp2">${esc(r.place||'')}</span></div>`).join('')+'</div>';}).join('');
   }
-  return `<div class="dbh"><b>휴가·외근</b><em>${esc(dashTL(dashTeam))} · ${people}명</em><span class="dbseg"><button data-dv="list" class="${dashView==='list'?'on':''}">목록</button><button data-dv="time" class="${dashView==='time'?'on':''}">시간별</button></span></div>${dashView==='time'?`<div class="dbsum">${sum}</div>`:''}${all?'<div class="dtleg">'+DASH_TEAMS.slice(1).map(t=>`<span style="${dashTB(t)}">${t}</span>`).join('')+'</div>':''}${body}`;
+  return `<div class="dbh"><b>휴가·외근</b><em>${esc(dashTL(dashTeam))} · ${people}명</em><span class="dbseg"><button data-dv="list" class="${dashView==='list'?'on':''}">목록</button><button data-dv="time" class="${dashView==='time'?'on':''}">시간별</button></span></div><div class="dbsum">${summary}${sum}</div>${all?'<div class="dtleg">'+DASH_TEAMS.slice(1).map(t=>`<span style="${dashTB(t)};--ts:${dashSoft[t]||'#8a8f9e'}">${t}</span>`).join('')+'</div>':''}${body}`;
 }
 function extOn(k){
   if(!lgExt||!extEv.length)return[];
@@ -10603,7 +10626,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v358';
+const APPVER=/*ver*/'v359';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
