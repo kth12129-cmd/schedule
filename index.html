@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v332">
+<meta name="app-ver" content="v333">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6815,7 +6815,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='PC 화면 비율을 이전으로 되돌렸어요. PC에서는 알림 허용 없이 접속 중인 창에 알림창이 바로 떠요(휴대폰만 허용 여부를 정해요).';
+const RELNOTE='휴가·외근 시간별 표에서 오후 "2~5"처럼 적은 시간을 새벽 2시로 읽던 문제를 고쳤어요. 이제 14:00~17:00으로 표시돼요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8705,7 +8705,9 @@ var dashView=(()=>{try{return localStorage.getItem('dash-view')==='time'?'time':
 function dashRange(r){
   /* '13~17', '10~5', '9:30~12' 같은 시간 → 분 단위 [시작,끝]; 없으면 종일/오전/오후 기본값 */
   const m=String(r.tm||'').match(/(\d{1,2})(?::(\d{2}))?\s*[~\-]\s*(\d{1,2})(?::(\d{2}))?/);
-  if(m){let a=+m[1]*60+(+m[2]||0),b=+m[3]*60+(+m[4]||0);if(b<=a&&b<12*60)b+=12*60;if(b>a&&a<24*60&&b<=24*60)return[a,b];}
+  if(m){let a=+m[1]*60+(+m[2]||0),b=+m[3]*60+(+m[4]||0);
+    if(a<12*60&&b<=12*60&&(r.part==='p'||(a>=60&&a<8*60))){a+=12*60;b+=12*60;}  /* 오후 일정 '2~5' = 14~17시 (업무시간에 새벽은 없음) */
+    if(b<=a&&b<12*60)b+=12*60;if(b>a&&a<24*60&&b<=24*60)return[a,b];}
   return r.part==='a'?[8*60,12*60]:r.part==='p'?[13*60,18*60]:[8*60+30,18*60];
 }
 const dashClk=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
@@ -10420,7 +10422,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v332';
+const APPVER=/*ver*/'v333';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
