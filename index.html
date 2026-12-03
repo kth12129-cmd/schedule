@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v347">
+<meta name="app-ver" content="v348">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3533,6 +3533,26 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 .kwflash{--stc:4,26,114;animation:stPulse 1.4s ease-in-out infinite!important;opacity:1!important;outline:1px solid var(--navy);outline-offset:-1px;border-radius:4px}
 .kwday{--stc:4,26,114;animation:stNum 1.4s ease-in-out infinite!important;outline:1px solid var(--navy)}
 @media(prefers-reduced-motion:reduce){.kwflash,.kwday{animation:none!important;outline:2px solid var(--navy)}}
+</style><style>
+#v-year.on{padding:0 0 16px;box-sizing:border-box}
+#yearWrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px;margin:0 auto;padding:12px 8px 18px;max-width:1100px;align-items:start}
+#yearWrap .ymon,#yearWrap .ymon.cur{min-width:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;transition:none}
+#yearWrap .ymon h4{font-size:17px;font-weight:650;letter-spacing:-.035em;line-height:1.2;margin:0 0 9px 2px;color:var(--ink)}
+#yearWrap .ymon h4::after{display:none}
+#yearWrap .ymon.cur h4{color:var(--navy)}
+#yearWrap .ywd,#yearWrap .ygrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
+#yearWrap .ywd{margin-bottom:4px}
+#yearWrap .ywd i{font-size:9px;letter-spacing:0;color:var(--ink-2);line-height:1.3}
+#yearWrap .yd{height:auto;aspect-ratio:1;min-width:0;font-size:clamp(10px,2.8vw,13px);font-weight:450;font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1;border-radius:50%;color:var(--ink)}
+#yearWrap .yd.o{visibility:hidden}
+#yearWrap .yd.hol,#yearWrap .ywd i:first-child{color:var(--red)}
+#yearWrap .yd.sat,#yearWrap .ywd i:last-child{color:var(--ink-2)}
+#yearWrap .yd.hit{font-weight:650}
+#yearWrap .yd.hit::after{width:3px;height:3px;left:50%;right:auto;bottom:0;transform:translateX(-50%);border-radius:50%;background:var(--navy)}
+#yearWrap .yd.tod{background:var(--navy);color:var(--surface);box-shadow:none;font-weight:700}
+@media(max-width:359px){#yearWrap{gap:16px 5px;padding-inline:3px}#yearWrap .yd{font-size:9.5px}}
+@media(min-width:520px){#yearWrap{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px;padding:18px 14px}#yearWrap .yd{font-size:13px;max-height:30px}#yearWrap .ymon h4{font-size:20px}}
+@media(min-width:900px){#yearWrap{gap:30px 36px;padding:24px}#yearWrap .yd{font-size:14px;max-height:34px}#yearWrap .ywd i{font-size:11px}}
 </style></head>
 <body>
 
@@ -6900,7 +6920,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요.';
+const RELNOTE='연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -10522,7 +10542,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v347';
+const APPVER=/*ver*/'v348';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
