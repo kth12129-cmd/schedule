@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v348">
+<meta name="app-ver" content="v349">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6920,7 +6920,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요.';
+const RELNOTE='연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8794,11 +8794,11 @@ const DASH_ORD=['휴가','반차','외근','출장','교육','대체휴무','건
 /* 달력 칸: 사람마다 한 줄이 아니라 '휴가 2 · 외근 1' 처럼 종류별 인원수 한 줄 */
 function dashSum(k){
   const a=lgVac?(dashLv[k]||[]).filter(dashPick):[];if(!a.length)return null;
-  const m={};a.forEach(r=>{(m[r.status]=m[r.status]||new Set()).add(r.team+'|'+r.name);});
-  const ord=DASH_ORD.filter(s=>m[s]).concat(Object.keys(m).filter(s=>!DASH_ORD.includes(s)));
-  const seg=ord.map(s=>({s,n:m[s].size})),col=s=>DASH_COL[s]||'#d9822b';
-  return{t:seg.map(x=>x.s+' '+x.n).join(' · '),c:col(seg[0].s),oth:true,x:'vac',
-    h:seg.map(x=>`<i class="dsd" style="background:${col(x.s)}"></i>${esc(x.s)} ${x.n}`).join(' '),
+  const byT=dashTeam==='전체',key=r=>byT?r.team:r.status,m={};a.forEach(r=>{(m[key(r)]=m[key(r)]||new Set()).add(r.team+'|'+r.name);});
+  const ord=byT?DASH_TEAMS.slice(1).filter(s=>m[s]).concat(Object.keys(m).filter(s=>!DASH_TS[s])):DASH_ORD.filter(s=>m[s]).concat(Object.keys(m).filter(s=>!DASH_ORD.includes(s)));
+  const seg=ord.map(s=>({s:byT?s.replace('건설솔루션팀','솔루션').replace('프리콘팀','프리콘').replace('CM팀','CM'):s,n:m[s].size,k:s})),col=x=>byT?(DASH_TS[x]||'#8a8f9e'):(DASH_COL[x]||'#d9822b');
+  return{t:seg.map(x=>x.s+' '+x.n).join(' · '),c:col(seg[0].k),oth:true,x:'vac',
+    h:seg.map(x=>`<i class="dsd" style="background:${col(x.k)}"></i>${esc(x.s)} ${x.n}`).join(' '),
     d:seg.map(x=>x.s+' '+x.n+'명').join(' · ')};
 }
 function vacOn(k,mode){
@@ -10542,7 +10542,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v348';
+const APPVER=/*ver*/'v349';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
