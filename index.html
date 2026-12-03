@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v336">
+<meta name="app-ver" content="v337">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3455,6 +3455,34 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #welcome .wlc-ol li{counter-increment:n;display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line,#e5e7eb);font-size:14px;line-height:1.5}
 #welcome .wlc-ol li:before{content:counter(n);flex:0 0 22px;height:22px;border-radius:50%;background:var(--navy,#26346e);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
 #welcome .wlc-ok{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:rgba(47,125,107,.12);font-size:14px}
+.rgb{cursor:pointer;border-bottom:1px dashed var(--mute,#8a8f98)}
+#rgBack{position:fixed;inset:0;z-index:95;background:rgba(10,14,25,.42);display:none;align-items:center;justify-content:center}
+#rgBack.on{display:flex}
+#rgBox{width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--surface,#fff);color:var(--ink,#111);border:1px solid var(--line,#ddd);border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.35);padding:14px 14px 12px;font-size:14px}
+#rgBox h4{margin:0 0 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+#rgBox h4 button{border:0;background:none;font-size:16px;color:inherit;cursor:pointer;padding:4px 8px}
+#rgBox .rgin{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+#rgBox .rgin label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--mute,#6b7280)}
+#rgBox .rgin input{font:inherit;font-size:14px;color:var(--ink,#111);background:var(--field,#f4f5f7);border:1px solid var(--fieldline,#ddd);border-radius:8px;padding:7px 8px;min-width:0}
+#rgBox .rgnav{display:flex;align-items:center;justify-content:space-between;margin:2px 0 6px}
+#rgBox .rgnav b{font-size:14px}
+#rgBox .rgnav button{width:34px;height:30px;border:1px solid var(--line,#ddd);background:none;border-radius:8px;font-size:16px;color:inherit;cursor:pointer}
+#rgGrid{display:grid;grid-template-columns:repeat(7,1fr);touch-action:none;user-select:none;-webkit-user-select:none}
+#rgGrid .wd{text-align:center;font-size:11px;padding:4px 0;color:var(--mute,#6b7280)}
+#rgGrid .wd:first-child,#rgGrid .dd.su{color:#d33}#rgGrid .wd:nth-child(7),#rgGrid .dd.sa{color:#2563eb}
+#rgGrid .dd{height:38px;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;position:relative}
+#rgGrid .dd i{position:absolute;inset:3px 0;z-index:0}
+#rgGrid .dd span{position:relative;z-index:1;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+#rgGrid .dd.om{opacity:.38}
+#rgGrid .dd.in i{background:rgba(37,99,235,.16)}
+#rgGrid .dd.s i{border-radius:16px 0 0 16px}#rgGrid .dd.e i{border-radius:0 16px 16px 0}#rgGrid .dd.s.e i{border-radius:16px}
+#rgGrid .dd.s span,#rgGrid .dd.e span{background:var(--navy,#1f2a6b);color:#fff;font-weight:650}
+#rgGrid .dd.td span{outline:1px solid var(--ink,#111);outline-offset:-1px}
+#rgSum{margin:8px 2px 10px;font-size:13px;min-height:18px}
+#rgBox .rgbt{display:flex;gap:8px}
+#rgBox .rgbt button{flex:1;height:38px;border-radius:9px;border:1px solid var(--line,#ddd);background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+#rgBox .rgbt button.pr{background:var(--navy,#1f2a6b);border-color:var(--navy,#1f2a6b);color:#fff}
+@media(max-width:560px){#rgBack{align-items:flex-end}#rgBox{width:100%;border-radius:16px 16px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -3659,6 +3687,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
   <div class="pop-title">보기 대상</div>
   <div class="catmenu" id="viewMenu"></div>
 </div>
+<div id="rgBack"><div id="rgBox" role="dialog" aria-label="기간 변경"></div></div>
 <div class="sheet" id="catSheet">
   <div class="sheet-bar"><h2>분류 설정</h2><button data-close="catSheet">완료</button></div>
   <div class="sheet-body"><div class="card" style="margin-top:12px">
@@ -6820,7 +6849,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='일정 직전 알림을 간략하게 바꿨어요. 알림 제목은 일정 이름, 본문은 "09:00 · 30분 후" 한 줄로 나가요(앱 이름은 넣지 않아요).';
+const RELNOTE='일정의 날짜(범위)를 누르면 달력이 열려요. 아이폰 사진처럼 끌어서 시작~끝을 고르거나 날짜를 직접 입력해 기간을 바꿀 수 있어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -6883,7 +6912,7 @@ function renderDay(){try{memoMaterialize();}catch(_){}setTimeout(()=>{try{pickPa
     h+=`<li class="item${i.hid?' hid':''}${i.done?' done':''}${i.todo&&!i.done?' todo':''}${i.pri?' pri':''}${isOpen?' open':''}" data-id="${i.id}"
       ${editItem===i.id?'':`draggable="true" data-drag="${i.id}"`}>
       <button class="dck${i.done?' on':(i.pm?' pm':'')}" data-act="done2" data-tip="${i.done?'누르면 미룬 일로 변경':(i.pm?'누르면 처음 상태로':'누르면 완료')}" aria-label="${i.done?'완료':(i.pm?'미룬 일':'미완료')}"><svg viewBox="0 0 24 24"><path d="${i.pm&&!i.done?'M6 12h12M13 7l5 5-5 5':'M5 12.5l4.5 4.5L19 7'}"/></svg></button>
-      <div class="body"><div class="meta"><span class="no">${n}</span><span class="mdate">${i.wk&&i.endDate?`<b class="wkl">${wkLabel(i)}</b> ${md(i.date)}~${md(i.endDate)}`:md(i.date)+(i.endDate?'~'+md(i.endDate):'')}</span>
+      <div class="body"><div class="meta"><span class="no">${n}</span><span class="mdate rgb" data-act="range" data-tip="날짜·기간 변경">${i.wk&&i.endDate?`<b class="wkl">${wkLabel(i)}</b> ${md(i.date)}~${md(i.endDate)}`:md(i.date)+(i.endDate?'~'+md(i.endDate):'')}</span>
         ${i.time?`<span class="mtime">${i.time}${i.endTime?'~'+i.endTime:''}</span>`:''}${i.done?'<span class="mdone">완료</span>':((i.date<TODAY||i.pm)?`<button class="mpm${i.pm?' on':''}" data-act="pm" data-tip="${i.pm?'미룬 일 해제':'사정이 있어 미룬 일로 표시'}">${i.pm?'미룬 일':'미룸'}</button>`:'')}${i.pri?`<button class="mtag pri rmt" data-act="pri2" data-tip="알림 설정 변경">중요${i.time&&remVal(i)?' · '+(remVal(i)>=60?remVal(i)/60+'시간':remVal(i)+'분')+' 전'+(i.tn?' · 팀':''):''}</button>`:''}
         ${catsOf(i).map(c=>`<button class="cattag" data-act="cat" data-tip="분류 변경" style="--c:${cCol(c)}">${esc(c.name)}</button>`).join('')}</div>
         ${editItem===i.id
@@ -9288,6 +9317,7 @@ $('list').onclick=e=>{
   else if(a==='cat'){openCatMenu(it.id,false);return;}
   else if(a==='pri'){if(it.pri){it.pri=false;delete it.rem;delete it.tn;delete it.tu;delete it.rep;delete it.vib;touch(it);toastMsg('중요 표시를 해제했습니다');}else{remOpen(it.id);return;}}
   else if(a==='pm'){it.pm=it.pm?0:1;if(it.pm)it.miss=0;touch(it);toastMsg(it.pm?'미룬 일로 표시했습니다':'미룬 일 표시를 해제했습니다');}
+  else if(a==='range'){rgOpen(it.id);return;}
   else if(a==='pri2'){remOpen(it.id);return;}
   else if(a==='rem'){const seq=[undefined,10,30,60,0],k=seq.indexOf(it.rem),nx=seq[(k+1)%seq.length];
     if(nx===undefined)delete it.rem;else it.rem=nx;
@@ -10430,7 +10460,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v336';
+const APPVER=/*ver*/'v337';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -12383,6 +12413,67 @@ $('v-cal').addEventListener('wheel',onWheel,{passive:false});
 $('v-year').addEventListener('wheel',onWheel,{passive:false});
 
 paintCatBtn();paintPri();
+/* ── 기간 변경: 달력에서 끌어서 범위 선택(아이폰 사진처럼) · 날짜 직접 입력 ── */
+const RG={id:null,a:'',b:'',m:null,anchor:null,moved:false,wait:false,down:false};
+const rgWD=['일','월','화','수','목','금','토'];
+function rgOpen(id){const it=store.items.find(x=>x.id===id);if(!it)return;
+  RG.id=id;RG.a=it.date;RG.b=it.endDate&&it.endDate>it.date?it.endDate:it.date;RG.wait=false;
+  const d=fromYmd(RG.a);RG.m=new Date(d.getFullYear(),d.getMonth(),1);rgPaint();$('rgBack').classList.add('on');}
+function rgClose(){$('rgBack').classList.remove('on');RG.id=null;}
+function rgTxt(k){const d=fromYmd(k);return (d.getMonth()+1)+'/'+d.getDate()+'('+rgWD[d.getDay()]+')';}
+function rgPaint(){
+  const it=store.items.find(x=>x.id===RG.id);if(!it){rgClose();return;}
+  const y=RG.m.getFullYear(),m=RG.m.getMonth(),first=new Date(y,m,1),start=new Date(y,m,1-first.getDay());
+  let g=rgWD.map(w=>`<div class="wd">${w}</div>`).join('');
+  for(let n=0;n<42;n++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+n),k=ymd(d);
+    if(n>=35&&d.getMonth()!==m)break;
+    const cl=['dd'];if(d.getMonth()!==m)cl.push('om');if(d.getDay()===0)cl.push('su');if(d.getDay()===6)cl.push('sa');
+    if(k>=RG.a&&k<=RG.b)cl.push('in');if(k===RG.a)cl.push('s');if(k===RG.b)cl.push('e');if(k===TODAY)cl.push('td');
+    g+=`<div class="${cl.join(' ')}" data-d="${k}"><i></i><span>${d.getDate()}</span></div>`;}
+  const days=Math.round((fromYmd(RG.b)-fromYmd(RG.a))/864e5)+1;
+  $('rgBox').innerHTML=`<h4><span>기간 변경</span><button type="button" id="rgX" aria-label="닫기">✕</button></h4>
+    <div class="rgin"><label>시작<input type="date" id="rgA" value="${RG.a}"></label><label>끝<input type="date" id="rgB" value="${RG.b}"></label></div>
+    <div class="rgnav"><button type="button" id="rgP" aria-label="이전 달">‹</button><b>${y}년 ${m+1}월</b><button type="button" id="rgN" aria-label="다음 달">›</button></div>
+    <div id="rgGrid">${g}</div>
+    <div id="rgSum">${RG.wait?'끝나는 날을 눌러 주세요':`${rgTxt(RG.a)}${RG.b>RG.a?' ~ '+rgTxt(RG.b)+' · '+days+'일':' · 하루'}`}</div>
+    <div class="rgbt"><button type="button" id="rgOne">하루로</button><button type="button" id="rgCancel">취소</button><button type="button" class="pr" id="rgOk">적용</button></div>`;
+}
+function rgSet(a,b){if(!a||!b)return;if(a>b){const t=a;a=b;b=t;}RG.a=a;RG.b=b;}
+function rgDay(ev){const el=document.elementFromPoint(ev.clientX,ev.clientY);const c=el&&el.closest&&el.closest('#rgGrid .dd');return c?c.dataset.d:null;}
+$('rgBack').addEventListener('pointerdown',e=>{
+  const c=e.target.closest('#rgGrid .dd');if(!c)return;
+  RG.down=true;RG.moved=false;RG.anchor=RG.wait?RG.a:c.dataset.d;RG.tapD=c.dataset.d;
+  if(!RG.wait){rgSet(c.dataset.d,c.dataset.d);rgPaint();}
+  try{$('rgGrid').setPointerCapture&&0;}catch(_){}});
+$('rgBack').addEventListener('pointermove',e=>{
+  if(!RG.down)return;const k=rgDay(e);if(!k||k===RG.last)return;RG.last=k;
+  if(k!==RG.tapD||RG.moved){RG.moved=true;RG.wait=false;rgSet(RG.anchor,k);rgPaint();}});
+const rgUp=e=>{
+  if(!RG.down)return;RG.down=false;RG.last=null;
+  if(!RG.moved){const k=RG.tapD;
+    if(RG.wait){rgSet(RG.a,k);RG.wait=false;}else{rgSet(k,k);RG.wait=true;}
+    rgPaint();}};
+$('rgBack').addEventListener('pointerup',rgUp);$('rgBack').addEventListener('pointercancel',()=>{RG.down=false;});
+$('rgBack').addEventListener('click',e=>{
+  const t=e.target;
+  if(t===$('rgBack')||t.closest('#rgX')||t.closest('#rgCancel')){rgClose();return;}
+  if(t.closest('#rgP')){RG.m=new Date(RG.m.getFullYear(),RG.m.getMonth()-1,1);rgPaint();return;}
+  if(t.closest('#rgN')){RG.m=new Date(RG.m.getFullYear(),RG.m.getMonth()+1,1);rgPaint();return;}
+  if(t.closest('#rgOne')){rgSet(RG.a,RG.a);RG.wait=false;rgPaint();return;}
+  if(t.closest('#rgOk')){
+    const it=store.items.find(x=>x.id===RG.id);if(!it){rgClose();return;}
+    it.date=RG.a;it.endDate=RG.b>RG.a?RG.b:null;
+    if(!it.endDate)it.wk=0;else if(it.wk&&!(fromYmd(it.date).getDay()===1&&fromYmd(it.endDate).getDay()===5))it.wk=0;
+    touch(it);save();sel=it.date;const d=fromYmd(sel);
+    if(d.getMonth()!==view.getMonth()||d.getFullYear()!==view.getFullYear())view=new Date(d.getFullYear(),d.getMonth(),1);
+    rgClose();renderMonth();renderDay();renderBanner();
+    toastMsg(it.endDate?'기간을 '+rgTxt(it.date)+' ~ '+rgTxt(it.endDate)+'로 바꿨어요':rgTxt(it.date)+' 하루로 바꿨어요');}});
+$('rgBack').addEventListener('change',e=>{
+  if(e.target.id==='rgA'||e.target.id==='rgB'){
+    let a=$('rgA').value,b=$('rgB').value;if(!a||!b)return;
+    if(e.target.id==='rgA'&&a>b)b=a;if(e.target.id==='rgB'&&b<a)a=b;
+    RG.a=a;RG.b=b;RG.wait=false;const d=fromYmd(a);RG.m=new Date(d.getFullYear(),d.getMonth(),1);rgPaint();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('rgBack').classList.contains('on'))rgClose();});
 renderMonth();renderDay();renderBanner();notify();
 setInterval(notify,60000);
 
