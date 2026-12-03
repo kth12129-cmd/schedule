@@ -7,9 +7,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="TY-Scheduler">
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
+<script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v314">
+<meta name="app-ver" content="v324">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3314,6 +3315,35 @@ html.noauth:has(#authSheet.open) .logintop{display:none}
 .og-ghost{position:fixed;z-index:9999;pointer-events:none;padding:5px 10px;border-radius:8px;background:var(--ink);color:var(--page);font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
 body.pdrag-on{user-select:none;-webkit-user-select:none}
 
+.nc-card{padding:6px 12px;margin-top:6px}.nc-h{font-size:12px;font-weight:700;color:var(--ink-2);margin:10px 0 4px}.nc-r{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--hair);font-size:14px}.nc-r:first-of-type{border-top:0}.nc-r span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nc-r em{font-style:normal;font-size:12px;color:var(--ink-3)}.nc-r button{flex:none;font-size:13px;font-weight:700;padding:6px 12px;border-radius:8px;background:var(--navy);color:#fff}.nc-r button.alt{background:var(--field);color:var(--ink)}.nc-e{font-size:13px;color:var(--ink-3);padding:8px 0}
+.nt-back{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.42);align-items:center;justify-content:center;padding:24px}.nt-back.on{display:flex}
+.nt-box{width:min(290px,100%);background:var(--surface);color:var(--ink);border-radius:16px;overflow:hidden;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.nt-t{font-size:16px;font-weight:700;padding:20px 18px 6px;line-height:1.4;word-break:keep-all}.nt-b{font-size:13px;color:var(--ink-2);padding:0 18px 18px;line-height:1.5;word-break:keep-all;white-space:pre-line}
+.nt-btns{display:flex;border-top:1px solid var(--line)}.nt-btns button{flex:1;padding:13px 6px;font-size:16px;color:var(--navy)}.nt-btns button+button{border-left:1px solid var(--line);font-weight:700}.nt-p{font-size:13px;color:var(--ink-2);line-height:1.6;margin:12px 4px 0;word-break:keep-all}
+#pgBar{display:none}
+html[data-pager] #pgBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;height:calc(54px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--surface);border-top:1px solid var(--line)}
+#pgBar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--ink-3);min-width:0}
+#pgBar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#pgBar button.on{color:var(--navy)}
+html[data-pager] body{padding-bottom:calc(54px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+html[data-pager][data-pg="memo"] .composer,html[data-pager][data-pg="team"] .composer{display:none}
+html[data-pager] .composer .hint{display:none}
+html[data-pager].pg-kb #pgBar{display:none}
+html[data-pager].pg-kb body{padding-bottom:0}
+html[data-pager] .rightcol[data-rt="day"] .rt-tabs,html[data-pager] .rightcol[data-rt="memo"] .rt-tabs{display:none}
+html[data-pager] .rightcol[data-rt="day"] .rc-grab,html[data-pager] .rightcol[data-rt="memo"] .rc-grab{display:none}
+html[data-pager][data-layout="list"] .rightcol{min-height:calc(100dvh - var(--pgTop,130px) - 54px - env(safe-area-inset-bottom,0px) - 10px)}
+html[data-pager][data-layout="list"] .rightcol{display:flex;flex-direction:column}
+html[data-pager] .rightcol[data-rt="memo"] .botrow{display:flex;flex:1;min-height:0}
+html[data-pager] .rightcol[data-rt="memo"] .memo-pane{flex:1;display:flex;flex-direction:column;min-height:0}
+html[data-pager] .rightcol[data-rt="memo"] .memo-pane .memo{flex:1;min-height:200px}
+html[data-pager] .rightcol[data-rt="day"] .list-pane{flex:1;min-height:0}
+html[data-pager] #dayCnt{text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+html[data-pager] #tsSheet .sheet-body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+body:has(.sheet.open:not(#tsSheet)) #pgBar{display:none}
+@keyframes pgInL{from{opacity:.2;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes pgInR{from{opacity:.2;transform:translateX(-28px)}to{opacity:1;transform:none}}
+html.pg-l #v-cal{animation:pgInL .22s ease}html.pg-r #v-cal{animation:pgInR .22s ease}
 .shx-b{position:fixed;inset:0;z-index:99996;background:rgba(0,0,0,.38);opacity:0;transition:opacity .2s}
 .shx-s{position:fixed;left:0;right:0;bottom:0;z-index:99997;margin:0 auto;max-width:520px;padding:6px 12px calc(12px + env(safe-area-inset-bottom,0px));background:var(--page,#f2f2f7);color:var(--ink,#111);border-radius:16px 16px 0 0;transform:translateY(105%);transition:transform .22s ease}
 #shx.on .shx-b{opacity:1}#shx.on .shx-s{transform:none}
@@ -3446,6 +3476,7 @@ body.pdrag-on{user-select:none;-webkit-user-select:none}
   <div class="hint" id="hint">앞에 ! 를 붙이면 중요 일정으로 표시됩니다</div>
 </div>
 
+<nav id="pgBar" aria-label="화면 이동"><button type="button" data-pg="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg><span>오늘</span></button><button type="button" data-pg="memo"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z"/><path d="M9 11h7M9 15h5"/></svg><span>메모</span></button><button type="button" data-pg="cal"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>달력</span></button><button type="button" data-pg="team"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="10" r="2.3"/><path d="M16.5 14.3c2.2.2 3.6 1.6 4 4"/></svg><span>팀</span></button></nav>
 <div class="wkpop" id="wkPop" role="dialog" aria-label="주 단위 일정">
   <div class="wk-h"><b>주 단위 일정</b><span>날짜를 못 정했을 때, 주(월~금)로 지정합니다</span></div>
   <div class="wk-nav"><button id="wkPrev" aria-label="이전 주들">‹</button><div class="wk-grid" id="wkGrid"></div><button id="wkNext" aria-label="다음 주들">›</button></div>
@@ -3493,6 +3524,7 @@ body.pdrag-on{user-select:none;-webkit-user-select:none}
 <div class="sheet" id="dsSheet">
   <div class="sheet-bar"><h2>디자인</h2><button data-close="dsSheet">완료</button></div>
   <div class="sheet-body">
+    <div class="ds-h">휴대폰 화면</div><div class="ds-opts" id="dsPg"></div>
     <div class="ds-h">화면 구성</div>
     <div class="ds-opts" id="dsLay"></div>
     <div class="ds-now" id="dsNow"></div>
@@ -3591,6 +3623,11 @@ body.pdrag-on{user-select:none;-webkit-user-select:none}
     <p id="pushMsg" style="font-size:12.5px;color:var(--ink-2);margin:10px 4px;line-height:1.6;word-break:keep-all"></p>
   </div>
 </div>
+<div class="sheet" id="ncSheet">
+  <div class="sheet-bar"><h2>팀원 알림</h2><button data-close="ncSheet">닫기</button></div>
+  <div class="sheet-body"><p class="nc-p">내 일정 알림을 팀원에게 보내려면 그 팀원이 허용해야 해요. 요청이 오면 앱을 열 때 허용창이 자동으로 떠요.</p><div id="ncBox"></div></div>
+</div>
+<div id="ntAsk" class="nt-back"><div class="nt-box" role="alertdialog" aria-modal="true"><div class="nt-t" id="ntT"></div><div class="nt-b" id="ntB"></div><div class="nt-btns"><button id="ntNo"></button><button id="ntYes"></button></div></div></div>
 <!-- 설정 팝오버 -->
 <div class="pop" id="setPop">
   <div class="pop-title">동기화 · 알림</div>
@@ -3603,7 +3640,8 @@ body.pdrag-on{user-select:none;-webkit-user-select:none}
   <div class="setrow"><label>휴가·외근 표시 팀</label><button id="dashTeamBtn">CM팀</button></div>
   </div></div>
   <div class="sg"><div class="sg-h">알림</div><div class="sg-b">
-  <div class="setrow"><label>아침 알림</label><button id="briefOpen">설정</button></div>
+  <div class="setrow"><label>아침 알림 시각</label><button id="briefOpen">설정</button></div>
+  <div class="setrow"><label>팀원 알림 허용·거절</label><button id="ncOpen">관리</button></div>
   <div class="setrow"><label>중요 일정 직전 알림</label><select id="impRem"><option value="0">끔</option><option value="10">10분 전</option><option value="30">30분 전</option><option value="60">1시간 전</option><option value="120">2시간 전</option></select></div>
   <div class="setrow"><label>중요 일정은 팀원에게도</label><input type="checkbox" id="impTeam" style="width:22px;height:22px;accent-color:var(--navy)"></div>
   <div class="setrow"><label>하루 전 알림</label><select id="alertH"></select></div>
@@ -3624,6 +3662,7 @@ body.pdrag-on{user-select:none;-webkit-user-select:none}
   <div class="setrow"><label>백업 불러오기</label><button id="impBtn">파일 선택</button></div>
   </div></div>
   <div class="sg"><div class="sg-h">앱</div><div class="sg-b">
+  <div class="setrow"><label>화면 상태</label><span id="diagTxt" style="font-size:12px;color:var(--ink-2);margin-left:auto;text-align:right;line-height:1.5;word-break:break-all"></span><button id="pgFix">새 화면 켜기</button></div>
   <div class="setrow"><label>버전</label><span id="verTxt" style="font-size:13px;color:var(--ink-2);margin-left:auto"></span>
     <button id="freshBtn">최신으로 받기</button></div>
   <div class="setrow"><label>PC에 설치</label><button id="instBtn">방법 보기</button></div>
@@ -6175,7 +6214,10 @@ let otherItems=[],myShares=[],inShares=[];
 const viewOff=new Set((()=>{try{return JSON.parse(localStorage.getItem('sh-off')||'[]');}catch(e){return [];}})());
 const ownerName=o=>o.owner_name||o.owner_label||'';
 let viewWho=(()=>{try{if(!localStorage.getItem('vw191')){localStorage.setItem('vw191','1');localStorage.setItem('viewWho','me');return 'me';}return localStorage.getItem('viewWho')||'me';}catch(e){return 'me';}})();
-const showOwner=o=>lgTeam?true:viewWho==='me'?false:viewWho==='all'?!viewOff.has(o.owner):o.owner===viewWho;
+function canPick(){try{const me=session&&session.user.id,r=((tmMembers||[]).find(x=>x.user_id===me)||{}).role;return r==='leader'||r==='owner';}catch(_){return false;}}
+function tsGrpSafe(){try{return TS2.groups||[];}catch(_){return [];}}
+function grpOwn(id){try{return new Set(((TS2.gmem||{})[id]||[]).map(x=>x.user_id));}catch(_){return new Set();}}
+const showOwner=o=>lgTeam?true:viewWho==='me'?false:viewWho==='all'?!viewOff.has(o.owner):/^g:/.test(viewWho)?grpOwn(viewWho.slice(2)).has(o.owner):canPick()?o.owner===viewWho:!viewOff.has(o.owner);
 const othersFor=day=>otherItems.filter(o=>showOwner(o)&&(o.date===day||(o.endDate&&o.date<=day&&day<=o.endDate)))
   .sort((a,b)=>((a.time||'99:99')<(b.time||'99:99')?-1:1));
 const hasAny=day=>othersFor(day).length>0||(typeof extOn==='function'&&extOn(day).length>0)||(typeof dashOn==='function'&&dashOn(day).length>0)||ordItems(day).length>0||deadlinesOn(day).length>0||(allMode()&&viewWho==='me'&&!!(store.memos[day]||'').trim());
@@ -6473,7 +6515,7 @@ $('remDlg').onclick=e=>{
     const all=rmMem().map(x=>x.user_id);
     if(remSt.to==='team'&&(remSt.tu.length||!all.length)){it.tn=1;if(remSt.tu.length&&remSt.tu.length<all.length)it.tu=remSt.tu.slice();else delete it.tu;if(!isShared(it))it.share=1;}
     else{delete it.tn;delete it.tu;}
-    touch(it);toastMsg(it.time&&remSt.min?(it.tn?(it.tu?'나와 팀원 '+it.tu.length+'명에게 ':'나와 팀원에게 '):'')+rmLblTxt(remSt.min)+'에 알립니다'+(it.rep?' ('+it.rep+'분마다)':''):'중요 표시했습니다');}}
+    if(it.tn)ncAutoReq();touch(it);toastMsg(it.time&&remSt.min?(it.tn?(it.tu?'나와 팀원 '+it.tu.length+'명에게 ':'나와 팀원에게 '):'')+rmLblTxt(remSt.min)+'에 알립니다'+(it.rep?' ('+it.rep+'분마다)':''):'중요 표시했습니다');}}
   $('remDlg').classList.remove('on');try{redrawAll();}catch(_){try{renderDay();renderMonth();}catch(__){}}};
 (function(){const mv=n=>{try{goto(addDays(sel,n));}catch(_){}};
   const p=document.getElementById('memoPrev'),n=document.getElementById('memoNext'),d=document.getElementById('memoDate');
@@ -6683,7 +6725,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='일정 공개 대상을 고르는 목록에서도 내 팀과 이름이 같은 그룹은 숨겨 CM팀이 한 번만 보이게 했어요.';
+const RELNOTE='새 버전이 올라오면 앱이 열릴 때 스스로 최신으로 받아요. 더 이상 "최신으로 받기"를 누르지 않아도 돼요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -6884,10 +6926,7 @@ function briefHTML(d){
   let head;
   if(!todos.length&&!dls.length)head='<div class="bf-clear"><b>오늘은 예정된 일정이 없어요</b><span>여유로운 하루 보내세요.</span></div>';
   else if(!q.length)head='<div class="bf-clear"><b>오늘 할 일을 모두 끝냈어요</b><span>수고하셨어요.</span></div>';
-  else head=`<div class="bf-focus"><div class="bf-fl">지금 가장 먼저 · ${when(top)}${ago?' · '+ago:''}</div>
-    <div class="bf-ft">${e(top.title)}</div>
-    <div class="bf-fs">${tag(top)}${top.cat?`<span><i style="background:${top.color}"></i>${e(top.cat)}</span>`:''}</div>
-    ${top.id?`<button class="bf-fb" data-bf-toggle="${e(top.id)}">완료로 표시</button>`:''}</div>`;
+  else head='';
   const row=(t,n)=>`<${t.id?'button':'div'} class="bf-item${t.done?' done':''}" ${t.id?`data-bf-toggle="${e(t.id)}"`:''}>
       ${t.done?'<span class="bf-ck">✓</span>':`<span class="bf-no${t.dl?' r':''}">${n}</span>`}
       <span class="bf-b"><span class="bf-t">${e(t.title)}${tag(t)}</span>
@@ -7341,6 +7380,7 @@ async function loadTeam(){
     team=t.data;
     teamItems=(si.data||[]).filter(r=>r.owner_id!==tmMe()&&shVis((r.data||{}).to,'team')).map(r=>({owner:r.owner_id,item_id:r.item_id,...r.data}));
     handLog=h.data||[];
+    try{ncAfterTeam();}catch(_){}
     if(!tmChan){const kick=()=>{clearTimeout(tmT);tmT=setTimeout(loadTeam,700);};
       tmChan=SB.channel('team-'+tmMe()).on('postgres_changes',{event:'*',schema:'public',table:'shared_items'},kick)
         .on('postgres_changes',{event:'*',schema:'public',table:'team_members'},kick)
@@ -8364,6 +8404,7 @@ const LAYS=[
 function curSkinKey(){try{return localStorage.getItem('skin')||HTMLEL.getAttribute('data-theme')||'light';}catch(e){return 'light';}}
 function paintDs(){
   const lc=$('dsLay'),tc=$('dsTheme');if(!lc||!tc)return;
+  const pg=$('dsPg');if(pg){const on=pgOn();pg.innerHTML=`<button class="ds-chip${on?' on':''}" data-pgm="1">4면 화면 (오늘·메모·달력·팀)</button><button class="ds-chip${on?'':' on'}" data-pgm="0">예전 화면</button>`;}
   lc.innerHTML=LAYS.map(l=>`<button class="ds-chip${layout===l.k?' on':''}" data-lay="${l.k}" title="${l.d}">${l.n}</button>`).join('');
   const ck=curSkinKey();
   tc.innerHTML=SKINS.map(x=>`<button class="ds-chip${ck===x.key?' on':''}" data-skin="${x.key}" data-full="${x.name}" title="${x.name}"><span class="ds-sw"><i style="background:${x.sw[0]}"></i><i style="background:${x.sw[3]}"></i></span><span class="ds-t">${x.name}</span></button>`).join('');
@@ -8392,6 +8433,7 @@ function applyLook(key){
   paintDs();try{renderMonth();renderDay();}catch(e){}
 }
 $('themeSel').onchange=()=>{if($('themeSel').value)applyLook($('themeSel').value);};
+$('dsPg').onclick=e=>{const b=e.target.closest('[data-pgm]');if(!b)return;try{localStorage.setItem('ty-pager',b.dataset.pgm);}catch(_){}pgPaint();paintDs();if(b.dataset.pgm==='1'){if(pgActive())pgGo('today');}else{HTMLEL.classList.remove('pg-kb');}toastMsg(b.dataset.pgm==='1'?'4면 화면으로 바꿨어요':'예전 화면으로 바꿨어요');};
 $('dsLay').onclick=e=>{const b=e.target.closest('[data-lay]');if(b)setLayout(b.dataset.lay);};
 $('dsTheme').onclick=e=>{const b=e.target.closest('[data-skin]');if(b){applyLook(b.dataset.skin);const x=SKINS.find(z=>z.key===b.dataset.skin);if(x)toastMsg('색상: '+x.name);}};
 $('dsFont').onclick=e=>{const b=e.target.closest('[data-font]');if(b)applyFont(b.dataset.font);};
@@ -8774,12 +8816,122 @@ setInterval(()=>{if(!document.hidden)extRefreshAll(false);},30*60e3);
 
 $('moBtn').onclick=()=>{if(tab==='cal'&&(view.getFullYear()!==today.getFullYear()||view.getMonth()!==today.getMonth())){homeCal();return;}if(tab==='cal'){yearView=view.getFullYear();setTab('year');}else if(tab==='decade')setTab('year');else setTab('cal');};
 function homeCal(){view=new Date(today.getFullYear(),today.getMonth(),1);calStart=null;sel=TODAY;renderMonth();goto(TODAY);}
+/* 휴대폰 4면: 오늘 · 메모 · 달력 · 팀 (밀어서 넘김 + 아래 탭) */
+const PGS=['today','memo','cal','team'];let pgNow='cal',pgBusy=false;
+function pgPhone(){try{if(matchMedia('(max-width:820px)').matches)return true;return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600;}catch(_){return false;}}
+function pgOn(){try{return localStorage.getItem('ty-pager')!=='0';}catch(_){return true;}}
+function pgActive(){return pgPhone()&&pgOn();}
+function pgTop(){try{const r=$('rc');if(!r||!pgActive())return;const t=r.getBoundingClientRect().top+scrollY;if(t>40)HTMLEL.style.setProperty('--pgTop',Math.round(t)+'px');}catch(_){}}
+function pgPaint(){HTMLEL.toggleAttribute('data-pager',pgActive());pgTop();HTMLEL.setAttribute('data-pg',pgNow);
+  document.querySelectorAll('#pgBar [data-pg]').forEach(b=>b.classList.toggle('on',b.dataset.pg===pgNow));}
+async function pgGo(k,dir){
+  if(!pgActive()||!PGS.includes(k)||pgBusy)return;
+  if(k==='team'&&!session){toastMsg('로그인하면 팀 일정을 볼 수 있어요');return;}
+  pgBusy=true;const prev=pgNow;
+  try{
+    if(k!=='team'&&$('tsSheet').classList.contains('open'))$('tsSheet').classList.remove('open');
+    if(k==='today'||k==='memo'){setLayout('list');try{goto(TODAY);}catch(_){}setRT(k==='today'?'day':'memo');}
+    else if(k==='cal'){setLayout('cal');openRC(false);if(prev!=='cal')homeCal();}
+    else{await tsOpen();if(!$('tsSheet').classList.contains('open')){pgBusy=false;return;}}
+    pgNow=k;pgPaint();
+    if(dir){HTMLEL.classList.remove('pg-l','pg-r');void HTMLEL.offsetWidth;HTMLEL.classList.add(dir>0?'pg-l':'pg-r');setTimeout(()=>HTMLEL.classList.remove('pg-l','pg-r'),260);}
+  }catch(e){}
+  pgBusy=false;}
+document.getElementById('pgBar').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.dataset.pg===pgNow)return;
+  pgGo(b.dataset.pg,PGS.indexOf(b.dataset.pg)>PGS.indexOf(pgNow)?1:-1);});
+(function(){let t=null;
+  document.addEventListener('touchstart',e=>{t=null;if(!pgActive()||e.touches.length!==1)return;
+    if(document.querySelector('.sheet.open:not(#tsSheet),#welcome.on,#shx.on'))return;
+    const el=e.target,x=e.touches[0].clientX,y=e.touches[0].clientY;if(!el||!el.closest)return;
+    if(el.closest('input,textarea,select,[contenteditable],.tlwrap,.tsscr,.tsgb,.tst,.mgw,.an2y,.wkpop,.xd-card'))return;
+    const edge=x<28||x>innerWidth-28;if(el.closest('#grid')&&!edge)return;
+    t={x,y,edge,li:!!el.closest('li.item')};},{passive:true});
+  document.addEventListener('touchend',e=>{if(!t)return;const o=t;t=null;
+    const dx=e.changedTouches[0].clientX-o.x,dy=e.changedTouches[0].clientY-o.y;
+    if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.5)return;
+    if(dx>0&&o.li&&!o.edge)return;
+    const n=PGS.indexOf(pgNow)+(dx<0?1:-1);if(n<0||n>=PGS.length)return;
+    window._pgSw=true;setTimeout(()=>{window._pgSw=false;},50);pgGo(PGS[n],dx<0?1:-1);},{passive:true,capture:true});})();
+document.addEventListener('focusin',e=>{if(pgActive()&&e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))HTMLEL.classList.add('pg-kb');});
+document.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))HTMLEL.classList.remove('pg-kb');},120);});
+new MutationObserver(()=>{if(pgNow==='team'&&!pgBusy&&pgActive()&&!$('tsSheet').classList.contains('open'))pgGo('today',-1);}).observe($('tsSheet'),{attributes:true,attributeFilter:['class']});
+$('dayCnt').addEventListener('click',()=>{if(pgActive())setRT('status');});
+addEventListener('resize',()=>{const was=HTMLEL.hasAttribute('data-pager');pgPaint();if(!was&&pgActive())pgGo('today');});
+
+/* ── 팀원 알림 동의: 내가 보내는 알림(일정 직전 알림)을 팀원이 받으려면 그 팀원이 승인해야 함 (notify_consent: requester=보내는 사람, target=받는 사람) ── */
+let ncRows=[];
+async function ncLoad(){
+  const box=$('ncBox');if(!box)return;
+  if(backend!=='sb'||!SB||!session||!team||!(tmMembers||[]).length){box.innerHTML='';return;}
+  try{const r=await SB.from('notify_consent').select('*');ncRows=r.data||[];}catch(_){ncRows=[];}
+  const me=tmMe(),nm=id=>((tmMembers.find(x=>x.user_id===id)||{}).name)||'팀원';
+  const inc=ncRows.filter(x=>x.target===me&&x.status==='pending');
+  const mine=ncRows.filter(x=>x.target===me&&x.status==='approved');
+  const others=tmMembers.filter(m=>m.user_id!==me);
+  const st=id=>{const x=ncRows.find(y=>y.requester===me&&y.target===id);return x?x.status:'';};
+  box.innerHTML=`<div class="bp-h">팀원 알림</div><div class="card nc-card">
+    ${inc.length?`<div class="nc-h">받기 요청</div>${inc.map(x=>`<div class="nc-r"><span>${esc(nm(x.requester))}님이 일정 알림을 보내려 해요</span><button data-nc="ok" data-id="${x.requester}">승인</button><button data-nc="no" data-id="${x.requester}" class="alt">거절</button></div>`).join('')}`:''}
+    ${mine.length?`<div class="nc-h">내가 받기로 한 사람</div>${mine.map(x=>`<div class="nc-r"><span>${esc(nm(x.requester))}</span><button data-nc="del" data-id="${x.requester}" data-from="1" class="alt">끊기</button></div>`).join('')}`:''}
+    <div class="nc-h">내 일정 알림을 보낼 팀원</div>
+    ${others.length?others.map(m=>{const t=st(m.user_id);return `<div class="nc-r"><span>${esc(tmName(m))}</span>${t==='approved'?'<em>승인됨</em><button data-nc="del" data-id="'+m.user_id+'" class="alt">취소</button>':t==='pending'?'<em>대기 중</em><button data-nc="del" data-id="'+m.user_id+'" class="alt">요청 취소</button>':t==='declined'?'<em>거절됨</em><button data-nc="req" data-id="'+m.user_id+'">다시 요청</button>':'<button data-nc="req" data-id="'+m.user_id+'">요청</button>'}</div>`;}).join(''):'<div class="nc-e">팀에 다른 팀원이 없어요</div>'}
+    </div>`;}
+document.addEventListener('click',async e=>{
+  const b=e.target&&e.target.closest?e.target.closest('[data-nc]'):null;if(!b||!SB||!session)return;
+  const me=tmMe(),id=b.dataset.id,k=b.dataset.nc;let r;
+  try{
+    if(k==='req'){await SB.from('notify_consent').delete().eq('requester',me).eq('target',id);r=await SB.from('notify_consent').insert({requester:me,target:id,status:'pending'});}
+    else if(k==='ok'||k==='no')r=await SB.from('notify_consent').update({status:k==='ok'?'approved':'declined',decided_at:new Date().toISOString()}).eq('requester',id).eq('target',me);
+    else if(k==='del')r=b.dataset.from?await SB.from('notify_consent').delete().eq('requester',id).eq('target',me):await SB.from('notify_consent').delete().eq('requester',me).eq('target',id);
+    if(r&&r.error){toastMsg('처리하지 못했어요');return;}
+    toastMsg(k==='req'?'요청을 보냈어요':k==='ok'?'승인했어요':k==='no'?'거절했어요':'취소했어요');
+  }catch(_){toastMsg('처리하지 못했어요');}
+  ncLoad();});
+
+/* ── 알림 허용창(일반 앱처럼): 처음 한 번 · 팀원 요청이 올 때 자동으로 뜸 ── */
+const NT={q:[],on:false};
+function ntAsk(o){return new Promise(res=>{NT.q.push({o,res});ntNext();});}
+function ntNext(){
+  if(NT.on||!NT.q.length)return;
+  if(document.querySelector('#welcome.on,.modal.on'))return setTimeout(ntNext,2500);
+  const {o,res}=NT.q.shift();NT.on=true;
+  $('ntT').textContent=o.t;$('ntB').textContent=o.b;$('ntNo').textContent=o.no||'허용 안 함';$('ntYes').textContent=o.yes||'허용';
+  const bk=$('ntAsk');bk.classList.add('on');
+  const done=v=>{bk.classList.remove('on');NT.on=false;$('ntNo').onclick=$('ntYes').onclick=null;res(v);setTimeout(ntNext,300);};
+  $('ntNo').onclick=()=>done(false);$('ntYes').onclick=()=>done(true);}
+const ntSeen=()=>{try{return localStorage.getItem('ty-nt-ask');}catch(_){return 'x';}};
+async function ntFirst(){
+  if(!session||backend!=='sb'||!SB||!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window))return;
+  if(Notification.permission!=='default'||ntSeen())return;
+  const ok=await ntAsk({t:'TY-Scheduler에서 알림을 보내려고 합니다',b:'오늘 일정, 일정 시작 직전, 팀원 알림을 보내 드려요.\n시각과 대상은 설정에서 바꿀 수 있어요.',no:'허용 안 함',yes:'허용'});
+  try{localStorage.setItem('ty-nt-ask',ok?'yes':'no');}catch(_){}
+  if(ok){try{await pushEnable(true);toastMsg('알림을 허용했어요');}catch(e){toastMsg(e.message||'알림을 연결하지 못했어요');}try{renderBP();}catch(_){}}}
+async function ncIncoming(){
+  if(!session||backend!=='sb'||!SB||!team)return;
+  let rows=[];try{const r=await SB.from('notify_consent').select('*').eq('target',tmMe()).eq('status','pending');rows=r.data||[];}catch(_){return;}
+  for(const x of rows){
+    const nm=((tmMembers.find(m=>m.user_id===x.requester)||{}).name)||'팀원';
+    const ok=await ntAsk({t:nm+'님이 알림을 보내려고 합니다',b:'일정 시작 직전에 이 기기로 알림이 와요.\n설정 → 팀원 알림 허용·거절에서 언제든 바꿀 수 있어요.',no:'허용 안 함',yes:'허용'});
+    try{await SB.from('notify_consent').update({status:ok?'approved':'declined',decided_at:new Date().toISOString()}).eq('requester',x.requester).eq('target',tmMe());}catch(_){}}
+  if($('ncSheet')&&$('ncSheet').classList.contains('open'))ncLoad();}
+/* 내가 팀원에게 알림을 켜면 아직 요청하지 않은 팀원에게 자동으로 허용 요청을 보냄 */
+async function ncAutoReq(){
+  if(!session||backend!=='sb'||!SB||!team||!(tmMembers||[]).length)return;
+  try{const me=tmMe();const r=await SB.from('notify_consent').select('requester,target').eq('requester',me);const have=new Set((r.data||[]).map(x=>x.target));
+    const add=tmMembers.filter(m=>m.user_id!==me&&!have.has(m.user_id)).map(m=>({requester:me,target:m.user_id,status:'pending'}));
+    if(add.length){const w=await SB.from('notify_consent').insert(add);if(!w.error)toastMsg('팀원 '+add.length+'명에게 알림 허용을 요청했어요');}}catch(_){}}
+function ncAfterTeam(){ncIncoming();if((store.settings||{}).impTeam||(store.items||[]).some(i=>i.tn))ncAutoReq();setTimeout(ntFirst,2500);}
+$('ncOpen').onclick=()=>{try{$('setPop').classList.remove('open');$('popBack').classList.remove('open');}catch(_){}ncLoad();$('ncSheet').classList.add('open');};
+try{new MutationObserver(()=>{if($('ncSheet').classList.contains('open'))ncLoad();}).observe($('ncSheet'),{attributes:true,attributeFilter:['class']});}catch(_){}
+pgPaint();
+if(pgActive()){try{pgNow='today';setLayout('list');setRT('day');pgPaint();}catch(_){}
+  const fix=()=>{if(pgActive()&&pgNow==='today'&&(HTMLEL.getAttribute('data-layout')!=='list'||$('rc').dataset.rt!=='day')){try{setLayout('list');setRT('day');}catch(_){}}};
+  [400,1200,2500].forEach(t=>setTimeout(fix,t));}
 function goHome(){
   try{document.querySelectorAll('.sheet.open').forEach(x=>x.classList.remove('open'));
     document.querySelectorAll('.modal.open,.pop.open,.menu.open,.ov.open,.show-menu').forEach(x=>x.classList.remove('open'));
     const w=$('welcome');if(w&&w.classList.contains('on'))w.classList.remove('on');}catch(_){}
   try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();}catch(_){}
-  try{if(tab!=='cal')setTab('cal');homeCal();}catch(_){}
+  try{if(pgActive()){pgGo('today',-1);}else{if(tab!=='cal')setTab('cal');homeCal();}}catch(_){}
   try{scrollTo(0,0);}catch(_){}}
 (function(){const b=document.querySelector('.brandbar .brandin');if(!b)return;
   b.addEventListener('click',e=>{if(e.target.closest('button'))return;goHome();});
@@ -8975,7 +9127,7 @@ $('list').onclick=e=>{
     if(nx===undefined)delete it.rem;else it.rem=nx;
     if(!it.time&&nx!==0)toastMsg('시간이 있는 일정에서만 알림이 갑니다');
     else toastMsg(nx===0?'이 일정 알림 끔':nx===undefined?'기본 규칙을 따릅니다':remTxt(nx)+' 알림');touch(it);}
-  else if(a==='tn'){it.tn=it.tn?0:1;if(it.tn&&!isShared(it)){it.share=1;}toastMsg(it.tn?'팀원에게도 알립니다(팀에 공개됨)':'팀원 알림 끔');touch(it);}
+  else if(a==='tn'){it.tn=it.tn?0:1;if(it.tn&&!isShared(it)){it.share=1;}toastMsg(it.tn?'팀원에게도 알립니다(팀에 공개됨)':'팀원 알림 끔');touch(it);if(it.tn)ncAutoReq();}
   else if(a==='miss'){it.miss=it.miss?0:1;touch(it);toastMsg(it.miss?'못 끝낸 일로 표시했습니다':'못 끝낸 일에서 뺐습니다');}
   else if(a==='todo'){it.todo=it.todo?0:1;touch(it);toastMsg(it.todo?'해야 할 일에 담았습니다':'해야 할 일에서 뺐습니다');}
   else if(a==='share'){
@@ -9149,7 +9301,7 @@ $('addStage').onclick=()=>{store.stages.push({id:'s'+Date.now().toString(36),nam
 
 let sx=0,sy=0;
 document.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
-$('grid').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+$('grid').addEventListener('touchend',e=>{if(window._pgSw)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
   if(Math.abs(dx)>60&&Math.abs(dy)<45){scrollToMonth(new Date(view.getFullYear(),view.getMonth()+(dx<0?1:-1),1));}},{passive:true});
 
 /* ── 기기 간 동기화 ── */
@@ -9345,11 +9497,12 @@ function paintView(){
   const row=(v,label,sub,dot)=>`<button data-v="${v}" class="${viewWho===v?'on':''}"><i style="background:${dot}"></i>${esc(label)}<em class="csm">${sub||''}</em><span class="ck">${viewWho===v?'✓':''}</span></button>`;
   $('viewMenu').innerHTML=row('me','나만 보기','','var(--ink-3)')
     +`<button data-mine="1" class="mine"><span class="cb${showMine?' c':''}">${showMine?'✓':''}</span>내 일정 보기<em class="csm">${showMine?'':'숨김'}</em></button>`
-    +row('all','팀 전체 보기','','var(--navy)')
-    +(ow.length?'<div class="kbd">팀원별로 보기 · 접속 여부</div>':'<div class="kbd">팀원 정보가 아직 없습니다.</div>')
-    +ow.map(o=>row(o.id,o.name+(o.title?' '+o.title:''),onlineSet.has(o.id)?'접속 중':'',onlineSet.has(o.id)?'#2f9e63':'var(--line)')).join('');
+    +'<div class="kbd">팀 선택</div>'
+    +row('all',(team&&team.name?team.name+' 전체':'팀 전체')+' 보기','','var(--navy)')
+    +tsGrpSafe().filter(g=>!(team&&team.name===g.name)).map(g=>row('g:'+g.id,g.name+' 보기','','var(--navy)')).join('')
+    +(canPick()?((ow.length?'<div class="kbd">팀원별로 보기 · 팀장 전용</div>':'')+ow.map(o=>row(o.id,o.name+(o.title?' '+o.title:''),onlineSet.has(o.id)?'접속 중':'',onlineSet.has(o.id)?'#2f9e63':'var(--line)')).join('')):'');
   const b=$('viewBtn');b.classList.toggle('act',viewWho!=='me'||!showMine);
-  b.dataset.tip=viewWho==='me'?'내 일정만 표시 중 · 눌러서 팀 일정 보기':viewWho==='all'?'팀 전체 일정 표시 중':'선택한 팀원 일정 표시 중';
+  b.dataset.tip=viewWho==='me'?'내 일정만 표시 중 · 눌러서 팀 일정 보기':viewWho==='all'?'팀 전체 일정 표시 중':/^g:/.test(viewWho)?'선택한 팀 일정 표시 중':'선택한 팀원 일정 표시 중';
 }
 function paintPriHide(){const b=$('priHide');if(!b)return;b.classList.toggle('act',hidePri);b.setAttribute('aria-pressed',hidePri);b.textContent=hidePri?'중요 보이기':'중요 숨기기';}
 $('priHide').onclick=()=>{hidePri=!hidePri;try{localStorage.setItem('hidePri',hidePri?'1':'0');}catch(_){}paintPriHide();redrawAll();try{renderBanner();}catch(_){}toastMsg(hidePri?'중요 일정을 숨겼어요':'중요 일정을 다시 표시합니다');};
@@ -9375,9 +9528,10 @@ $('viewBtn').onclick=()=>{closeFind();paintView();$('viewPop').classList.add('op
 $('viewMenu').onclick=e=>{const mb=e.target.closest('[data-mine]');
   if(mb){showMine=!showMine;try{localStorage.setItem('showMine',showMine?'1':'0');}catch(_){}paintView();try{paintLegend();}catch(_){}redrawAll();toastMsg(showMine?'내 일정을 표시합니다':'내 일정을 숨깁니다');return;}
   const b=e.target.closest('[data-v]');if(!b)return;
+  if(!/^(me|all|g:)/.test(b.dataset.v)&&!canPick()){toastMsg('팀원 개별 보기는 팀장만 할 수 있어요');return;}
   viewWho=b.dataset.v;try{localStorage.setItem('viewWho',viewWho);}catch(_){}
   paintView();try{paintLegend();}catch(_){}closeFind();redrawAll();
-  toastMsg(viewWho==='me'?'내 일정만 표시합니다':viewWho==='all'?'팀 전체 일정을 함께 표시합니다':'선택한 팀원의 일정을 함께 표시합니다');};
+  toastMsg(viewWho==='me'?'내 일정만 표시합니다':viewWho==='all'?'팀 전체 일정을 함께 표시합니다':/^g:/.test(viewWho)?'선택한 팀의 일정을 함께 표시합니다':'선택한 팀원의 일정을 함께 표시합니다');};
 paintView();
 $('shBtn').onclick=()=>{closeFind();renderShare();loadShares();$('shSheet').classList.add('open');};
 
@@ -10110,7 +10264,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v314';
+const APPVER=/*ver*/'v324';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -10130,7 +10284,13 @@ async function checkUpdate(){
     if(!r.ok)return;
     const t=await r.text();
     const m=t.match(/APPVER=\/\*ver\*\/'(v\d+)'/);
-    if(m&&m[1]!==APPVER)showUpd(m[1]);
+    if(m&&m[1]!==APPVER){
+      /* 자동 업데이트: 새 버전이 보이면 한 번 스스로 새로 받음. 그래도 안 바뀌면(이미 시도) 안내 막대를 보여 줌 */
+      let tried=null;try{tried=sessionStorage.getItem('upd-auto');}catch(_){}
+      if(tried!==m[1]){try{sessionStorage.setItem('upd-auto',m[1]);}catch(_){}
+        try{if('caches'in window)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));}catch(_){}
+        setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'_'+Date.now()),300);return;}
+      showUpd(m[1]);}
   }catch(e){}
 }
 setTimeout(checkUpdate,2500);
@@ -10221,6 +10381,7 @@ async function onAuth(){
     setSync('on','동기화됨 · '+(session.user.email||''));
     try{vocNotice();}catch(_){}
     try{if(pushHere()&&'Notification'in window&&Notification.permission==='granted')pushEnable(false).catch(()=>{});}catch(_){}
+    try{setTimeout(ntFirst,3500);}catch(_){}
     try{setTimeout(welcomeMaybe,1500);}catch(_){}
     dirty=true;doPush();
     loadShares();startShareWatch();loadTeam();
@@ -11950,7 +12111,7 @@ async function stopRep(k){try{if(typeof SB!=='undefined'&&SB&&session){await SB.
 (function(){const m=location.search.match(/[?&]stop=([^&]+)/);if(m){const k=decodeURIComponent(m[1]);setTimeout(()=>{stopRep(k);try{history.replaceState(null,'',location.pathname);}catch(e){}},1800);}})();
 if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.url&&/[?&]stop=/.test(d.url)){const m=d.url.match(/[?&]stop=([^&]+)/);stopRep(decodeURIComponent(m[1]));}else if(d.url&&/voc=1/.test(d.url))vocOpen();else if(d.brief&&(!d.url||/brief=1/.test(d.url)))openBrief();});}
 $('impRem').onchange=()=>{store.settings.impRem=+$('impRem').value;store.settingsMt=NOW();save();};
-$('impTeam').onchange=()=>{store.settings.impTeam=$('impTeam').checked;store.settingsMt=NOW();save();};
+$('impTeam').onchange=()=>{store.settings.impTeam=$('impTeam').checked;store.settingsMt=NOW();save();if($('impTeam').checked)ncAutoReq();};
 $('alertH').onchange=()=>{store.settings.alertH=+$('alertH').value;store.settingsMt=NOW();save();};
 $('permBtn2').onclick=async()=>{
   if(!('Notification'in window)){toastMsg('이 화면에서는 알림을 지원하지 않아요');return;}
@@ -12062,6 +12223,22 @@ setTimeout(()=>{try{
       const a=p.cats.includes(cur)?p.cats.slice():[...new Set([cur,...p.cats])];if(a.length>1){i.cats=a;i.cat=a[0];touch(i);n++;}}});
   save();if(n){renderDay();renderMonth();}
 }catch(_){}},1500);
+</script>
+<script>
+(function(){
+  function diag(){var el=document.getElementById('diagTxt');if(!el)return;
+    var on=document.documentElement.hasAttribute('data-pager'),v='';try{v=localStorage.getItem('ty-pager');}catch(_){}
+    var act='?';try{act=typeof pgActive==='function'?pgActive():'함수없음';}catch(e){act='오류';}
+    var er=(window.__errs||[]).slice(0,2).join(' | ');
+    el.textContent=(on?'새 화면 켜짐':'새 화면 꺼짐')+' · 폭 '+innerWidth+' · 설정값 '+(v===null?'기본':v)+' · 가능 '+act+(er?'\n오류: '+er:'');}
+  setTimeout(diag,2500);
+  try{new MutationObserver(diag).observe(document.getElementById('setPop'),{attributes:true,attributeFilter:['class']});}catch(_){}
+  var b=document.getElementById('pgFix');if(b)b.onclick=function(){try{localStorage.setItem('ty-pager','1');}catch(_){}
+    try{if('caches'in window)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}catch(_){}
+    setTimeout(function(){location.replace(location.pathname+'?v='+Date.now());},250);};
+  /* 새 화면이 켜져야 하는데 꺼져 있으면 스스로 다시 켬 */
+  setTimeout(function(){try{if(pgActive()&&!document.documentElement.hasAttribute('data-pager'))pgPaint();}catch(_){}},3000);
+})();
 </script>
 </body>
 </html>
