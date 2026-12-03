@@ -3861,7 +3861,33 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #tmBody .om-ed{margin:0 0 5px;padding:6px;gap:5px}
 #tmBody .omh{min-height:32px;height:auto!important;padding:4px;grid-template-columns:22px minmax(0,1fr) auto!important;font-size:11px}
 #tmBody .om .tmb{font-size:10px;padding:1px 4px}
-</style></head>
+</style><style id="team-compact-ui">
+#ts .tsgb{gap:5px;margin:2px 0 8px}
+#ts .tsgb button{height:32px;padding:0 10px;border-radius:8px;font-size:12px}
+#ts .tstabs{margin-bottom:8px;border-radius:9px}
+#ts .tstabs button{height:36px}
+#ts .tsmeetrow{padding:0;text-align:right}
+#ts .tsmeetrow button{min-height:30px;height:30px;padding:0 10px;border-radius:8px;font-size:12px}
+#ts .tsctl{margin:0 0 8px;gap:7px}
+#ts .tsnav{height:36px;border-radius:9px;grid-template-columns:32px minmax(0,1fr) 32px 48px}
+#ts .tsov button{height:32px;border-radius:8px}
+#ts #tsDay{margin-top:4px;padding:10px 12px;border-radius:12px}
+#ts #tsDay .tsd3h{margin:0 0 4px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+#ts #tsDay .tsp{padding:9px 0}
+#ts #tsDay .tsph{grid-template-columns:8px minmax(0,1fr) auto;gap:7px;font-size:13px}
+#ts #tsDay .tspr{grid-template-columns:minmax(48px,auto) minmax(0,1fr);gap:8px;padding:4px 0 2px 15px;line-height:1.5}
+#ts #tsDay .tspr span:first-child{font-variant-numeric:tabular-nums;max-width:100px}
+#ts #tsDay .tspr span:last-child{overflow-wrap:anywhere;word-break:keep-all}
+#ts #tsDay .tsp.own{background:color-mix(in srgb,var(--indigo) 7%,var(--surface));border-radius:8px;padding:9px 7px;margin:4px -7px;border-bottom:0}
+#ts #tsDay .tsp.me{border-top:1px solid var(--line);border-bottom:0}
+@media(max-width:700px){
+#ts .tsov{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);overflow:visible;padding:0}
+#ts .tsov button{width:100%;padding:0 5px}
+#ts .tsmeetrow{margin-bottom:5px}
+#ts .tsctl{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
+</head>
 <body>
 
 <aside class="unified-sidebar" id="unifiedSidebar" aria-label="통합 일정 메뉴">
@@ -10626,7 +10652,7 @@ function tsDay(k,lite){
   if(TS2.ovMe&&!lite){const my=tsMineAll(k),ov=[];
     tl.filter(x=>x.time&&!x.mine).forEach(t=>{const a=toMin(t.time),b=t.end&&toMin(t.end)>a?toMin(t.end):a+60;
       my.filter(i=>i.time).forEach(i=>{const c=toMin(i.time),d=i.endTime&&toMin(i.endTime)>c?toMin(i.endTime):c+60;if(a<d&&c<b)ov.push(`${t.time} ${esc(t.who)} ${esc(t.title)} ↔ 내 ${i.time} ${esc(i.title)}`);});});
-    if(my.length)h+=`<div class="tsp"><div class="tsph"><i style="background:${ownerCol(tsMeId())}"></i><b>내 일정</b><em>${my.length}건</em></div>${my.slice().sort((p,q)=>(p.time||'99:99')<(q.time||'99:99')?-1:1).map(x=>`<div class="tspr${x.done?' dn':''}"><span>${x.time?x.time+(x.endTime?'~'+x.endTime:''):'종일'}</span><span>${esc(x.title)}</span></div>`).join('')}</div>`;
+    if(my.length)h+=`<div class="tsp own"><div class="tsph"><i style="background:${ownerCol(tsMeId())}"></i><b>내 일정</b><em>${my.length}건</em></div>${my.slice().sort((p,q)=>(p.time||'99:99')<(q.time||'99:99')?-1:1).map(x=>`<div class="tspr${x.done?' dn':''}"><span>${x.time?x.time+(x.endTime?'~'+x.endTime:''):'종일'}</span><span>${esc(x.title)}</span></div>`).join('')}</div>`;
     h+=`<div class="tsp me"><div class="tsph"><i style="background:#6b7280"></i><b>내 일정과 비교</b><em>내 일정 ${my.length}건</em></div>${ov.length?ov.slice(0,4).map(x=>`<div class="tspr"><span>겹침</span><span>${x}</span></div>`).join(''):`<div class="tspr"><span>확인</span><span>${my.length?'시간이 겹치는 팀 일정이 없습니다.':'이 날 내 일정이 없습니다.'}</span></div>`}</div>`;}
   return h;}
 const tsLink=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'?g='+encodeURIComponent(c);
