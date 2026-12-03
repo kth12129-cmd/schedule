@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v394">
+<meta name="app-ver" content="v395">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -1208,6 +1208,12 @@ header{background:color-mix(in srgb,var(--page) 90%,transparent)}
 }
 /* 회의 화면 */
 #tmMeet{background:#000}
+#tmMeet .mt-common{grid-column:1/-1;background:#0a0b0e;border:1px solid #3f72ff;border-radius:6px;padding:14px 16px}
+#tmMeet .mt-common h3{margin:0 0 8px;font-weight:600;font-size:16px;color:#fff}#tmMeet .mt-common h3 em{font-style:normal;font-size:12px;color:#8a8f9c;margin-left:6px}
+#tmMeet .mt-in{width:100%;box-sizing:border-box;margin-top:10px;padding:10px 12px;border-radius:8px;border:1px solid #2b2e37;background:#14161b;color:#fff;font-size:15px}
+#tmMeet .mt-x{margin-left:auto;background:none;border:0;color:#8a8f9c;font-size:18px;cursor:pointer}
+#tmMeet .mt-w{color:#fff;margin-right:2px}#tmMeet .mt-col h3 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+
 .mt-ttl small{letter-spacing:.28em;text-transform:uppercase;font-size:clamp(11px,1vw,14px);color:#8a8f9c}
 .mt-ttl b{font-weight:300;letter-spacing:-.03em}
 .mt-ttl span{color:#8a8f9c}
@@ -7219,7 +7225,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='조직도에서 건설사업본부를 누르면 산하 팀 전체 인원이 팀별로 묶여 나와요. 팀 일정은 기본으로 팀 일정만 보이고, \'내 일정\'을 켜면 내 일정이 함께 나오면서 겹침을 비교해요(끄면 사라져요). 조직도 창 제목을 통일하고, 조직도의 일정 메뉴를 없앴어요. 회의 화면 버튼은 팀 일정 화면으로 옮겼어요. 팀 일정의 \'당일 일정\' 탭을 \'오늘\'로 바꾸고 전일·명일 칸은 없앴어요(날짜 화살표로 이동). 일정 목록 위에 같은 내용이 한 번 더 나오던 칩 줄을 없앴어요. 팀 일정 탭의 구성원·초대 코드·나가기 줄도 없앴어요(조직도에서 관리). 일정 입력 시 전체 너비의 여러 줄 입력창을 표시하고 조직도 구성원 목록은 간결하게 정리했습니다. 팀 일정 탭의 코드 보내기 창을 없앴어요(초대는 조직도에서). 선택한 날짜(예: 12월 3일) 옆에 ‹ › 버튼이 생겨 하루씩 넘길 수 있어요. 팀 일정 탭 순서를 건설사업본부 › 건설솔루션팀 › 프리콘팀 › CM팀으로 바꾸고, 건설사업본부를 고르면 내 공유 일정과 산하 팀 일정이 모두 보이도록 고쳤어요. 일정 찾기 창을 작게 정리하고 날짜 이동 버튼을 한 줄에 배치하며 빠른 날짜 버튼을 전체 너비에 맞췄습니다. 달력 아래 목록에서 팀 버튼을 뺐어요(내 일정 위주, 팀 일정은 팀 탭). 일정 공유 화면을 조직도 팀·이름 검색 방식으로 정리하고 안내는 하단 NOTE로 통합했습니다. 달력 휴가·외근을 휴가와 출장 인원수로 한 줄씩 표시하고 휴가·외근만 선택한 경우 해당 날짜의 오늘 탭 명단을 엽니다. 미니창은 설정 > 유틸리티에서만 표시하며 미지원 기기는 PC 전용으로 안내합니다. 분류 설정 글자 크기와 폴더 선택 버튼을 정리하고 모바일 달력 일정 제목을 작게 표시합니다. 더보기에서 디자인 버튼을 뺐어요(설정 > 디자인에서 열어요). 더보기에서 연동 버튼을 뺐어요(설정 > 타 캘린더 연동에서 열어요). 더보기에서 미니창 버튼을 빼고 설정 > 유틸리티에서 열도록 했어요. 더보기의 휴가·외근·의견·검색도 같은 곳에서 열어요. 메인 화면에는 내 일정만 보여요(팀원 일정은 팀 탭에서만 확인). 설정 > 디자인에는 화면 구성만 남겼어요. 입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
+const RELNOTE='회의 화면이 선택한 조직에 맞게 바뀌었어요: 건설사업본부는 팀별, 각 팀은 인원별로 나오고, 맨 위에 공통 일정을 바로 입력할 수 있어요. 조직도에서 건설사업본부를 누르면 산하 팀 전체 인원이 팀별로 묶여 나와요. 팀 일정은 기본으로 팀 일정만 보이고, \'내 일정\'을 켜면 내 일정이 함께 나오면서 겹침을 비교해요(끄면 사라져요). 조직도 창 제목을 통일하고, 조직도의 일정 메뉴를 없앴어요. 회의 화면 버튼은 팀 일정 화면으로 옮겼어요. 팀 일정의 \'당일 일정\' 탭을 \'오늘\'로 바꾸고 전일·명일 칸은 없앴어요(날짜 화살표로 이동). 일정 목록 위에 같은 내용이 한 번 더 나오던 칩 줄을 없앴어요. 팀 일정 탭의 구성원·초대 코드·나가기 줄도 없앴어요(조직도에서 관리). 일정 입력 시 전체 너비의 여러 줄 입력창을 표시하고 조직도 구성원 목록은 간결하게 정리했습니다. 팀 일정 탭의 코드 보내기 창을 없앴어요(초대는 조직도에서). 선택한 날짜(예: 12월 3일) 옆에 ‹ › 버튼이 생겨 하루씩 넘길 수 있어요. 팀 일정 탭 순서를 건설사업본부 › 건설솔루션팀 › 프리콘팀 › CM팀으로 바꾸고, 건설사업본부를 고르면 내 공유 일정과 산하 팀 일정이 모두 보이도록 고쳤어요. 일정 찾기 창을 작게 정리하고 날짜 이동 버튼을 한 줄에 배치하며 빠른 날짜 버튼을 전체 너비에 맞췄습니다. 달력 아래 목록에서 팀 버튼을 뺐어요(내 일정 위주, 팀 일정은 팀 탭). 일정 공유 화면을 조직도 팀·이름 검색 방식으로 정리하고 안내는 하단 NOTE로 통합했습니다. 달력 휴가·외근을 휴가와 출장 인원수로 한 줄씩 표시하고 휴가·외근만 선택한 경우 해당 날짜의 오늘 탭 명단을 엽니다. 미니창은 설정 > 유틸리티에서만 표시하며 미지원 기기는 PC 전용으로 안내합니다. 분류 설정 글자 크기와 폴더 선택 버튼을 정리하고 모바일 달력 일정 제목을 작게 표시합니다. 더보기에서 디자인 버튼을 뺐어요(설정 > 디자인에서 열어요). 더보기에서 연동 버튼을 뺐어요(설정 > 타 캘린더 연동에서 열어요). 더보기에서 미니창 버튼을 빼고 설정 > 유틸리티에서 열도록 했어요. 더보기의 휴가·외근·의견·검색도 같은 곳에서 열어요. 메인 화면에는 내 일정만 보여요(팀원 일정은 팀 탭에서만 확인). 설정 > 디자인에는 화면 구성만 남겼어요. 입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8408,22 +8414,65 @@ $('tmBody').addEventListener('click',async e=>{
     sharedHash={};syncShared();toastMsg('팀에 가입했어요');return loadTeam();}
 });
 /* 회의 화면 */
-function meetRender(){
-  const d=fromYmd(tmDay),ord=tmOrder();let abs=0,tot=0;
-  $('mtTeam').textContent=team?team.name:'';
+let meetCmn=[],_meetCmnAt=0;
+const meetScopeName=()=>{try{if(TS2.gid==='team')return team?team.name:'';const g=(TS2.groups||[]).find(x=>x.id===TS2.gid);return g?g.name:'';}catch(_){return team?team.name:'';}};
+async function meetLoadCmn(){
+  if(backend!=='sb'||!SB||!tsTid()){meetCmn=[];return;}
+  try{const r=await SB.from('team_memos').select('*').eq('team_id',tsTid()).eq('day',tmDay).eq('cat','공통').eq('hidden',false).order('created_at');meetCmn=r.data||[];}catch(_){meetCmn=[];}
+  if($('tmMeet').classList.contains('on'))meetPaint();}
+function meetItems(day){
+  const me=tmMe(),L=tsTeam(day).filter(x=>!x.mine);
+  store.items.forEach(i=>{if(!i.wk&&isShared(i)&&(tsIsHQ()||shVis(shTo(i),tsIsGrp()?TS2.gid:'team'))&&tsOn(i,day))L.push({uid:me,who:tsNameOf(me)||'나',time:i.time||'',end:i.endTime||'',title:i.title,done:!!i.done});});
+  return L.sort((a,b)=>(a.time||'99:99')<(b.time||'99:99')?-1:(a.time||'99:99')>(b.time||'99:99')?1:0);}
+function meetRow(o,who){return `<div class="mt-it${o.done?' done':''}"><span class="t">${o.time?o.time+(o.end?'~'+o.end:''):'종일'}</span><span>${who?`<b class="mt-w">${esc(o.who)}</b> `:''}${esc(o.title)}</span></div>`;}
+function meetCmnHtml(){
+  const me=tmMe();
+  return `<div class="mt-common"><h3>공통 일정 <em>${meetCmn.length}건</em></h3>${meetCmn.map(m=>`<div class="mt-it"><span class="t">공통</span><span>${esc(m.body)}<small>${esc(m.author_name||'')}</small></span>${m.author_id===me?`<button class="mt-x" data-mtcd="${m.id}" aria-label="삭제">×</button>`:''}</div>`).join('')||'<div class="cnt">등록된 공통 일정 없음</div>'}
+    <input id="mtCmnIn" class="mt-in" maxlength="200" placeholder="공통 일정 입력 · 예) 14:00 주간 공정회의 → Enter" autocomplete="off"></div>`;}
+function meetPaint(){
+  const d=fromYmd(tmDay);let abs=0,tot=0,cols='';
+  $('mtTeam').textContent=meetScopeName();
   $('mtDate').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일${tmDay===TODAY?' · 오늘':''}`;
-  $('mtGrid').innerHTML=ord.map(m=>{
-    const its=tmOnDay(m.user_id,tmDay),a=tmAbsent(m,tmDay);if(a)abs++;tot+=its.length;
-    return `<div class="mt-col"><h3>${esc(tmName(m))}${m.role==='leader'?'<em class="lead">팀장</em>':''}${a?`<em class="abs">${esc(TS[m.status])}</em>`:''}</h3>
+  const keep=$('mtCmnIn')?$('mtCmnIn').value:'',foc=document.activeElement&&document.activeElement.id==='mtCmnIn';
+  const L=meetItems(tmDay);
+  if(tsIsHQ()){
+    const kids=orgGKids(TS2.gid),pk=new Map();
+    kids.forEach(k=>{const un=(typeof orgD==='object'&&orgD)?orgD.units.find(u=>u.name===k.name):null;
+      ((TS2.gmem||{})[k.id]||[]).forEach(m=>pk.set(m.user_id,k.id));
+      if(un)orgD.people.filter(p=>p.unit_id===un.id&&p.user_id).forEach(p=>pk.set(p.user_id,k.id));});
+    (tmMembers||[]).forEach(m=>{if(!pk.has(m.user_id)){const k=kids.find(x=>team&&x.name===team.name);if(k)pk.set(m.user_id,k.id);}});
+    const rk=n=>({'건설솔루션팀':1,'프리콘팀':2,'CM팀':3}[n]??9);
+    const ks=kids.slice().sort((a,b)=>rk(a.name)-rk(b.name));
+    const etc=L.filter(x=>!pk.has(x.uid));
+    cols=ks.map(k=>{const its=L.filter(x=>pk.get(x.uid)===k.id);tot+=its.length;
+      return `<div class="mt-col"><h3><i style="background:${DASH_TS[k.name]||'#8a8f9c'}"></i>${esc(k.name)}</h3><div class="cnt">${its.length?`일정 ${its.length}건`:'공개된 일정 없음'}</div>${its.map(o=>meetRow(o,true)).join('')}</div>`;}).join('')
+      +(etc.length?`<div class="mt-col"><h3>기타</h3><div class="cnt">일정 ${etc.length}건</div>${etc.map(o=>meetRow(o,true)).join('')}</div>`:'');
+    if(etc.length)tot+=etc.length;
+  }else if(TS2.gid==='team'){
+    cols=tmOrder().map(m=>{const its=L.filter(x=>x.uid===m.user_id),a=tmAbsent(m,tmDay);if(a)abs++;tot+=its.length;
+      return `<div class="mt-col"><h3>${esc(tmName(m))}${m.role==='leader'?'<em class="lead">팀장</em>':''}${a?`<em class="abs">${esc(TS[m.status])}</em>`:''}</h3>
       <div class="cnt">${its.length?`일정 ${its.length}건`:'공개된 일정 없음'}</div>
-      ${a?`<div class="mt-gap">${esc(tmLabel(m))} · 이어받을 일정 ${tmUpcoming(m.user_id).length}건</div>`:''}
-      ${its.map(o=>`<div class="mt-it${o.done?' done':''}${o.pri?' pri':''}"><span class="t">${o.time||'종일'}</span><span>${o.pri&&!o.done?'<b class="mstar">★ 중요</b> ':''}${esc(o.title)}${o.note?`<small>${esc(o.note.split('\n')[0])}</small>`:''}</span></div>`).join('')}</div>`;}).join('');
+      ${a?`<div class="mt-gap">${esc(tmLabel(m))} · 이어받을 일정 ${tmUpcoming(m.user_id).length}건</div>`:''}${its.map(o=>meetRow(o,false)).join('')}</div>`;}).join('');
+  }else{
+    const mem=(TS2.gmem||{})[TS2.gid]||[];
+    cols=mem.map(m=>{const its=L.filter(x=>x.uid===m.user_id);tot+=its.length;
+      return `<div class="mt-col"><h3>${esc(m.name||tsNameOf(m.user_id)||'이름 없음')}</h3><div class="cnt">${its.length?`일정 ${its.length}건`:'공개된 일정 없음'}</div>${its.map(o=>meetRow(o,false)).join('')}</div>`;}).join('');
+  }
+  $('mtGrid').innerHTML=meetCmnHtml()+cols;
+  const inp=$('mtCmnIn');if(inp){inp.value=keep;if(foc)inp.focus();}
   $('mtSum').textContent=`총 ${tot}건${abs?` · 공백 ${abs}명`:''}`;
 }
+function meetRender(){meetPaint();meetLoadCmn();}
+document.addEventListener('keydown',async e=>{if(e.key!=='Enter'||!e.target||e.target.id!=='mtCmnIn')return;
+  const b=e.target.value.trim();if(!b||!tsTid())return;e.target.value='';
+  const me=tsMeId();try{const r=await SB.from('team_memos').insert({team_id:tsTid(),day:tmDay,cat:'공통',body:b,author_id:me,author_name:tsNameOf(me)});if(r.error)throw r.error;}catch(_){toastMsg('입력하지 못했어요');return;}
+  meetLoadCmn();});
+document.addEventListener('click',async e=>{const x=e.target.closest&&e.target.closest('[data-mtcd]');if(!x)return;
+  try{await SB.from('team_memos').update({hidden:true}).eq('id',x.dataset.mtcd);}catch(_){}meetLoadCmn();});
 function meetOpen(){
   tmDay=TODAY;$('tmMeet').classList.add('on');meetRender();
   try{const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen().catch(()=>{});}catch(e){}
-  clearInterval(tmMeetT);tmMeetT=setInterval(()=>{loadTeam();},60000);
+  clearInterval(tmMeetT);tmMeetT=setInterval(()=>{loadTeam();meetLoadCmn();},60000);
 }
 function meetClose(){$('tmMeet').classList.remove('on');clearInterval(tmMeetT);try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}}
 const meetDay=v=>{if(v===0)tmDay=TODAY;else{const d=fromYmd(tmDay);d.setDate(d.getDate()+v);tmDay=ymd(d);}meetRender();};
@@ -10676,7 +10725,7 @@ async function tsOpen(form){
   await tsLoadGItems();
   tsRender();$('tsSheet').classList.add('open');tsLoadMemos();
   if(!TS2.chan&&SB){const kick=()=>{if($('tsSheet').classList.contains('open')){tsLoadGroups().then(()=>{tsRender();tsLoadMemos();});}};
-    TS2.chan=SB.channel('tsmemo',{config:{presence:{key:String(tsMeId())}}}).on('presence',{event:'sync'},()=>{try{TS2.pres=Object.values(TS2.chan.presenceState()).map(a=>a[0]).filter(Boolean);}catch(_){TS2.pres=[];}const b=$('tsPres');if(b)b.innerHTML=tsPresHtml();}).on('postgres_changes',{event:'*',schema:'public',table:'team_memos'},()=>{if($('tsSheet').classList.contains('open'))tsLoadMemos();})
+    TS2.chan=SB.channel('tsmemo',{config:{presence:{key:String(tsMeId())}}}).on('presence',{event:'sync'},()=>{try{TS2.pres=Object.values(TS2.chan.presenceState()).map(a=>a[0]).filter(Boolean);}catch(_){TS2.pres=[];}const b=$('tsPres');if(b)b.innerHTML=tsPresHtml();}).on('postgres_changes',{event:'*',schema:'public',table:'team_memos'},()=>{if($('tsSheet').classList.contains('open'))tsLoadMemos();if($('tmMeet').classList.contains('on'))meetLoadCmn();})
       .on('postgres_changes',{event:'*',schema:'public',table:'group_invites'},()=>tsInvChk()).on('postgres_changes',{event:'*',schema:'public',table:'group_members'},kick).on('postgres_changes',{event:'*',schema:'public',table:'shared_items'},kick).subscribe(st=>{if(st==='SUBSCRIBED')tsTrack();});}else tsTrack();}
 document.addEventListener('click',e=>{const g=e.target.closest('.ot-root [data-tsg]');if(!g)return;
   if(Date.now()-(window._lpAt||0)<700)return;
@@ -10866,7 +10915,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v394';
+const APPVER=/*ver*/'v395';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
