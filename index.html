@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v365">
+<meta name="app-ver" content="v366">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3632,6 +3632,32 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 .dbInlineLeave>div{overflow:hidden;min-height:0}
 .dbNoLeave{font-size:11px;color:var(--ink-2);padding:5px 0}
 @media(prefers-reduced-motion:reduce){.dbInlineLeave{transition:none}}
+</style><style>
+#v-cal>.cal-pane .clegend{order:3!important;flex-wrap:nowrap!important;gap:4px!important;padding:4px 3px!important;border-top:1px solid var(--line)!important}
+#v-cal .clegend .lgchip{height:30px;border:1px solid var(--line);border-radius:6px;background:var(--surface);opacity:1;font-size:11px}
+#v-cal .clegend .lgchip[aria-pressed=true]{background:color-mix(in srgb,var(--navy) 9%,var(--surface));border-color:var(--navy);color:var(--navy)}
+#v-cal .cstat{padding:0 2px 2px;margin:0;gap:2px}
+#v-cal .cstat button,#v-cal .cstat select{height:28px;font-size:11px}
+#v-cal .weekdays{padding-block:2px;min-height:0}
+#v-cal .cell.past .ev{opacity:.85}
+.hsec-memo #findBtn,.hsec-memo #vacBtn,.hsec-memo #miniBtn,.hsec-memo #vocBtn,.hsec-memo #dsBtn,.hsec-memo #calBtn{display:none!important}
+.hsec-memo .hbtn.seg{border-radius:6px!important}
+#setPop{width:min(620px,calc(100vw - 24px));max-height:82dvh;overflow:auto}
+#setPop.incat{display:grid;grid-template-columns:minmax(104px,34%) minmax(0,1fr);column-gap:12px;align-content:start;align-items:start}
+#setPop.incat:not(.on):not(.open){display:none}
+#setPop.incat .pop-title,#setPop.incat .sync{grid-column:1/-1}
+#setPop.incat #setMenu{display:block;grid-column:1;margin:8px 0 0;border:0;border-right:1px solid var(--line);border-radius:0;padding-right:5px}
+#setMenu button{min-height:39px;padding:7px 5px;gap:6px;border:0;border-radius:5px}
+#setMenu button b{min-width:0;font-size:12px;font-weight:500;white-space:normal}
+#setMenu button i{font-size:14px;width:16px;text-align:center;color:var(--ink-2)}
+#setMenu button[aria-pressed=true]{background:var(--field);color:var(--navy)}
+#setMenu button[aria-pressed=true] b{font-weight:700}
+#setPop.incat .sg.cur{grid-column:2;grid-row:3;margin:8px 0 0;min-width:0}
+#setPop.incat .sg .setrow{flex-wrap:wrap;gap:5px;padding:9px 0;min-height:38px}
+#setPop.incat .sg .setrow label{font-size:12px;flex:1 1 90px}
+#setPop.incat .sg .setrow button,#setPop.incat .sg .setrow select{font-size:11px;max-width:100%}
+#setBack[hidden]{display:none!important}
+@media(max-width:660px){#v-cal>.cal-pane{padding:3px 5px!important}#v-cal .cell .evs{gap:1px;padding:0 2px 2px}#v-cal .cell .ev{padding:1px 2px;line-height:1.2}#v-cal .cell .evt{font-size:10px;letter-spacing:-.035em}}
 </style></head>
 <body>
 
@@ -3903,7 +3929,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 <div id="ntAsk" class="nt-back"><div class="nt-box" role="alertdialog" aria-modal="true"><div class="nt-t" id="ntT"></div><div class="nt-b" id="ntB"></div><div class="nt-btns"><button id="ntNo"></button><button id="ntYes"></button></div></div></div>
 <!-- 설정 팝오버 -->
 <div class="pop" id="setPop">
-  <div class="pop-title">동기화 · 알림</div>
+  <div class="pop-title">설정</div>
   <div class="sync"><i id="syncDot"></i><span id="syncTxt">확인 중…</span></div>
   <div id="setMenu"></div><button id="setBack" type="button" hidden>‹ 설정 목록</button>
   <div class="sg"><div class="sg-h">일반</div><div class="sg-b">
@@ -10656,7 +10682,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v365';
+const APPVER=/*ver*/'v366';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -12371,13 +12397,18 @@ $('freshBtn').onclick=()=>{
 $('setBtn').onclick=openSet;
 /* 설정: 대분류 목록 → 선택하면 해당 옵션만 */
 (function(){const pop=$('setPop'),menu=$('setMenu'),back=$('setBack');if(!pop||!menu||!back)return;
-  const gs=[...pop.querySelectorAll(':scope>.sg')];
+  const group=(name,ids)=>{const g=document.createElement('div');g.className='sg';g.innerHTML='<div class="sg-h">'+name+'</div><div class="sg-b"></div>';ids.forEach(id=>{const row=$(id)?.closest('.setrow');if(row)g.lastElementChild.appendChild(row);});pop.insertBefore(g,$('setNote'));return g;};
+  const original=[...pop.querySelectorAll(':scope>.sg')];
+  const gs=[group('일반',['catSetBtn','capAiBtn']),group('디자인',['themeSel','setDs']),group('알림',['briefOpen','ncOpen','impRem','impTeam','alertH','permBtn2','testBtn']),group('팀 관리',['tmOpen2','shBtn']),group('타 캘린더 연동',['calOpen2']),group('유틸리티',['vacOpen2','miniOpen2','findOpen2']),group('계정 · 데이터',['acctBtn','exOpenBtn','expBtn','impBtn']),group('의견',['vocOpen2']),group('앱 정보',['verTxt','instBtn','instPhone'])];
+  original.forEach(g=>{if(!g.querySelector('.setrow'))g.remove();});
+  $('calOpen2').closest('.setrow').querySelector('label').textContent='타 캘린더 연동';
   const ut=gs.find(g=>g.querySelector('.sg-h').textContent.trim()==='유틸리티'),an=pop.querySelector(':scope>.setrow.phonly');
   if(ut&&an){an.classList.remove('phonly');ut.querySelector('.sg-b').appendChild(an);}
   const al=gs.find(g=>g.querySelector('.sg-h').textContent.trim()==='알림'),nt=$('setNote');if(al&&nt)al.appendChild(nt);
   const sum=g=>[...g.querySelectorAll('.setrow label')].slice(0,4).map(l=>l.textContent.trim()).join(' · ');
-  menu.innerHTML=gs.map((g,i)=>`<button type="button" data-sc="${i}"><b>${g.querySelector('.sg-h').textContent}</b><span>${sum(g)}</span><i>›</i></button>`).join('');
-  window.setCatShow=i=>{gs.forEach((g,k)=>g.classList.toggle('cur',k===i));pop.classList.toggle('incat',i!=null);back.hidden=i==null;try{pop.scrollTop=0;}catch(_){}};
+  const icons=['⚙','◐','♧','♙','▦','◇','▤','▱','ⓘ'];
+  menu.innerHTML=gs.map((g,i)=>`<button type="button" data-sc="${i}" aria-pressed="false"><i aria-hidden="true">${icons[i]}</i><b>${g.querySelector('.sg-h').textContent}</b></button>`).join('');
+  window.setCatShow=i=>{if(i==null)i=0;menu.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));gs.forEach((g,k)=>g.classList.toggle('cur',k===i));pop.classList.toggle('incat',i!=null);back.hidden=true;try{pop.scrollTop=0;}catch(_){}};
   menu.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b)setCatShow(+b.dataset.sc);});
   back.onclick=()=>setCatShow(null);setCatShow(null);})();
 $('loginTop').onclick=()=>{try{closeFind();}catch(_){}renderAuth();$('authSheet').classList.add('open');};
