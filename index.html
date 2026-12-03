@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v333">
+<meta name="app-ver" content="v334">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -528,7 +528,7 @@ textarea.memo{flex:1;min-height:0;width:100%;resize:none;background:var(--field)
 @media (hover:none){.catmenu .cdx{opacity:.7}}
 /* 휴가·외근: 달력 칸 요약 + 선택한 날 오른쪽 창(목록/시간별) */
 .evt .dsd{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:3px;vertical-align:1px}
-.dashbox{list-style:none;margin:12px 0 4px;padding:12px 12px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff)}
+.dashbox{column-span:all;max-width:760px;list-style:none;margin:12px 0 4px;padding:12px 12px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff)}
 .dbh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dbh b{font-size:14.5px;font-weight:700}.dbh em{font-style:normal;font-size:12px;color:var(--ink-3)}
 .dbseg{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .dbseg button{padding:3px 11px;font-size:12px;font-weight:600;color:var(--ink-2);background:transparent;border:0;cursor:pointer}
@@ -6815,7 +6815,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='휴가·외근 시간별 표에서 오후 "2~5"처럼 적은 시간을 새벽 2시로 읽던 문제를 고쳤어요. 이제 14:00~17:00으로 표시돼요.';
+const RELNOTE='PC 당일 화면에서 휴가·외근 상자가 한쪽 칸에 갇히지 않고 창 폭에 맞게 보여요. 목록 보기에서 "출장 4"가 두 번 나오던 중복을 없앴고, "오후 · 2~5"는 "14~17시"로 표시해요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8710,6 +8710,9 @@ function dashRange(r){
     if(b<=a&&b<12*60)b+=12*60;if(b>a&&a<24*60&&b<=24*60)return[a,b];}
   return r.part==='a'?[8*60,12*60]:r.part==='p'?[13*60,18*60]:[8*60+30,18*60];
 }
+function dashTm(r){const t=String(r.tm||'').trim();
+  if(!/^\d{1,2}(:\d{2})?\s*[~\-]\s*\d{1,2}(:\d{2})?$/.test(t))return t;
+  const g=dashRange(r),f=m=>Math.floor(m/60)+(m%60?':'+String(m%60).padStart(2,'0'):'');return f(g[0])+'~'+f(g[1])+'시';}
 const dashClk=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 function dashBox(k){
   const a=(dashLv[k]||[]).filter(dashPick);if(!lgVac||!a.length)return null;
@@ -8730,9 +8733,9 @@ function dashBox(k){
   }else{
     body=ord.map(s=>{const rs=by[s].slice().sort((x,y)=>x.name.localeCompare(y.name,'ko'));
       return `<div class="dbg" style="--c:${col(s)}"><div class="dbgh"><i></i>${esc(s)} <b>${new Set(rs.map(r=>r.team+'|'+r.name)).size}명</b></div>`+
-        rs.map(r=>`<div class="dbr"><span class="dbn">${nm(r)}</span><span class="dbt">${part(r)}${r.tm&&!/^종일$/.test(r.tm)?' · '+esc(r.tm):''}</span><span class="dbp2">${esc(r.place||'')}</span></div>`).join('')+'</div>';}).join('');
+        rs.map(r=>`<div class="dbr"><span class="dbn">${nm(r)}</span><span class="dbt">${part(r)}${r.tm&&!/^종일$/.test(r.tm)?' · '+esc(dashTm(r)):''}</span><span class="dbp2">${esc(r.place||'')}</span></div>`).join('')+'</div>';}).join('');
   }
-  return `<div class="dbh"><b>휴가·외근</b><em>${all?'전체 팀':esc(dashTeam)} · ${people}명</em><span class="dbseg"><button data-dv="list" class="${dashView==='list'?'on':''}">목록</button><button data-dv="time" class="${dashView==='time'?'on':''}">시간별</button></span></div><div class="dbsum">${sum}</div>${body}`;
+  return `<div class="dbh"><b>휴가·외근</b><em>${all?'전체 팀':esc(dashTeam)} · ${people}명</em><span class="dbseg"><button data-dv="list" class="${dashView==='list'?'on':''}">목록</button><button data-dv="time" class="${dashView==='time'?'on':''}">시간별</button></span></div>${dashView==='time'?`<div class="dbsum">${sum}</div>`:''}${body}`;
 }
 function extOn(k){
   if(!lgExt||!extEv.length)return[];
@@ -10422,7 +10425,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v333';
+const APPVER=/*ver*/'v334';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
