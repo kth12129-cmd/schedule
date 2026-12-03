@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v346">
+<meta name="app-ver" content="v347">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6388,7 +6388,7 @@ const isShared=i=>i.share!==undefined&&i.share!==null?!!i.share:catsOf(i).some(c
 let otherItems=[],myShares=[],inShares=[];
 const viewOff=new Set((()=>{try{return JSON.parse(localStorage.getItem('sh-off')||'[]');}catch(e){return [];}})());
 const ownerName=o=>o.owner_name||o.owner_label||'';
-let viewWho=(()=>{try{if(!localStorage.getItem('vw191')){localStorage.setItem('vw191','1');localStorage.setItem('viewWho','me');return 'me';}return localStorage.getItem('viewWho')||'me';}catch(e){return 'me';}})();
+let viewWho=(()=>{try{if(!localStorage.getItem('vw346')){localStorage.setItem('vw346','1');localStorage.setItem('vw191','1');localStorage.setItem('viewWho','all');return 'all';}if(!localStorage.getItem('vw191')){localStorage.setItem('vw191','1');localStorage.setItem('viewWho','me');return 'me';}return localStorage.getItem('viewWho')||'me';}catch(e){return 'me';}})();
 function canPick(){try{const me=session&&session.user.id,r=((tmMembers||[]).find(x=>x.user_id===me)||{}).role;return r==='leader'||r==='owner';}catch(_){return false;}}
 function tsGrpSafe(){try{return TS2.groups||[];}catch(_){return [];}}
 function grpOwn(id){try{return new Set(((TS2.gmem||{})[id]||[]).map(x=>x.user_id));}catch(_){return new Set();}}
@@ -6518,7 +6518,7 @@ const dayAdd=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
 const sunOf=d=>dayAdd(new Date(d.getFullYear(),d.getMonth(),d.getDate()),-d.getDay());
 function weekIdx(d){return Math.round((sunOf(d)-calStart)/604800000);}
 const TMPAL=['#2f5bd0','#d9822b','#2f7d6b','#a23b72','#6b5bd0','#0f7a9e','#8c4a2f','#7a6b1f','#b8352f','#3f8b52'];
-const ownerCol=uid=>{if(!uid)return '#2f5bd0';let h=0;String(uid).split('').forEach(ch=>h=(h*31+ch.charCodeAt(0))>>>0);return TMPAL[h%TMPAL.length];};
+const ownerCol=uid=>{if(!uid)return '#2f5bd0';try{const g=(TS2.groups||[]).find(g=>DASH_TS[g.name]&&((TS2.gmem||{})[g.id]||[]).some(x=>x.user_id===uid));if(g)return DASH_TS[g.name];}catch(_){}let h=0;String(uid).split('').forEach(ch=>h=(h*31+ch.charCodeAt(0))>>>0);return TMPAL[h%TMPAL.length];};
 function renderMonth(){
   const g=$('grid');
   const vk=view.getFullYear()*12+view.getMonth();
@@ -6900,7 +6900,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='검색창을 간결하게 정리하고 키워드에 해당하는 일정을 달력에서 강조합니다. 버튼 이름을 바꿨어요: 팀 선택 → 팀, 팀 → 조직도. 휴가·외근을 건설사업본부 전체로 볼 수 있게 했어요(팀 창 맨 위). 전체를 고르면 시간표 이름 배경이 팀별로 달라요. 업무 분석을 흑백 중심으로 정리하고 AI 예측 일정만 빨간 점선으로 강조했어요.';
+const RELNOTE='검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8728,6 +8728,7 @@ renderStatus=function(){_rs123.apply(this,arguments);
 var dashLv={},dashSig='',dashBusy=false;
 var dashTeam=(()=>{try{if(!localStorage.getItem('dt345')){localStorage.setItem('dt345','1');localStorage.setItem('dash-team','전체');return '전체';}return localStorage.getItem('dash-team')||'전체';}catch(e){return '전체';}})();
 const DASH_TEAMS=['전체','건설솔루션팀','프리콘팀','CM팀'];
+const DASH_TS={'건설솔루션팀':'#2f6fb5','프리콘팀':'#2f9e63','CM팀':'#d9822b'};
 const DASH_TC={'건설솔루션팀':'#dce9f8','프리콘팀':'#dcf1e4','CM팀':'#fde8d2'};
 const dashTL=t=>t==='전체'?'건설사업본부 전체':t;
 const DASH_COL={'휴가':'#c8473f','반차':'#c8473f','외근':'#c98a1d','출장':'#2f6fb5','대체휴무':'#7c52b3','교육':'#1f8a79','건강검진':'#4f8a2f'};
@@ -8819,7 +8820,7 @@ function dashBox(k){
     rows.sort((x,y)=>x.g[0]-y.g[0]||x.g[1]-y.g[1]||x.r.name.localeCompare(y.r.name,'ko'));
     const W=E-S;let ticks='';for(let h=S/60;h<=E/60;h+=(W>600?2:1))ticks+=`<span style="left:${(h*60-S)/W*100}%">${String(h).padStart(2,'0')}</span>`;
     body=`<div class="dbwrap"><div class="dbnames"><span class="dbsp"></span>${rows.map(x=>`<span class="dbnm dbnr">${nm(x.r)}</span>`).join('')}</div><div class="dbscr"><div class="dbtl" style="min-width:${Math.round(W/60*46+40)}px"><div class="dbax"><div class="dbtr">${ticks}</div></div>`+rows.map(x=>{const l=(x.g[0]-S)/W*100,w=Math.max(3,(x.g[1]-x.g[0])/W*100);
-      return `<div class="dbtrow"><div class="dbtr"><i class="dbbar" style="left:${l}%;width:${w}%;--c:${col(x.r.status)}" title="${esc(x.r.name+' · '+x.r.status+' '+dashClk(x.g[0])+'~'+dashClk(x.g[1]))}">${esc(x.r.status)}${x.r.place?' · '+esc(x.r.place):''}</i></div></div>`;}).join('')+'</div></div></div>';
+      return `<div class="dbtrow"><div class="dbtr"><i class="dbbar" style="left:${l}%;width:${w}%;--c:${all&&DASH_TS[x.r.team]?DASH_TS[x.r.team]:col(x.r.status)}" title="${esc(x.r.name+' · '+x.r.status+' '+dashClk(x.g[0])+'~'+dashClk(x.g[1]))}">${esc(x.r.status)}${x.r.place?' · '+esc(x.r.place):''}</i></div></div>`;}).join('')+'</div></div></div>';
   }else{
     body=ord.map(s=>{const rs=by[s].slice().sort((x,y)=>x.name.localeCompare(y.name,'ko'));
       return `<div class="dbg" style="--c:${col(s)}"><div class="dbgh"><i></i>${esc(s)} <b>${new Set(rs.map(r=>r.team+'|'+r.name)).size}명</b></div>`+
@@ -8850,7 +8851,7 @@ $('lgVac').onclick=async()=>{lgVac=!lgVac;lgSet('lg-vac',lgVac?'1':'0');
   paintLegend();try{renderMonth();}catch(e){}};
 (function(){const b=$('dashTeamBtn');if(!b)return;const paint=()=>{b.textContent=dashTL(dashTeam);};paint();
   b.onclick=()=>{dashTeam=DASH_TEAMS[(DASH_TEAMS.indexOf(dashTeam)+1)%DASH_TEAMS.length];try{localStorage.setItem('dash-team',dashTeam);}catch(_){}
-    paint();try{renderMonth();}catch(_){}paintLegend();toastMsg('휴가·외근: '+dashTL(dashTeam)+' 표시');};
+    paint();try{renderMonth();}catch(_){}paintLegend();toastMsg(dashTL(dashTeam)+' 표시');};
   const so=document.getElementById('setBtn');if(so)so.addEventListener('click',paint);})();
 /* 팀 일정: 달력에 팀원이 공개한 일정을 함께 표시(켬/끔) · 따로 보는 '팀 업무 현황' 창은 옆의 '팀 일정 ↗' */
 $('lgTeam').onclick=()=>{viewWho=viewWho==='me'?'all':'me';try{localStorage.setItem('viewWho',viewWho);}catch(_){}
@@ -9753,10 +9754,8 @@ function viewOwners(){
 function paintView(){
   const ow=viewOwners();
   const row=(v,label,sub,dot)=>`<button data-v="${v}" class="${viewWho===v?'on':''}"><i style="background:${dot}"></i>${esc(label)}<em class="csm">${sub||''}</em><span class="ck">${viewWho===v?'✓':''}</span></button>`;
-  const drow=t=>`<button data-dt="${t}" class="${dashTeam===t?'on':''}"><i style="background:${DASH_TC[t]||'var(--navy)'};border:1px solid var(--line)"></i>${esc(dashTL(t))}<em class="csm"></em><span class="ck">${dashTeam===t?'✓':''}</span></button>`;
-  $('viewMenu').innerHTML='<div class="kbd">휴가·외근 범위 · 모든 팀 공개(시범 운영)</div>'+DASH_TEAMS.map(drow).join('')+'<div class="kbd">팀을 고르면 그 팀 일정이 함께 보여요 · 다시 누르면 해제</div>'
-    +row('all',(team&&team.name?team.name+' 전체':'팀 전체')+' 보기','','var(--navy)')
-    +tsGrpSafe().filter(g=>!(team&&team.name===g.name)).map(g=>row('g:'+g.id,g.name+' 보기','','var(--navy)')).join('')
+  const drow=t=>`<button data-dt="${t}" class="${dashTeam===t?'on':''}"><i style="background:${DASH_TS[t]||'var(--navy)'}"></i>${esc(dashTL(t))}<em class="csm"></em><span class="ck">${dashTeam===t?'✓':''}</span></button>`;
+  $('viewMenu').innerHTML='<div class="kbd">볼 범위 · 모든 팀 공개(시범 운영) · 팀 색으로 구분</div>'+DASH_TEAMS.map(drow).join('')
     +(canPick()?((ow.length?'<div class="kbd">팀원별로 보기 · 팀장 전용</div>':'')+ow.map(o=>row(o.id,o.name+(o.title?' '+o.title:''),onlineSet.has(o.id)?'접속 중':'',onlineSet.has(o.id)?'#2f9e63':'var(--line)')).join('')):'');
   const b=$('viewBtn');b.classList.toggle('act',viewWho!=='me');
   b.dataset.tip=viewWho==='me'?'내 일정만 표시 중 · 눌러서 팀 보기':viewWho==='all'?'팀 전체 일정 표시 중':/^g:/.test(viewWho)?'선택한 팀 일정 표시 중':'선택한 팀원 일정 표시 중';
@@ -9785,8 +9784,9 @@ $('viewBtn').onclick=()=>{closeFind();paintView();$('viewPop').classList.add('op
 $('viewMenu').onclick=e=>{const mb=e.target.closest('[data-mine]');
   if(mb){showMine=!showMine;try{localStorage.setItem('showMine',showMine?'1':'0');}catch(_){}paintView();try{paintLegend();}catch(_){}redrawAll();toastMsg(showMine?'내 일정을 표시합니다':'내 일정을 숨깁니다');return;}
   const dt=e.target.closest('[data-dt]');
-  if(dt){dashTeam=dt.dataset.dt;try{localStorage.setItem('dash-team',dashTeam);}catch(_){}paintView();try{paintLegend();}catch(_){}redrawAll();
-    try{const q=$('dashTeamBtn');if(q)q.textContent=dashTL(dashTeam);}catch(_){}toastMsg('휴가·외근: '+dashTL(dashTeam)+' 표시');return;}
+  if(dt){dashTeam=dt.dataset.dt;try{localStorage.setItem('dash-team',dashTeam);}catch(_){}
+    {const g=dashTeam==='전체'?null:tsGrpSafe().find(g=>g.name===dashTeam);viewWho=g?'g:'+g.id:'all';try{localStorage.setItem('viewWho',viewWho);}catch(_){}}paintView();try{paintLegend();}catch(_){}redrawAll();
+    try{const q=$('dashTeamBtn');if(q)q.textContent=dashTL(dashTeam);}catch(_){}toastMsg(dashTL(dashTeam)+' 표시');return;}
   const b=e.target.closest('[data-v]');if(!b)return;
   if(!/^(me|all|g:)/.test(b.dataset.v)&&!canPick()){toastMsg('팀원 개별 보기는 팀장만 할 수 있어요');return;}
   viewWho=(b.dataset.v===viewWho)?'me':b.dataset.v;try{localStorage.setItem('viewWho',viewWho);}catch(_){}
@@ -10522,7 +10522,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v346';
+const APPVER=/*ver*/'v347';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
