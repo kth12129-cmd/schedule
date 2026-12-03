@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v378">
+<meta name="app-ver" content="v379">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3747,6 +3747,23 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #catList .crow[data-ci] .cto,#catList .crow[data-ci] .cmv{font-size:10px;white-space:nowrap;text-align:center;overflow:hidden;padding:0}
 #catList .crow[data-ci] .cfsel{width:24px;max-width:24px;font-size:10px;padding:2px 0}
 #catList .crow[data-ci] .cic{width:18px;height:24px;font-size:12px}
+#briefSheet .sheet-body{padding:12px 16px}
+#briefSheet .card{margin-top:0!important;border-radius:10px;box-shadow:none}
+#briefSheet .setrow{min-height:44px;padding:6px 12px;font-size:14px}
+#briefSheet .setrow label{font-size:14px}
+#briefSheet .bp-h{margin:18px 2px 7px;font-size:12px}
+#briefSheet .bp-n{padding:12px;border-radius:10px;box-shadow:none;gap:9px}
+#briefSheet .bp-ic{width:30px;height:30px;border-radius:7px}
+#briefSheet .bp-a{font-size:11px}
+#briefSheet .bp-t{font-size:13px}
+#briefSheet .bp-b{font-size:12px;line-height:1.55}
+#briefSheet .bp-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#briefSheet .bp-btn{padding:9px 6px;border-radius:7px;font-size:13px;min-height:36px}
+#briefSheet #briefOn{appearance:none;-webkit-appearance:none;width:36px!important;height:21px!important;border:0;border-radius:12px;background:#a4a9b3;position:relative;flex:none;margin:0;cursor:pointer}
+#briefSheet #briefOn:before{content:'';position:absolute;left:3px;top:3px;width:15px;height:15px;background:white;border-radius:50%;transition:transform .15s}
+#briefSheet #briefOn:checked{background:var(--navy)}
+#briefSheet #briefOn:checked:before{transform:translateX(15px)}
+#briefSheet #pushMsg:empty{display:none}
 </style></head>
 <body>
 
@@ -3993,15 +4010,13 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
   <div class="sheet-bar"><h2>아침 알림</h2><button data-close="briefSheet">닫기</button></div>
   <div class="sheet-body">
     <div class="card" style="margin-top:12px">
-      <div class="setrow"><label>매일 아침 알림 보내기</label><input type="checkbox" id="briefOn" style="width:22px;height:22px;accent-color:var(--navy)"></div>
-      <div class="setrow"><label>보낼 시각</label><input type="time" id="briefTime" style="font-size:14px;background:var(--field);border:1px solid var(--fieldline);border-radius:8px;padding:5px 8px;color:var(--ink)"></div>
-      <div class="setrow"><label>이 기기</label><span id="pushState" style="font-size:13px;color:var(--ink-2);margin-left:auto"></span><button id="pushBtn">받기</button></div>
+      <div class="setrow"><label>매일 아침 알림</label><input type="checkbox" id="briefOn" style="width:22px;height:22px;accent-color:var(--navy)"></div>
+      <div class="setrow"><label>알림 시각</label><input type="time" id="briefTime" style="font-size:14px;background:var(--field);border:1px solid var(--fieldline);border-radius:8px;padding:5px 8px;color:var(--ink)"></div>
+      <div class="setrow"><label>기기 알림</label><span id="pushState" style="font-size:13px;color:var(--ink-2);margin-left:auto"></span><button id="pushBtn">받기</button></div>
     </div>
-    <div class="bp-h">이렇게 도착해요 <span id="bpWhen"></span></div>
-    <div class="bp-n"><div class="bp-ic">㈜</div><div class="bp-tx"><div class="bp-a"><b>TY-Scheduler</b><span>지금</span></div><div class="bp-t" id="bpT"></div><div class="bp-b" id="bpB"></div></div></div>
-    <div class="bp-h">알림을 누르면 이 화면이 열려요</div>
-    <button id="briefNow" class="bp-btn">오늘 일정 화면 미리보기</button>
-    <button id="pushTest" class="bp-btn" style="margin-top:8px">지금 이 기기로 테스트 보내기</button>
+    <div class="bp-h">알림 미리보기 <span id="bpWhen" hidden></span></div>
+    <div class="bp-n"><div class="bp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15l2 2 5-5"/></svg></div><div class="bp-tx"><div class="bp-a"><b>TY-Scheduler</b><span>지금</span></div><div class="bp-t" id="bpT"></div><div class="bp-b" id="bpB"></div></div></div>
+    <div class="bp-actions"><button id="briefNow" class="bp-btn alt2">브리핑 보기</button><button id="pushTest" class="bp-btn">테스트 알림</button></div>
     <p id="pushMsg" style="font-size:12.5px;color:var(--ink-2);margin:10px 4px;line-height:1.6;word-break:keep-all"></p>
   </div>
 </div>
@@ -10737,7 +10752,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v378';
+const APPVER=/*ver*/'v379';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
