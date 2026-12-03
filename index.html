@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v363">
+<meta name="app-ver" content="v364">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -1607,6 +1607,18 @@ a.hbtn{text-decoration:none;display:inline-flex;align-items:center;justify-conte
 }
 /* v99 설정·계정 디자인 */
 .pop-title{font-size:10.5px!important;font-weight:700!important;letter-spacing:.12em!important;color:var(--ink-3)!important;text-transform:uppercase}
+#setMenu{margin:12px 0 0;border:1px solid var(--hair);border-radius:12px;background:var(--surface);overflow:hidden}
+#setMenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 14px;min-height:56px;border:0;border-bottom:1px solid var(--hair);background:none;color:var(--ink);cursor:pointer}
+#setMenu button:last-child{border-bottom:0}
+#setMenu button b{flex:none;font-size:15px;font-weight:700;min-width:84px}
+#setMenu button span{flex:1;min-width:0;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#setMenu button i{flex:none;font-style:normal;color:var(--ink-3);font-size:18px}
+#setBack{display:block;margin:10px 0 0;padding:6px 2px;border:0;background:none;color:var(--navy);font-size:14px;font-weight:700;cursor:pointer}
+#setBack[hidden]{display:none}
+#setPop:not(.incat) .sg,#setPop:not(.incat) .note-s{display:none}
+#setPop.incat #setMenu{display:none}
+#setPop.incat .sg:not(.cur){display:none}
+#setPop.incat .sg .sg-h{font-size:13px;letter-spacing:0;color:var(--ink);padding-bottom:8px}
 .sg{margin:14px 0 0}
 .sg-h{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--ink-3);padding:0 2px 7px}
 .sg-b{border:1px solid var(--hair);border-radius:12px;background:var(--surface);overflow:hidden}
@@ -3893,12 +3905,12 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 <div class="pop" id="setPop">
   <div class="pop-title">동기화 · 알림</div>
   <div class="sync"><i id="syncDot"></i><span id="syncTxt">확인 중…</span></div>
+  <div id="setMenu"></div><button id="setBack" type="button" hidden>‹ 설정 목록</button>
   <div class="sg"><div class="sg-h">일반</div><div class="sg-b">
   <div class="setrow"><label>화면 테마</label><select id="themeSel"><option value="light">화이트 (기본)</option><option value="dark">다크 모드</option></select></div>
   <div class="setrow"><label>디자인 · 화면 구성</label><button id="setDs">열기</button></div>
   <div class="setrow"><label>분류 설정</label><button id="catSetBtn">열기</button></div>
   <div class="setrow"><label>캡처 AI 이미지 인식</label><button id="capAiBtn">끔</button></div>
-  <div class="setrow"><label>휴가·외근 표시 팀</label><button id="dashTeamBtn">CM팀</button></div>
   </div></div>
   <div class="sg"><div class="sg-h">알림</div><div class="sg-b">
   <div class="setrow"><label>아침 알림 시각</label><button id="briefOpen">설정</button></div>
@@ -6993,7 +7005,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
+const RELNOTE='설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -10644,7 +10656,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v363';
+const APPVER=/*ver*/'v364';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -11001,6 +11013,7 @@ function openSet(){
   $('setNote').innerHTML=ios&&!standalone
     ?'아이폰에서는 <b>공유 → 홈 화면에 추가</b>로 설치한 뒤 열어야 알림이 동작합니다.'
     :'앱을 최근에 연 상태에서 설정한 시각이 지나면 알림이 울립니다. 며칠 열지 않으면 알림이 가지 않습니다.';
+  try{setCatShow(null);}catch(_){}
   $('setPop').classList.add('open');$('popBack').classList.add('open');
 }
 function paintCatBtn(){
@@ -12356,6 +12369,17 @@ $('freshBtn').onclick=()=>{
   setTimeout(()=>location.replace(location.pathname+'?v='+Date.now()),250);
 };
 $('setBtn').onclick=openSet;
+/* 설정: 대분류 목록 → 선택하면 해당 옵션만 */
+(function(){const pop=$('setPop'),menu=$('setMenu'),back=$('setBack');if(!pop||!menu||!back)return;
+  const gs=[...pop.querySelectorAll(':scope>.sg')];
+  const ut=gs.find(g=>g.querySelector('.sg-h').textContent.trim()==='유틸리티'),an=pop.querySelector(':scope>.setrow.phonly');
+  if(ut&&an){an.classList.remove('phonly');ut.querySelector('.sg-b').appendChild(an);}
+  const al=gs.find(g=>g.querySelector('.sg-h').textContent.trim()==='알림'),nt=$('setNote');if(al&&nt)al.appendChild(nt);
+  const sum=g=>[...g.querySelectorAll('.setrow label')].slice(0,4).map(l=>l.textContent.trim()).join(' · ');
+  menu.innerHTML=gs.map((g,i)=>`<button type="button" data-sc="${i}"><b>${g.querySelector('.sg-h').textContent}</b><span>${sum(g)}</span><i>›</i></button>`).join('');
+  window.setCatShow=i=>{gs.forEach((g,k)=>g.classList.toggle('cur',k===i));pop.classList.toggle('incat',i!=null);back.hidden=i==null;try{pop.scrollTop=0;}catch(_){}};
+  menu.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b)setCatShow(+b.dataset.sc);});
+  back.onclick=()=>setCatShow(null);setCatShow(null);})();
 $('loginTop').onclick=()=>{try{closeFind();}catch(_){}renderAuth();$('authSheet').classList.add('open');};
 $('acctBtn').onclick=()=>{closeFind();renderAuth();$('authSheet').classList.add('open');};
 /* ── 휴대폰 설치 안내 (안드로이드 / 아이폰) ── */
