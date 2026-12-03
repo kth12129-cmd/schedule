@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v373">
+<meta name="app-ver" content="v374">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3677,6 +3677,22 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #findBtn2 svg,#wkBtn .st svg,#priBtn .st svg{width:21px;height:21px;display:block;flex:none}
 #wkBtn .st,#priBtn .st{display:inline-flex;align-items:center;justify-content:center}
 #pgBar svg{width:24px;height:24px;stroke-width:1.9}
+
+.navbar{position:relative;flex-wrap:nowrap!important;gap:6px!important}
+.navbar>.hsec-cal{flex:0 1 auto!important;width:auto!important;min-width:0;flex-wrap:nowrap!important;gap:4px;align-items:center}
+.hsec-cal::after{display:none!important}
+.hsec-cal .mo-btn{font-size:24px!important;font-weight:650!important;letter-spacing:-.04em}
+.hsec-cal .yr-btn{font-size:17px!important;font-weight:500!important;color:var(--ink-2);letter-spacing:-.02em}
+.navbar>.hsec-memo{order:9;flex:0 0 auto!important;margin-left:auto!important;justify-content:flex-end!important;overflow:visible!important;position:static;gap:4px}
+#moreBtn{order:99!important;white-space:nowrap;flex:none}
+.navbar>.hsec-memo.open{position:absolute;right:10px;top:50%;transform:translateY(-50%);max-width:calc(100% - 20px);overflow-x:auto!important;flex-wrap:nowrap!important;background:var(--surface)!important;padding:4px!important;border-radius:8px;box-shadow:0 2px 12px #0002;z-index:5;justify-content:flex-start!important}
+.hsec-memo.open #miniBtn{display:none!important}
+#priHide{margin:0!important;white-space:nowrap;font-size:12px}
+#v-cal .cell .num{font-size:17px!important;font-weight:600}
+#v-cal .cell .evs{gap:3px;padding:0 2px 3px}
+#v-cal .cell .ev{flex:none;min-height:0;height:auto!important;line-height:1.35;padding:2px 2px}
+#v-cal .cell .evt{font-size:12px!important;letter-spacing:-.025em;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+@media(max-width:660px){.navbar>.hsec-memo.open .hbtn.seg{padding:0 9px!important}}
 </style></head>
 <body>
 
@@ -3705,12 +3721,12 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
       <button class="mo-btn tip-l" id="moBtn" data-tip="연도 보기로 전환 (트랙패드 축소 · Ctrl+휠)"><span id="mTitle">9월</span></button>
       <button class="yr-btn" id="yrBtn" data-tip="연도 선택"><span id="yTitle">2026</span><span class="cv">▾</span></button>
       <div class="arrows"><button class="arrow" id="prev" data-tip="이전">‹</button><button class="arrow" id="next" data-tip="다음">›</button></div>
-      <span class="zlab"></span><button class="hbtn txt" id="priHide" aria-pressed="false" data-tip="중요 표시한 일정을 달력·목록에서 숨기기">중요 숨기기</button>
+      <span class="zlab"></span>
     </div>
     <div class="hsec hsec-list"><div class="lay" id="layBar"><button data-l="focus">한눈에</button><button data-l="split">분할</button><button data-l="cal">달력</button><button data-l="list">목록</button></div></div>
     <div class="hsec hsec-memo">
       <span class="hspace"></span>
-      <button class="hbtn seg" id="moreBtn" type="button" aria-expanded="false"><span>더 보기 ▸</span></button>
+      <button class="hbtn seg" id="moreBtn" type="button" aria-expanded="false"><span>◂ 더 보기</span></button><button class="hbtn seg" id="priHide" aria-pressed="true" data-tip="중요 일정 표시 전환">중요 표시</button>
       <button class="hbtn" id="zoomOut" data-tip="원래 크기로">⤡</button>
       <button class="hbtn" id="viewBtn" data-tip="볼 팀">👥</button>
       <button class="hbtn" id="tmBtn" data-tip="조직도 · 팀 업무 현황">👥</button>
@@ -6665,7 +6681,7 @@ function renderMonth(){
   const g=$('grid');
   const vk=view.getFullYear()*12+view.getMonth();
   const H=g.clientHeight||540;
-  const rowH=Math.max(innerWidth<=660?58:78,Math.floor(H/6));
+  const rowH=innerWidth<=660?Math.max(100,Math.ceil(H/4.5)):Math.max(100,Math.ceil(H/5));
   let c,off=0;
   if(calStart&&vk===calKey){ // 스크롤 위치 유지 (일정 수정 등)
     const r=Math.floor(g.scrollTop/calRowH);off=g.scrollTop-r*calRowH;
@@ -6758,7 +6774,7 @@ function calShow(k){
 }
 (function(){const v=document.getElementById('v-cal');if(!v||!window.ResizeObserver)return;let last=0;
   const fit=()=>{if(innerWidth>660){document.documentElement.style.removeProperty('--calh');document.documentElement.style.removeProperty('--rowh');return;}
-    const h=v.clientHeight-4;if(h>200&&Math.abs(h-last)>1){last=h;document.documentElement.style.setProperty('--calh',h+'px');document.documentElement.style.setProperty('--rowh',Math.max(52,Math.floor((h-84)/6))+'px');try{if(tab==='cal')renderMonth();}catch(e){}}};
+    const h=v.clientHeight-4;if(h>200&&Math.abs(h-last)>1){last=h;document.documentElement.style.setProperty('--calh',h+'px');document.documentElement.style.setProperty('--rowh',Math.max(100,Math.ceil((h-84)/4.5))+'px');try{if(tab==='cal')renderMonth();}catch(e){}}};
   new ResizeObserver(fit).observe(v);addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));setTimeout(fit,100);})();
 document.getElementById('capTop').addEventListener('click',()=>{const b=document.getElementById('imgBtn');if(b)b.click();});
 (function(){let t=null,fired=false;const box=()=>document.getElementById('dsSheet');
@@ -8514,7 +8530,7 @@ $('yearWrap').addEventListener('mouseleave',()=>{zMonth=null;});
   st.classList.remove('seg','txt','hbtn');st.classList.add('setTop');lg.parentNode.insertBefore(st,lg);})();
 /* 폰: 기능 목록 접기/펼치기 */
 (function(){const mb=document.getElementById('moreBtn'),box=mb&&mb.parentNode;if(!mb)return;
-  const set=o=>{box.classList.toggle('open',o);if(o){box.scrollLeft=0;let i=0;box.querySelectorAll('.hbtn.seg').forEach(b=>{if(b!==mb&&b.id!=='setBtn')b.style.setProperty('--i',i++);});}mb.setAttribute('aria-expanded',o);mb.firstChild.textContent=o?'닫기':'더 보기 ▸';};
+  const set=o=>{box.classList.toggle('open',o);if(o){box.scrollLeft=0;let i=0;box.querySelectorAll('.hbtn.seg').forEach(b=>{if(b!==mb&&b.id!=='setBtn')b.style.setProperty('--i',i++);});}mb.setAttribute('aria-expanded',o);mb.firstChild.textContent=o?'닫기 ▸':'◂ 더 보기';};
   mb.addEventListener('click',e=>{e.stopPropagation();const hov=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;set(hov?true:!box.classList.contains('open'));});
   /* PC: 커서를 대면 스르륵 열리고, 벗어나면 잠시 뒤 접힘 */
   if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){
@@ -9898,7 +9914,7 @@ function paintView(){
   const b=$('viewBtn');b.classList.toggle('act',viewWho!=='me');
   b.dataset.tip=viewWho==='me'?'내 일정만 표시 중 · 눌러서 팀 보기':viewWho==='all'?'팀 전체 일정 표시 중':/^g:/.test(viewWho)?'선택한 팀 일정 표시 중':'선택한 팀원 일정 표시 중';
 }
-function paintPriHide(){const b=$('priHide');if(!b)return;b.classList.toggle('act',hidePri);b.setAttribute('aria-pressed',hidePri);b.textContent=hidePri?'중요 보이기':'중요 숨기기';}
+function paintPriHide(){const b=$('priHide');if(!b)return;b.classList.toggle('act',!hidePri);b.setAttribute('aria-pressed',String(!hidePri));b.textContent='중요 표시';}
 $('priHide').onclick=()=>{hidePri=!hidePri;try{localStorage.setItem('hidePri',hidePri?'1':'0');}catch(_){}paintPriHide();redrawAll();try{renderBanner();}catch(_){}toastMsg(hidePri?'중요 일정을 숨겼어요':'중요 일정을 다시 표시합니다');};
 paintPriHide();
 (function(){const L=$('list');let t=null;
@@ -10674,7 +10690,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v373';
+const APPVER=/*ver*/'v374';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
