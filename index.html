@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v329">
+<meta name="app-ver" content="v330">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -553,7 +553,7 @@ textarea.memo{flex:1;min-height:0;width:100%;resize:none;background:var(--field)
 .oa-row .e{color:var(--ink-3);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .oa-row.on .n{color:var(--ink)}.oa-row:not(.on) .n{color:var(--ink-3)}
 .oa-sw{width:18px;height:18px;accent-color:#1f7a4d;cursor:pointer}
-.dbscr{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin:0 -4px;padding:0 4px 6px}.dbtl{margin-top:8px}.dbtrow>.dbnm,.dbax>.dbnm{position:sticky;left:0;z-index:1;background:var(--surface)}.dbax,.dbtrow{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center}
+.dbscr{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin:0 -4px;padding:0 4px 6px}.dbtl{margin-top:8px}.dbwrap{display:flex;align-items:flex-start;gap:8px;margin-top:8px}.dbnames{flex:none;width:84px}.dbnames .dbsp{display:block;height:14px}.dbnames .dbnr{display:flex;align-items:center;height:32px}.dbwrap .dbscr{flex:1;min-width:0;margin:0;padding:0 0 6px}.dbwrap .dbtl{margin-top:0}.dbwrap .dbax,.dbwrap .dbtrow{display:block}.dbwrap .dbtrow{padding:3px 0}.dbax,.dbtrow{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center}
 .dbtr{position:relative;height:26px;background:color-mix(in srgb,var(--ink-3) 7%,transparent);border-radius:6px}.dbax .dbtr{height:14px;background:none}
 .dbax .dbtr span{position:absolute;transform:translateX(-50%);font-size:10.5px;color:var(--ink-3)}
 .dbtrow{padding:3px 0}.dbnm{font-size:13px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -6815,7 +6815,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='화면은 하나로 정리했어요(오늘·메모·달력·팀). 통합 일정 화면과 화면 버전 선택은 없앴어요. 휴가·외근 시간별 표는 좌우로 밀어 보고, 분류 창은 아래로 끌면 내려가요.';
+const RELNOTE='휴가·외근 시간별 표에서 이름은 왼쪽에 고정하고 시간 막대만 좌우로 움직여요. 이제 이름과 막대가 겹치지 않아요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8708,8 +8708,8 @@ function dashBox(k){
     rows.forEach(x=>{S=Math.min(S,Math.floor(x.g[0]/60)*60);E=Math.max(E,Math.ceil(x.g[1]/60)*60);});
     rows.sort((x,y)=>x.g[0]-y.g[0]||x.g[1]-y.g[1]||x.r.name.localeCompare(y.r.name,'ko'));
     const W=E-S;let ticks='';for(let h=S/60;h<=E/60;h+=(W>600?2:1))ticks+=`<span style="left:${(h*60-S)/W*100}%">${String(h).padStart(2,'0')}</span>`;
-    body=`<div class="dbscr"><div class="dbtl" style="min-width:${Math.round(W/60*46+100)}px"><div class="dbax"><span class="dbnm"></span><div class="dbtr">${ticks}</div></div>`+rows.map(x=>{const l=(x.g[0]-S)/W*100,w=Math.max(3,(x.g[1]-x.g[0])/W*100);
-      return `<div class="dbtrow"><span class="dbnm">${nm(x.r)}</span><div class="dbtr"><i class="dbbar" style="left:${l}%;width:${w}%;--c:${col(x.r.status)}" title="${esc(x.r.name+' · '+x.r.status+' '+dashClk(x.g[0])+'~'+dashClk(x.g[1]))}">${esc(x.r.status)}${x.r.place?' · '+esc(x.r.place):''}</i></div></div>`;}).join('')+'</div></div>';
+    body=`<div class="dbwrap"><div class="dbnames"><span class="dbsp"></span>${rows.map(x=>`<span class="dbnm dbnr">${nm(x.r)}</span>`).join('')}</div><div class="dbscr"><div class="dbtl" style="min-width:${Math.round(W/60*46+40)}px"><div class="dbax"><div class="dbtr">${ticks}</div></div>`+rows.map(x=>{const l=(x.g[0]-S)/W*100,w=Math.max(3,(x.g[1]-x.g[0])/W*100);
+      return `<div class="dbtrow"><div class="dbtr"><i class="dbbar" style="left:${l}%;width:${w}%;--c:${col(x.r.status)}" title="${esc(x.r.name+' · '+x.r.status+' '+dashClk(x.g[0])+'~'+dashClk(x.g[1]))}">${esc(x.r.status)}${x.r.place?' · '+esc(x.r.place):''}</i></div></div>`;}).join('')+'</div></div></div>';
   }else{
     body=ord.map(s=>{const rs=by[s].slice().sort((x,y)=>x.name.localeCompare(y.name,'ko'));
       return `<div class="dbg" style="--c:${col(s)}"><div class="dbgh"><i></i>${esc(s)} <b>${new Set(rs.map(r=>r.team+'|'+r.name)).size}명</b></div>`+
@@ -10403,7 +10403,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v329';
+const APPVER=/*ver*/'v330';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
