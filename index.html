@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v375">
+<meta name="app-ver" content="v376">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3723,6 +3723,13 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #catList .crow[data-ci] .cto{grid-column:1;overflow:visible;font-size:10px}
 #catList .crow[data-ci] .cic:not(.del){grid-column:4;grid-row:2}
 }
+#vocSheet .sheet-bar{border-bottom:3px solid var(--navy)}
+#vocBody .vrow{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left}
+#vocBody .vt{font-size:15px;font-weight:650;line-height:1.5}
+#vocBody .vm{gap:6px;flex-wrap:wrap}
+#vocBody .vguide p{margin:6px 0 0}
+#vocBody .vbtn{min-height:36px}
+#briefSheet .bp-n{padding:14px;border-radius:16px}
 </style></head>
 <body>
 
@@ -8377,12 +8384,7 @@ function vocRender(){
 }
 function vocWrite(){
   $('vocBody').innerHTML=`<div class="voc-top"><button class="vbtn alt sm" id="vBack">← 목록</button></div>
-  <div class="vguide"><b>이렇게 적어 주시면 바로 반영할 수 있어요</b>
-    <ol><li><b>어디서</b> 화면과 버튼 이름 (예: 일정 목록 › 체크 원)</li><li><b>지금 상황</b> 눌렀더니 어떻게 되는지</li><li><b>원하는 모습</b> 어떻게 되면 좋은지</li></ol>
-    <div class="ex">제목  일정 목록에서 완료 체크가 한 번에 안 돼요
-어디서  일정 목록 › 체크 원
-지금  두 번 눌러야 체크가 돼요
-원하는 모습  한 번 누르면 바로 완료되고, 취소는 다시 누르기</div></div>
+  <div class="vguide"><b>여러분의 의견을 기다립니다.</b><p>불편한 점이나 개선하고 싶은 기능을 자유롭게 남겨 주세요.</p></div>
   <div class="vf">
     <label>분류</label><select id="vfKind">${Object.entries(VK).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select>
     <label>제목 <small>(80자 이내)</small></label><input id="vfTitle" maxlength="80" placeholder="한 줄로 요약해 주세요">
@@ -10718,7 +10720,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v375';
+const APPVER=/*ver*/'v376';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -11067,7 +11069,7 @@ function openSet(){
   $('impRem').value=String(store.settings.impRem===undefined?30:store.settings.impRem);$('impTeam').checked=!!store.settings.impTeam;
   $('briefOn').checked=!!store.settings.briefOn;$('briefTime').value=store.settings.briefTime||'07:30';
   const perm=('Notification'in window)?Notification.permission:'unsupported';
-  if(isPC()){$('permBtn2').textContent='기본 켜짐';$('permBtn2').disabled=true;}else{
+  {
   $('permBtn2').textContent=perm==='granted'?'허용됨':perm==='denied'?'차단됨':perm==='unsupported'?'지원 안 함':'허용하기';
   $('permBtn2').disabled=false;}
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -12496,7 +12498,7 @@ $('instBtn').onclick=async()=>{
   try{closeFind();}catch(_){}instRender('pc');$('instSheet').classList.add('open');
 };
 $('briefOn').onchange=()=>{store.settings.briefOn=$('briefOn').checked;store.settingsMt=NOW();save();
-  if($('briefOn').checked&&'Notification'in window&&Notification.permission==='default'){try{Notification.requestPermission();}catch(e){}}};
+  if($('briefOn').checked){pushEnable().then(()=>{renderBP();$('pushMsg').textContent='아침 알림 수신 연결 완료';}).catch(e=>{$('pushMsg').textContent=e.message||String(e);});}};
 $('briefTime').onchange=()=>{store.settings.briefTime=$('briefTime').value||'07:30';store.settingsMt=NOW();save();};
 $('briefNow').onclick=()=>{$('briefSheet').classList.remove('open');openBrief();};
 $('briefOpen').onclick=()=>{closeFind();renderBP();$('briefSheet').classList.add('open');};
@@ -12511,7 +12513,7 @@ function renderBP(){
   $('briefOn').checked=!!st.briefOn;$('briefTime').value=st.briefTime||'07:30';
   $('bpT').textContent=tx.t;$('bpB').textContent=tx.b;
   $('bpWhen').textContent=st.briefOn?`· 매일 ${st.briefTime||'07:30'}`:'· 꺼져 있음';
-  const dev=pushHere();$('pushState').textContent=dev?'켜짐':'꺼짐';$('pushBtn').textContent=dev?'다시 연결':'받기';
+  const dev=pushHere()&&typeof Notification!=='undefined'&&Notification.permission==='granted';$('pushState').textContent=dev?'허용됨':'미연결';$('pushBtn').textContent=dev?'연결 해제':'허용 및 연결';
 }
 const pushHere=()=>{try{return localStorage.getItem('push-on')==='1';}catch(e){return false;}};
 const b64u=x=>{const p='='.repeat((4-x.length%4)%4),r=(x+p).replace(/-/g,'+').replace(/_/g,'/'),a=atob(r);return Uint8Array.from(Array.from(a,c=>c.charCodeAt(0)));};
@@ -12529,7 +12531,7 @@ async function pushEnable(force){
   const j=sub.toJSON(),u=(await SB.auth.getUser()).data.user;
   const r=await SB.from('push_subs').upsert({endpoint:j.endpoint,user_id:u.id,p256dh:j.keys.p256dh,auth:j.keys.auth});
   if(r.error)throw r.error;
-  if(force){try{await SB.from('push_subs').delete().eq('user_id',u.id).neq('endpoint',j.endpoint);}catch(_){}}
+  /* 다른 기기의 알림 연결은 유지 */
   try{localStorage.setItem('push-on','1');}catch(e){}
 }
 
@@ -12580,7 +12582,7 @@ function welcomeMaybe(){
   WL.step=1;WL.added='';WL.push='';wlRender();
 }
 $('pushBtn').onclick=async()=>{const m=$('pushMsg');m.textContent='연결 중…';
-  try{await pushEnable();m.textContent='이 기기로 알림을 받도록 연결했어요. 아래 테스트 버튼을 눌러 보세요.';}
+  try{if(pushHere()&&Notification.permission==='granted'){const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(sub){const result=await SB.from('push_subs').delete().eq('endpoint',sub.endpoint);if(result.error)throw result.error;await sub.unsubscribe();}localStorage.removeItem('push-on');m.textContent='이 기기의 앱 푸시를 해제했습니다. 시스템 권한은 기기 설정에서 변경하세요.';}else{await pushEnable();m.textContent='이 기기로 알림을 받도록 연결했어요.';}}
   catch(e){m.textContent=e.message||String(e);}renderBP();};
 $('pushTest').onclick=async()=>{const m=$('pushMsg');
   if(!pushHere()){m.textContent='먼저 위의 "받기"를 눌러 이 기기를 연결해 주세요.';return;}
@@ -12598,14 +12600,11 @@ $('impRem').onchange=()=>{store.settings.impRem=+$('impRem').value;store.setting
 $('impTeam').onchange=()=>{store.settings.impTeam=$('impTeam').checked;store.settingsMt=NOW();save();if($('impTeam').checked)ncAutoReq();};
 $('alertH').onchange=()=>{store.settings.alertH=+$('alertH').value;store.settingsMt=NOW();save();};
 $('permBtn2').onclick=async()=>{
-  if(isPC())return;
-  if(!('Notification'in window)){toastMsg('이 화면에서는 알림을 지원하지 않아요');return;}
-  if(Notification.permission==='denied'){alert('알림이 차단되어 있어요.\n기기 설정 → 알림 → TY-Scheduler 에서 켜 주세요.');return;}
-  if(Notification.permission==='granted'){
-    toastMsg('서버 알림 연결을 새로 하는 중…');
-    try{await pushEnable(true);toastMsg('알림 연결을 새로 했어요');}catch(e){toastMsg(e.message||'연결하지 못했어요');}
-    try{renderBP();}catch(_){}return;}
-  Notification.requestPermission().then(()=>{openSet();notify();renderBanner();});};
+ if(!('Notification'in window)){alert('아이폰은 홈 화면에 추가한 앱에서 알림을 설정하세요.');return;}
+ if(Notification.permission==='denied'){alert('알림이 차단되어 있습니다. 기기 설정 → 알림 → TY-Scheduler에서 허용해 주세요.');return;}
+ if(Notification.permission==='granted'){closeFind();renderBP();$('briefSheet').classList.add('open');return;}
+ try{await pushEnable();toastMsg('알림 연결 완료');}catch(e){alert(e.message||String(e));}openSet();
+};
 $('testBtn').onclick=()=>{
   if(!('Notification'in window)||Notification.permission!=='granted'){
     if(navigator.vibrate)navigator.vibrate([220,110,220]);
