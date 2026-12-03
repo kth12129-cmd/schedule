@@ -3787,6 +3787,13 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #catPop .pop-title .pclose{width:24px;height:24px;border-radius:5px}
 #catPop .clist button.cur:after{display:none}
 @media(max-width:700px){#catPop{max-height:42dvh}#catPop.big{max-height:75dvh}#catPop .grab{padding:5px 0}#catPop .pop-title{font-size:12px}}
+/* v382: compact category typography and mobile calendar titles */
+#catSheet #catList .crow[data-ci] input[type=text],#catSheet #catList .cfd .cfname{font-size:12px!important;font-weight:550!important;line-height:1.3}
+#catSheet #catList .crow[data-ci].hs{grid-template-columns:11px minmax(0,1fr) 35px 23px 23px 24px 16px 16px!important;gap:3px}
+#catSheet #catList .crow[data-ci] .cfsel{font-size:10px!important;appearance:none;-webkit-appearance:none;width:24px;max-width:24px;text-align:center;color:transparent;background:var(--field);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%237b8494' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:14px}
+#catSheet #catList .cfsel option{color:var(--ink)}
+#catSheet #catList .crow[data-ci]{min-height:30px;grid-template-rows:30px!important}
+@media(max-width:660px){#v-cal .cell .evt{font-size:9.5px!important;font-weight:550;line-height:1.22;letter-spacing:-.025em;-webkit-line-clamp:3}#v-cal .cell .ev{padding:1px 2px;line-height:1.22}#v-cal .cell .evs{gap:2px}}
 </style></head>
 <body>
 
@@ -3829,7 +3836,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
       <button class="hbtn txt" id="vocBtn" hidden style="display:none!important" data-tip="의견 게시판">의견</button>
       <button class="hbtn" id="findBtn" hidden style="display:none!important" data-tip="날짜 찾기">⌕</button>
       <button class="hbtn txt" id="capTop" data-tip="화면을 캡처해서 일정 등록">캡처</button>
-      <button class="hbtn" id="miniBtn" hidden style="display:none!important" data-tip="항상 위 미니 창">⧉</button>
+
       <button class="hbtn txt" id="analyBtn" data-tip="업무 분석 · 업무 사이클·추정">업무 분석</button>
       <button class="hbtn" id="dsBtn" hidden style="display:none!important" data-tip="디자인 · 화면 구성 · 색상">◐</button>
       <button class="hbtn tip-r" id="setBtn" data-tip="동기화·알림 설정">⚙</button>
@@ -7152,7 +7159,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='더보기에서 디자인 버튼을 뺐어요(설정 > 디자인에서 열어요). 더보기에서 연동 버튼을 뺐어요(설정 > 타 캘린더 연동에서 열어요). 더보기에서 미니창 버튼을 빼고 설정 > 유틸리티에서 열도록 했어요. 더보기의 휴가·외근·의견·검색도 같은 곳에서 열어요. 메인 화면에는 내 일정만 보여요(팀원 일정은 팀 탭에서만 확인). 설정 > 디자인에는 화면 구성만 남겼어요. 입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
+const RELNOTE='미니창은 설정 > 유틸리티에서만 표시하며 미지원 기기는 PC 전용으로 안내합니다. 분류 설정 글자 크기와 폴더 선택 버튼을 정리하고 모바일 달력 일정 제목을 작게 표시합니다. 더보기에서 디자인 버튼을 뺐어요(설정 > 디자인에서 열어요). 더보기에서 연동 버튼을 뺐어요(설정 > 타 캘린더 연동에서 열어요). 더보기에서 미니창 버튼을 빼고 설정 > 유틸리티에서 열도록 했어요. 더보기의 휴가·외근·의견·검색도 같은 곳에서 열어요. 메인 화면에는 내 일정만 보여요(팀원 일정은 팀 탭에서만 확인). 설정 > 디자인에는 화면 구성만 남겼어요. 입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8597,7 +8604,7 @@ $('yearWrap').addEventListener('mouseleave',()=>{zMonth=null;});
   IC.vocBtn=S('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>');
   IC.capTop=S('<path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>');
   IC.analyBtn=S('<path d="M4 19V9M10 19V5M16 19v-7M3 19.5h18"/><path d="m4 7 5-3 4 3 7-4"/>');
-  const LB={calBtn:'연동',vacBtn:'휴가ㆍ외근',viewBtn:'팀',tmBtn:'조직도',dsBtn:'디자인',vocBtn:'의견',findBtn:'검색',capTop:'캡처',miniBtn:'미니창',analyBtn:'업무 분석',setBtn:'설정'};
+  const LB={calBtn:'연동',vacBtn:'휴가ㆍ외근',viewBtn:'팀',tmBtn:'조직도',dsBtn:'디자인',vocBtn:'의견',findBtn:'검색',capTop:'캡처',analyBtn:'업무 분석',setBtn:'설정'};
   Object.keys(LB).forEach(id=>{const b=document.getElementById(id);if(!b)return;
     b.classList.remove('txt');b.classList.add('seg');b.innerHTML=(IC[id]||'')+'<span>'+LB[id]+'</span>';});
   const cur=()=>document.documentElement.getAttribute('data-theme')||'light';
@@ -10775,7 +10782,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v381';
+const APPVER=/*ver*/'v382';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -11628,8 +11635,7 @@ async function openMini(){
     save();inp.value='';renderMini();renderDay();renderMonth();renderBanner();});
   pipWin.addEventListener('pagehide',()=>{pipWin=null;pipHost=null;});
 }
-$('miniBtn').onclick=openMini;
-if(!MINI_OK){$('miniBtn').style.display='none';$('miniRow').style.display='none';}
+if(!MINI_OK){$('miniOpen2').textContent='PC 전용';$('miniOpen2').disabled=true;}
 $('miniOpen2').onclick=()=>{try{$('setPop').classList.remove('open');$('popBack').classList.remove('open');}catch(e){}openMini();};
 $('findOpen2').onclick=()=>{try{$('setPop').classList.remove('open');$('popBack').classList.remove('open');}catch(e){}openFind(false);};
 
