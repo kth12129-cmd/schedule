@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v345">
+<meta name="app-ver" content="v346">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3516,6 +3516,23 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #an2 .anPredRow b{overflow-wrap:anywhere}#an2 .anRule{margin:16px 0;color:var(--ink-2);font-size:12px}#an2 .anRule summary{cursor:pointer;padding:8px 0}
 #an2 .an2top{margin:10px 0}#an2 .evmore i{background:#777!important}
 #an2 .wkhd .sun,#an2 .wkhd .sat{color:var(--ink-2)!important}
+</style><style>
+#findPop{border-radius:16px;padding:14px;box-shadow:0 10px 32px #0003}
+#findPop .kwhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:17px}
+#findPop .kwhead button{background:none;border:0;color:var(--ink-2);padding:8px}
+#findPop #kwQ{border-radius:9px;background:var(--field);border:1px solid var(--line);font-size:16px}
+#findPop .kwdate{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+#findPop .picker{margin-bottom:6px}#findPop .go{min-height:36px;padding:6px}
+#findPop .quick{gap:4px}#findPop .quick button{font-size:11px;padding:6px}
+#kwRes .kwr{padding:10px 4px}#kwRes .kwt{font-weight:600;word-break:normal;overflow-wrap:anywhere}
+#kwRes mark{background:transparent;color:var(--navy);font-weight:800}
+#kwRes .kwapply{width:100%;border:0;border-radius:8px;background:var(--navy);color:var(--surface);padding:10px;margin:4px 0;font-weight:650}
+#kwClear{border:0;background:none;color:var(--navy);padding:8px}
+#kwActiveBar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);left:50%;transform:translateX(-50%);z-index:65;max-width:90vw;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:4px 10px;box-shadow:0 2px 8px #0002;display:flex;align-items:center;gap:8px;font-size:12px}
+#kwActiveBar[hidden],#kwClear[hidden]{display:none!important}#kwActiveBar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#kwActiveBar button{border:0;background:none;color:var(--ink);font-size:20px}
+.kwflash{--stc:4,26,114;animation:stPulse 1.4s ease-in-out infinite!important;opacity:1!important;outline:1px solid var(--navy);outline-offset:-1px;border-radius:4px}
+.kwday{--stc:4,26,114;animation:stNum 1.4s ease-in-out infinite!important;outline:1px solid var(--navy)}
+@media(prefers-reduced-motion:reduce){.kwflash,.kwday{animation:none!important;outline:2px solid var(--navy)}}
 </style></head>
 <body>
 
@@ -3829,12 +3846,12 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 </div>
 <!-- 찾기 팝오버 -->
 <div id="brief" style="display:none;position:fixed;inset:0;z-index:9000;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0d111b"></div>
-<div class="pop-back" id="popBack"></div>
+<div id="kwActiveBar" hidden><span></span><button type="button" aria-label="검색 강조 해제">×</button></div><div class="pop-back" id="popBack"></div>
 <div class="pop" id="findPop">
-  <div class="pop-title">키워드로 일정 찾기</div>
-  <input id="kwQ" type="search" placeholder="예) 노무비, 가마지천, 동절기" autocomplete="off" enterkeyhint="search">
-  <div id="kwRes"></div>
-  <div class="pop-title" style="margin-top:12px">날짜로 이동</div>
+  <div class="kwhead"><b>일정 찾기</b><button type="button" id="kwClose">닫기</button></div>
+  <input id="kwQ" type="search" placeholder="일정 또는 현장명 검색" autocomplete="off" enterkeyhint="search">
+  <div id="kwRes"></div><button type="button" id="kwClear" hidden>검색 강조 해제</button>
+  <div class="pop-title kwdate">날짜 이동</div>
   <div class="picker"><select id="pY"></select><select id="pM"></select><select id="pD"></select></div>
   <button class="go" id="goDate">이동</button>
   <div class="quick"><button data-j="0">오늘</button><button data-j="1">내일</button><button data-j="7">다음 주</button>
@@ -6883,7 +6900,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='버튼 이름을 바꿨어요: 팀 선택 → 팀, 팀 → 조직도. 휴가·외근을 건설사업본부 전체로 볼 수 있게 했어요(팀 창 맨 위). 전체를 고르면 시간표 이름 배경이 팀별로 달라요. 업무 분석을 흑백 중심으로 정리하고 AI 예측 일정만 빨간 점선으로 강조했어요.';
+const RELNOTE='검색창을 간결하게 정리하고 키워드에 해당하는 일정을 달력에서 강조합니다. 버튼 이름을 바꿨어요: 팀 선택 → 팀, 팀 → 조직도. 휴가·외근을 건설사업본부 전체로 볼 수 있게 했어요(팀 창 맨 위). 전체를 고르면 시간표 이름 배경이 팀별로 달라요. 업무 분석을 흑백 중심으로 정리하고 AI 예측 일정만 빨간 점선으로 강조했어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -6927,7 +6944,7 @@ function renderYear(){
   let h='';for(let m=0;m<12;m++)h+=miniMonth(yearView,m,null);
   $('yearWrap').innerHTML=h;
 }
-function renderDay(){try{memoMaterialize();}catch(_){}setTimeout(()=>{try{pickPaint();}catch(_){}},0);
+function renderDay(){setTimeout(kwPaint,0);try{memoMaterialize();}catch(_){}setTimeout(()=>{try{pickPaint();}catch(_){}},0);
   
   const d=fromYmd(sel);
   const holN=holOf(sel);
@@ -8453,7 +8470,7 @@ function stItems(k){const [a,b]=stBounds();return store.items.filter(i=>inView(i
 function stPaint(){const g=$('grid');if(!g)return;
   g.querySelectorAll('.stf').forEach(e=>e.classList.remove('stf','stf-done','stf-miss','stf-pm'));
   g.querySelectorAll('.stnum').forEach(e=>e.classList.remove('stnum','stnum-done','stnum-miss','stnum-pm'));
-  if(!stFl)return;const ids=new Set(stItems(stFl).map(i=>i.id));if(!ids.size)return;const [a,b]=stBounds();
+  kwPaint();if(!stFl)return;const ids=new Set(stItems(stFl).map(i=>i.id));if(!ids.size)return;const [a,b]=stBounds();
   g.querySelectorAll('.cell[data-d]').forEach(c=>{const k=c.dataset.d;if(k<a||k>b)return;
     const want=ordItems(k).filter(i=>ids.has(i.id)&&i.date===k);if(!want.length)return;
     const vis=new Set();c.querySelectorAll('.ev[data-drag]').forEach(e=>{if(e.style.display==='none')return;if(ids.has(e.dataset.drag)){vis.add(e.dataset.drag);e.classList.add('stf','stf-'+stFl);}});
@@ -9283,6 +9300,10 @@ function fillDays(keep){const y=+$('pY').value,m=+$('pM').value,last=new Date(y,
   for(let i=1;i<=last;i++)h+=`<option value="${i}"${i===keep?' selected':''}>${i}일</option>`;$('pD').innerHTML=h;}
 let moveTarget=null;
 const WDN=['일','월','화','수','목','금','토'];
+let kwActive='';
+function kwMatch(i,q){const hay=[i.title,i.note,...catsOf(i).map(c=>c.name)].join(' ').toLowerCase();return q.split(/\s+/).filter(Boolean).every(w=>hay.includes(w));}
+function kwPaint(){const g=$('grid');if(!g)return;document.querySelectorAll('.kwflash,.kwday').forEach(e=>e.classList.remove('kwflash','kwday'));if(!kwActive)return;const ids=new Set(store.items.filter(i=>kwMatch(i,kwActive)).map(i=>String(i.id)));g.querySelectorAll('.cell[data-d]').forEach(c=>{const visible=new Set();c.querySelectorAll('.ev[data-drag]').forEach(e=>{if(e.style.display!=='none'&&ids.has(e.dataset.drag)){e.classList.add('kwflash');visible.add(e.dataset.drag);}});if(ordItems(c.dataset.d).some(i=>ids.has(String(i.id))&&!visible.has(String(i.id))))c.querySelector('.num')?.classList.add('kwday');});document.querySelectorAll('.item[data-id]').forEach(e=>{if(ids.has(e.dataset.id))e.classList.add('kwflash');});}
+function kwSet(q){kwActive=q; $('kwClear').hidden=!q;const b=$('kwActiveBar');if(b){b.hidden=!q;b.querySelector('span').textContent=q?'검색: '+q:'';}kwPaint();}
 function kwSearch(){
   const q=($('kwQ').value||'').trim().toLowerCase(),box=$('kwRes');
   if(!q){box.innerHTML='';return;}
@@ -9300,15 +9321,17 @@ function kwSearch(){
   rows.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
   if(!rows.length){box.innerHTML='<div class="kwn">일치하는 기록이 없습니다.</div>';return;}
   const shown=rows.slice(0,60);
-  box.innerHTML='<div class="kwn">'+rows.length+'건 (최근 순)</div>'+shown.map(r=>{
+  box.innerHTML='<button type="button" class="kwapply" data-kwall>달력에서 '+rows.length+'건 찾기</button><div class="kwn">검색 결과 · 최근 순</div>'+shown.map(r=>{
     const d=fromYmd(r.d);
     return `<button class="kwr" data-d="${r.d}"><div class="kwd">${r.d.replace(/-/g,'.')} (${WDN[d.getDay()]})${r.time?' · '+r.time:''}</div>`+
       `<div class="kwt${r.done?' done':''}">${hl(r.t)}</div>`+(r.sub?`<div class="kwd">${hl(r.sub)}</div>`:'')+`</button>`;}).join('')+
     (rows.length>60?'<div class="kwn">상위 60건만 표시 · 키워드를 더 입력해 좁혀 보세요</div>':'');
 }
 $('kwQ').addEventListener('input',kwSearch);
-$('kwRes').addEventListener('click',e=>{const b=e.target.closest('.kwr');if(!b)return;
-  const k=b.dataset.d;closeFind();goto(k);});
+$('kwRes').addEventListener('click',e=>{const all=e.target.closest('[data-kwall]');if(all){const q=$('kwQ').value.trim().toLowerCase();const hits=store.items.filter(i=>kwMatch(i,q)).sort((a,b)=>b.date.localeCompare(a.date));kwSet(q);closeFind();if(hits.length){const k=hits.find(i=>i.date===sel)||hits.find(i=>i.date>=TODAY)||hits[0];goto(k.date);try{if(typeof calShow==='function')calShow(k.date);}catch(_){}}kwPaint();return;}const b=e.target.closest('.kwr');if(!b)return;
+  const k=b.dataset.d;kwSet($('kwQ').value.trim().toLowerCase());closeFind();goto(k);kwPaint();});
+$('kwActiveBar').querySelector('button').onclick=()=>{kwSet('');$('kwQ').value='';kwSearch();};$('kwClose').onclick=closeFind;$('kwClear').onclick=()=>{kwSet('');$('kwQ').value='';kwSearch();};
+$('kwQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('kwRes').querySelector('[data-kwall]')?.click();}});
 function openFind(up){moveTarget=null;$('goDate').textContent='이동';fillPicker();
   setTimeout(()=>{try{$('kwQ').focus();}catch(e){}},60);kwSearch();
   $('findPop').classList.toggle('up',!!up);
@@ -10499,7 +10522,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v345';
+const APPVER=/*ver*/'v346';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
