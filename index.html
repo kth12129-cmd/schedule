@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v351">
+<meta name="app-ver" content="v352">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3510,7 +3510,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 @keyframes anPredPulse{0%,100%{opacity:1}50%{opacity:.55}}
 @media(prefers-reduced-motion:reduce){#an2 .pt.ghost,#an2 .mk2{animation:none!important}}
 #an2 .mk2{outline:1px dashed #d21f30!important;color:#c51629!important;animation:anPredPulse 1.8s ease-in-out infinite}
-#an2 .bs i:not(.fu),#an2 .tb i{background:#45474c!important}
+#an2 .bs i:not(.fu){border-radius:0}
 #an2 .bs i.fu{background:transparent!important;border:1px dashed #d21f30!important}
 #an2 .anPredTitle{color:#c51629;font-size:15px}
 #an2 .anPredRow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:10px 0;color:#c51629;font-size:13px}
@@ -6924,7 +6924,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요.';
+const RELNOTE='업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9974,6 +9974,8 @@ function an2Cal(pats){
       h+=`<div class="an2h">${m0.getFullYear()}년 ${m0.getMonth()+1}월</div>${an2Wk}`;
       for(let k=startOfWeek(ymd(m0));k<=ymd(m1);k=addDays(k,7))h+=weekBlock(k,D.spans,D.byDay,m0.getMonth(),true);});}
   return h+'<div class="mono"><span>검정 = 등록 일정 · 빨간 점선 = 예측 일정</span></div></div>';}
+const AN2PAL=['#14265D','#304B80','#4B6898','#6985B0','#91A6C5','#BCCBDD'];
+function an2Color(id){const n=store.cats.findIndex(c=>c.id===id);return AN2PAL[n<0?5:n%5];}
 function an2Chart(pats){
   const r=an2Range();
   if(AN2.scale==='year'){
@@ -9986,14 +9988,14 @@ function an2Chart(pats){
     const tot=cnt.map(o=>Object.values(o).reduce((a,b)=>a+b,0)),mx=Math.max(1,...tot.map((t,i)=>t+fut[i]));
     let bars='';
     for(let m=0;m<12;m++){
-      const seg=Object.entries(cnt[m]).map(([id,n])=>{const c=store.cats.find(x=>x.id===id);return `<i style="height:${n/mx*100}%;background:${c?cCol(c):'var(--ink-3)'}" title="${esc(c?c.name:'')} ${n}건"></i>`;}).join('');
+      const seg=Object.entries(cnt[m]).map(([id,n])=>{const c=store.cats.find(x=>x.id===id);return `<i style="height:${n/mx*100}%;background:${an2Color(id)}" title="${esc(c?c.name:'')} ${n}건"></i>`;}).join('');
       bars+=`<div class="bc"><b>${tot[m]+fut[m]||''}</b><div class="bs">${fut[m]?`<i class="fu" style="height:${fut[m]/mx*100}%"></i>`:''}${seg}</div><span>${m+1}월</span></div>`;}
     an2Items().forEach(i=>{if(fromYmd(i.date).getFullYear()!==y)return;const k=AN2.map[i.id];if(!k)return;(grp[k]=grp[k]||{t:an2Name(i.title),n:0,c:catColor(i)}).n++;});
     const sum=tot.reduce((a,b)=>a+b,0),fs=fut.reduce((a,b)=>a+b,0);sumAll+=sum;
     cards+=`<div class="card an2c"><div class="an2h">${y}년 월별 건수 <em>한 일 ${sum}건 · 예상 ${fs}건</em></div><div class="bars yr">${bars}</div></div>`;});
     const top=Object.values(grp).sort((a,b)=>b.n-a.n).slice(0,8),tm=top.length?top[0].n:1;
-    return `${cards}<div class="mono"><span>막대 = 분류별 한 일</span><span>옅은 점선 = 예상</span></div>
-      <div class="an2s">가장 많이 한 일</div><div class="fl">${top.map((t,i)=>`<div class="tr"><span class="rk">${i+1}</span><span class="ft">${esc(t.t)}</span><span class="tb"><i style="width:${t.n/tm*100}%;background:${t.c}"></i></span><b>${t.n}건</b></div>`).join('')||'<div class="an2e">이 기간의 기록이 없습니다.</div>'}</div>`;}
+    return `${cards}<div class="mono"><span>실선 = 등록 일정</span><span>옅은 점선 = 예상</span></div>
+      <div class="an2s">가장 많이 한 일</div><div class="fl">${top.map((t,i)=>`<div class="tr"><span class="rk">${i+1}</span><span class="ft">${esc(t.t)}</span><span class="tb"><i style="width:${t.n/tm*100}%;background:${AN2PAL[i%6]}"></i></span><b>${t.n}건</b></div>`).join('')||'<div class="an2e">이 기간의 기록이 없습니다.</div>'}</div>`;}
   return an2DayChart(pats);}
 function an2Rng(ds){ // 연속한 날짜를 '11월 1~4일, 30일' 형태로
   const o=[];let st=null,pv=null;
@@ -10009,14 +10011,14 @@ function an2DayChart(pats){
   const real={},ghost={};
   an2Items().forEach(i=>{if(i.date<r.from||i.date>r.to)return;(real[i.date]=real[i.date]||[]).push(i);});
   const ghAll=an2Ghosts(addDays(r.to,45));
-  ghAll.forEach(p=>{if(p.date>=r.from&&p.date<=r.to&&!(real[p.date]||[]).length)(ghost[p.date]=ghost[p.date]||[]).push(p);});
+  ghAll.forEach(p=>{if(p.date>=r.from&&p.date<=r.to)(ghost[p.date]=ghost[p.date]||[]).push(p);});
   const cnt=k=>(real[k]||[]).length+(ghost[k]||[]).length;
   let mx=1;for(let n=0;n<days;n++)mx=Math.max(mx,cnt(addDays(r.from,n)));
   let bars='';
   for(let n=0;n<days;n++){
     const k=addDays(r.from,n),d=fromYmd(k),w=d.getDay(),c=cnt(k),by={};
     (real[k]||[]).forEach(i=>{const cc=catsOf(i)[0];const id=cc?cc.id:'-';by[id]=(by[id]||0)+1;});
-    const seg=Object.entries(by).map(([id,v])=>{const cc=store.cats.find(x=>x.id===id);return `<i style="height:${v/mx*100}%;background:${cc?cCol(cc):'var(--ink-3)'}"></i>`;}).join('');
+    const seg=Object.entries(by).map(([id,v])=>{const cc=store.cats.find(x=>x.id===id);return `<i style="height:${v/mx*100}%;background:${an2Color(id)}"></i>`;}).join('');
     const gh=(ghost[k]||[]).length;
     bars+=`<div class="bc${k===TODAY?' t':''}"><b>${c&&(days<=21||c>=Math.max(3,Math.ceil(mx*.7)))?c:''}</b><div class="bs">${gh?`<i class="fu" style="height:${gh/mx*100}%"></i>`:''}${seg}</div><span class="${w===0?'su':w===6?'sa':''}">${days<=16||d.getDate()%5===0||d.getDate()===1||k===TODAY?d.getDate():'·'}</span></div>`;}
   /* 원형: 분류별(분류를 고르면 업무별) 건수 */
@@ -10029,7 +10031,7 @@ function an2DayChart(pats){
   const PAL=['#2f5bd0','#d9822b','#2f7d6b','#a23b72','#6b5bd0','#8a8f9e'];
   let segs=Object.values(g).sort((x,y)=>y.n-x.n);
   if(segs.length>6){const rest=segs.slice(5).reduce((s,x)=>s+x.n,0);segs=segs.slice(0,5).concat([{name:'나머지 분류',col:'#8a8f9e',n:rest}]);}
-  segs.forEach((x,i)=>{x.col=['#202124','#55575b','#77797d','#999ba0','#b7b9bd','#d0d2d5'][i%6];});
+  segs.forEach((x,i)=>{const key=Object.keys(g).find(k=>g[k]===x);x.col=AN2.cat?AN2PAL[i%6]:an2Color(key);});
   const tot=its.length;let acc=0;
   const grad=segs.map(x=>{const a0=acc/Math.max(1,tot)*100;acc+=x.n;return `${x.col} ${a0}% ${acc/Math.max(1,tot)*100}%`;}).join(',');
   const donut=tot?`<div class="dn"><div class="dnc" style="background:conic-gradient(${grad})"><div><b>${tot}</b><span>건</span></div></div>
@@ -10068,7 +10070,7 @@ function an2DayChart(pats){
   else msgs.push([nlab+' 예상','현재 등록된 일정과 예상 기록에서 집중일을 찾지 못했습니다. 새 업무가 생길 수 있으니 미리 확인하세요.']);
   const title=AN2.scale==='month'?`${a.getFullYear()}년 ${a.getMonth()+1}월 일별 건수`:`${md(r.from)} ~ ${md(r.to)} 일별 건수`;
   const barCard=`<div class="card an2c"><div class="an2h">${title} · ${tot}건</div><div class="bars dd" style="grid-template-columns:repeat(${days},1fr)">${bars}</div>
-    <div class="mono"><span>막대 = 분류별 한 일</span><span>점선 = 예상</span><span>굵은 날짜 = 오늘</span></div></div>`;
+    <div class="mono"><span>실선 = 등록 일정</span><span>점선 = 예상</span><span>굵은 날짜 = 오늘</span></div></div>`;
   return `${barCard}
     <div class="an2s">${AN2.cat?'업무별':'분류별'} 비중 <em>선택 기간 · 건수 기준</em></div><div class="card an2c">${donut}</div>
 `;}
@@ -10545,7 +10547,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v351';
+const APPVER=/*ver*/'v352';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
