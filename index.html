@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v359">
+<meta name="app-ver" content="v360">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3604,7 +3604,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 .dashbox .dtleg{gap:9px}
 .dashbox .dbseg button.on{background:var(--navy);color:#fff}
 @media(prefers-reduced-motion:reduce){.dashbox .dbLeaveSlide{animation:none}}
-</style></head>
+</style><style>#v-cal .clegend #lgVac{flex:1.5 1 0;white-space:nowrap}</style></head>
 <body>
 
 <aside class="unified-sidebar" id="unifiedSidebar" aria-label="통합 일정 메뉴">
@@ -3664,7 +3664,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
     <div class="weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
     <div class="grid" id="grid"></div>
     <div class="clegend" id="clegend"><span class="lgt">일정 원본</span>
-      <button class="lgchip" id="lgVac" aria-pressed="false"><i style="background:#d9822b"></i>휴가</button>
+      <button class="lgchip" id="lgVac" aria-pressed="false"><i style="background:#d9822b"></i>휴가·외근</button>
       <button class="lgchip" id="lgMine" aria-pressed="true"><i style="background:#3b4fb0"></i>개인</button>
       <button class="lgchip" id="lgTeam" aria-pressed="false"><i style="background:#3a63c8"></i>팀</button>
       <button class="lgchip" id="lgExt" aria-pressed="true"><i style="background:#2f7d6b"></i>연동</button>
@@ -10626,7 +10626,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v359';
+const APPVER=/*ver*/'v360';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
