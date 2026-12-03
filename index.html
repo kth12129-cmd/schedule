@@ -7434,7 +7434,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='시연을 위해 PC 업무 분석을 기존 화면으로 복원했어요. 알림 설정에서 \'팀별\'은 건설솔루션팀·프리콘팀·CM팀이 모두 보이고, \'팀원에게\'의 조직도 선택은 CM팀뿐 아니라 조직도의 전체 팀원을 팀별로 묶어 보여줘요(앱 미가입자는 흐리게).';
+const RELNOTE='PC 업무 분석에서 주별·월별·연별 기존 선택 메뉴를 복원했어요. 시연을 위해 PC 업무 분석을 기존 화면으로 복원했어요. 알림 설정에서 \'팀별\'은 건설솔루션팀·프리콘팀·CM팀이 모두 보이고, \'팀원에게\'의 조직도 선택은 CM팀뿐 아니라 조직도의 전체 팀원을 팀별로 묶어 보여줘요(앱 미가입자는 흐리게).';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -10853,7 +10853,7 @@ function an2Render(){
     <div class="seg2">${sc.map(x=>`<button data-sc2="${x[0]}" class="${AN2.scale===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
     <div class="seg2 full">${md2.map(x=>`<button data-m2="${x[0]}" class="${AN2.mode===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
     <div class="pernav full"><button data-sh="-1">‹</button><span class="lb">${an2Label()}</span><button data-sh="1">›</button><button class="tb" data-sh="0">오늘</button></div></div>`;
-  if(AN2.scale==='year'&&AN2.mode==='bar'){h='<div class="aytabs"><button class="on" data-aytab="annual">'+tsIcon('calendar')+'연간 분석</button><button data-aytab="chart">'+an2BarIcon()+'차트 분석</button><button data-aytab="detail">'+tsIcon('memo')+'상세 분석</button></div>'+(AN2.ayDetail?'<div class="aydetail">'+h+'</div>':'');}
+  if(!isPC()&&AN2.scale==='year'&&AN2.mode==='bar'){h='<div class="aytabs"><button class="on" data-aytab="annual">'+tsIcon('calendar')+'연간 분석</button><button data-aytab="chart">'+an2BarIcon()+'차트 분석</button><button data-aytab="detail">'+tsIcon('memo')+'상세 분석</button></div>'+(AN2.ayDetail?'<div class="aydetail">'+h+'</div>':'');}
   if(AN2.who!=='me'){const o=ow.find(x=>x.id===AN2.who);h+=`<div class="an2who">${esc(o?o.name:'팀원')} 님이 공개한 일정만으로 분석합니다 · 인수인계용 (비공개 일정은 포함되지 않음)</div>`;}
   $('an2HeadAction').innerHTML=an2TopHTML(pats);
   if(AN2.ai.err&&(AN2.scale!=='year'||AN2.ayDetail))h+=`<div class="an2st" role="alert">${esc(AN2.ai.err)}</div>`;
@@ -11269,7 +11269,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v417';
+const APPVER=/*ver*/'v418';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
