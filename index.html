@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v355">
+<meta name="app-ver" content="v356">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -6644,7 +6644,9 @@ function calSync(){
   if(g.scrollTop<calRowH*5||g.scrollTop>g.scrollHeight-g.clientHeight-calRowH*5)renderMonth();
 }
 $('grid').addEventListener('scroll',()=>{if(calRaf)return;calRaf=requestAnimationFrame(()=>{calRaf=0;calSync();});},{passive:true});
-function scrollToMonth(d){
+function selFollow(d){try{const cur=fromYmd(sel),y=d.getFullYear(),m=d.getMonth(),dim=new Date(y,m+1,0).getDate();
+  sel=ymd(new Date(y,m,Math.min(cur.getDate(),dim)));openNote=null;renderDay();try{renderMonth();}catch(_){}}catch(_){}}
+function scrollToMonth(d){selFollow(d);
   const g=$('grid');d=new Date(d.getFullYear(),d.getMonth(),1);
   if(calStart){const i=weekIdx(d);
     if(i>=6&&i<calWeeks-12){g.scrollTo({top:i*calRowH,behavior:'smooth'});return;}}
@@ -6943,7 +6945,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
+const RELNOTE='연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -6995,7 +6997,7 @@ function renderDay(){setTimeout(kwPaint,0);try{memoMaterialize();}catch(_){}setT
     +(holN?`<span class="hol-tag">${esc(holN)}</span>`:'');
   const its=ordItems(sel),dls=deadlinesOn(sel);
   const open=its.filter(i=>!i.done).length+dls.length;
-  $('dayCnt').textContent=open?`할 일 ${open}`:(its.length?'모두 완료':'');
+  $('dayCnt').textContent=open?`할 일 ${open}`:(its.length?'모두 완료':'계획 일정 없음');
   let n=0,h='';
   if(adding)h+=`<li class="newrow"><input id="newIn" placeholder="내용 입력 후 Enter">
     <div class="nh">날짜·시간을 같이 쓰면 그대로 반영됩니다. Esc 취소</div></li>`;
@@ -8354,7 +8356,7 @@ function zoomStep(dir){
   else if(dir>0&&tab==='decade'){setTab('year');zAnim(dir,'v-year');}
   else if(dir>0&&tab==='year'){
     const m=zMonth!=null?zMonth:(yearView===today.getFullYear()?today.getMonth():0);
-    view=new Date(yearView,m,1);setTab('cal');zAnim(dir,'v-cal');}
+    view=new Date(yearView,m,1);selFollow(view);setTab('cal');zAnim(dir,'v-cal');}
   else return;
   zLock=now+420;zAcc=0;
 }
@@ -9333,7 +9335,7 @@ $('qResult').addEventListener('keydown',e=>{
     store.casesMt[nid]=NOW();save();runQuery($('q').value||'');renderChips();}});
 
 $('yearWrap').onclick=e=>{const d=e.target.closest('[data-d]');if(d){goto(d.dataset.d);return;}
-  const m=e.target.closest('[data-m]');if(m){view=new Date(yearView,+m.dataset.m,1);setTab('cal');}};
+  const m=e.target.closest('[data-m]');if(m){view=new Date(yearView,+m.dataset.m,1);selFollow(view);setTab('cal');}};
 $('grid').onclick=e=>{const b=e.target.closest('.cell');if(!b)return;
   if(e.target.closest('.ev.vac')&&!e.shiftKey&&typeof vacOpen==='function'&&!(dashLv[b.dataset.d]||[]).some(dashPick)){sel=b.dataset.d;try{renderMonth();renderDay();}catch(_){}vacOpen(b.dataset.d);return;}
   if(e.shiftKey){e.preventDefault();rngClick(b.dataset.d);return;}
@@ -10576,7 +10578,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v355';
+const APPVER=/*ver*/'v356';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
