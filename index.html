@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v377">
+<meta name="app-ver" content="v378">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3949,7 +3949,7 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 <div class="sheet" id="catSheet">
   <div class="sheet-bar"><h2>분류 설정</h2><button data-close="catSheet">완료</button></div>
   <div class="sheet-body"><div class="card" style="margin-top:12px">
-    <details class="cathelp"><summary>분류 관리 도움말</summary><div class="hint-txt">분류마다 <b>공유 / 비공개</b>를 정하면 그 분류의 일정이 자동으로 따릅니다. 공사가 끝난 현장은 <b>종료</b>를 눌러 종료 폴더로 보내세요. 색이 한 가지로 통일되고 목록에서 접힙니다. 분류의 <b>색 점이나 빈 곳을 끌어서</b> 원하는 폴더 칸에 놓아도 옮겨져요.</div></details>
+    
     <div id="catList"></div>
     <div class="crow"><button id="addCat" style="color:var(--indigo);font-size:14.5px;font-weight:600">분류 추가</button><button id="addFolder" style="color:var(--indigo);font-size:14.5px;font-weight:600;margin-left:auto">폴더 추가</button></div>
   </div></div>
@@ -10737,7 +10737,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v377';
+const APPVER=/*ver*/'v378';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
