@@ -7434,7 +7434,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='알림 설정에서 \'팀별\'은 건설솔루션팀·프리콘팀·CM팀이 모두 보이고, \'팀원에게\'의 조직도 선택은 CM팀뿐 아니라 조직도의 전체 팀원을 팀별로 묶어 보여줘요(앱 미가입자는 흐리게).';
+const RELNOTE='시연을 위해 PC 업무 분석을 기존 화면으로 복원했어요. 알림 설정에서 \'팀별\'은 건설솔루션팀·프리콘팀·CM팀이 모두 보이고, \'팀원에게\'의 조직도 선택은 CM팀뿐 아니라 조직도의 전체 팀원을 팀별로 묶어 보여줘요(앱 미가입자는 흐리게).';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -10777,7 +10777,7 @@ function an2TrAdd(){
   toastMsg(ks?(n?`추정 ${n}묶음을 뺐어요`:'저장했어요 · 해당하는 반복 업무는 없어요'):'저장했어요 · 다음 추정부터 AI가 따라요');}
 function an2TrDel(id){
   store.settings=store.settings||{};store.settings.aiTrain=an2Rules().filter(r=>r.id!==id);store.settingsMt=NOW();save();an2Render();toastMsg('삭제했어요 · 추정에 다시 나와요');}
-$('an2HeadAction').addEventListener('click',e=>{if(e.target.closest('#an2Go')&&!AN2.ai.busy&&AN2.who==='me'){if(isPC())an2VolRun(an2Desktop.year);else an2AiRun();}});
+$('an2HeadAction').addEventListener('click',e=>{if(e.target.closest('#an2Go')&&!AN2.ai.busy&&AN2.who==='me'){an2AiRun();}});
 $('an2').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='an2Tr'&&!e.isComposing){e.preventDefault();an2TrAdd();}});
 $('an2').addEventListener('click',e=>{
 
@@ -10841,9 +10841,7 @@ function an2DesktopRender(){
   else if(['an2Cat','ayYear','an2Go'].includes(active?.id))$(active.id)?.focus({preventScroll:true});
 }
 function an2Render(){
-  const desktop=isPC();
-  $('anSheet').classList.toggle('an-desktop',desktop);
-  if(desktop){an2DesktopRender();return;}
+  $('anSheet').classList.remove('an-desktop');
   const pats=an2Pat();
   const sc=[['week','주별'],['month','월별'],['year','연별']],md2=[['cal','달력으로 보기'],['bar','차트로 보기']];
   /* 분석은 내 일정만. 인수인계 허가를 받은 사람만 고르는 기능은 차후 개발 */
@@ -10864,7 +10862,7 @@ function an2Render(){
   $('an2').innerHTML=h;
   const y=$('an2y');if(y)y.scrollLeft=0;
   const mw=document.querySelector('#an2 .mgw');if(mw){const r=an2Range(),W=AN2.scale==='week'?24:14,n=diffDays(TODAY,r.from);mw.scrollLeft=Math.max(0,(n-4)*W);}}
-$('an2').addEventListener('change',e=>{if(e.target.id==='ayYear'&&isPC()){an2Desktop.year=+e.target.value;an2Render();}else if(e.target.id==='ayYear'){const d=fromYmd(AN2.anchor);d.setFullYear(+e.target.value,0,1);AN2.anchor=ymd(d);an2Render();}else if(e.target.id==='an2Cat'){AN2.cat=e.target.value;an2Render();}else if(e.target.id==='an2Who'){AN2.who=e.target.value;if(AN2.who!=='me')AN2.cat='';an2Render();}});
+$('an2').addEventListener('change',e=>{if(e.target.id==='ayYear'){const d=fromYmd(AN2.anchor);d.setFullYear(+e.target.value,0,1);AN2.anchor=ymd(d);an2Render();}else if(e.target.id==='an2Cat'){AN2.cat=e.target.value;an2Render();}else if(e.target.id==='an2Who'){AN2.who=e.target.value;if(AN2.who!=='me')AN2.cat='';an2Render();}});
 $('an2').addEventListener('click',e=>{
   const step=e.target.closest('[data-an-step]');
   if(step){
@@ -11271,7 +11269,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v416';
+const APPVER=/*ver*/'v417';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
