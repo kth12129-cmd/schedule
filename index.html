@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v398">
+<meta name="app-ver" content="v403">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -7354,7 +7354,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='연간 업무 분석에 아이콘 메뉴, 카드 내부 연도 선택, 달성률 차트와 실적 요약 아이콘을 적용했어요. 팀 일정에 아이콘과 원형 선택 버튼, 날짜 옆 회의 버튼, 일정 건수 배지를 적용했어요. 팀 일정의 회의 버튼을 탭 옆으로 옮기고 연별 분석을 한 해씩 표시하도록 정리했어요. 연간 분석에 월별 완료 건수와 완료율 복합 차트, 실적 요약 카드 및 정사각형 날짜 배치를 적용했어요. 휴가·외근 시간표의 첫 시간(08)이 잘려 \'8\'로 보이던 것을 고쳐 모든 시간이 두 자리로 보여요. 연별 업무 분석은 차트를 기본으로 표시하고 예측 일정 목록을 숨겼어요. 연간 달력의 날짜 비율과 실적 표시를 정리했어요. AI가 알려 준 참고 사항(월 1회 등)을 이해하고 분석에 반영하도록 지시와 전달 방식을 고쳤어요. AI 분석이 \'월 1회\'처럼 알려 준 주기를 지켜요(같은 달에 여러 번 예측하지 않아요). 회의 화면이 선택한 조직에 맞게 바뀌었어요: 건설사업본부는 팀별, 각 팀은 인원별로 나오고, 맨 위에 공통 일정을 바로 입력할 수 있어요. 조직도에서 건설사업본부를 누르면 산하 팀 전체 인원이 팀별로 묶여 나와요. 팀 일정은 기본으로 팀 일정만 보이고, \'내 일정\'을 켜면 내 일정이 함께 나오면서 겹침을 비교해요(끄면 사라져요). 조직도 창 제목을 통일하고, 조직도의 일정 메뉴를 없앴어요. 회의 화면 버튼은 팀 일정 화면으로 옮겼어요. 팀 일정의 \'당일 일정\' 탭을 \'오늘\'로 바꾸고 전일·명일 칸은 없앴어요(날짜 화살표로 이동). 일정 목록 위에 같은 내용이 한 번 더 나오던 칩 줄을 없앴어요. 팀 일정 탭의 구성원·초대 코드·나가기 줄도 없앴어요(조직도에서 관리). 일정 입력 시 전체 너비의 여러 줄 입력창을 표시하고 조직도 구성원 목록은 간결하게 정리했습니다. 팀 일정 탭의 코드 보내기 창을 없앴어요(초대는 조직도에서). 선택한 날짜(예: 12월 3일) 옆에 ‹ › 버튼이 생겨 하루씩 넘길 수 있어요. 팀 일정 탭 순서를 건설사업본부 › 건설솔루션팀 › 프리콘팀 › CM팀으로 바꾸고, 건설사업본부를 고르면 내 공유 일정과 산하 팀 일정이 모두 보이도록 고쳤어요. 일정 찾기 창을 작게 정리하고 날짜 이동 버튼을 한 줄에 배치하며 빠른 날짜 버튼을 전체 너비에 맞췄습니다. 달력 아래 목록에서 팀 버튼을 뺐어요(내 일정 위주, 팀 일정은 팀 탭). 일정 공유 화면을 조직도 팀·이름 검색 방식으로 정리하고 안내는 하단 NOTE로 통합했습니다. 달력 휴가·외근을 휴가와 출장 인원수로 한 줄씩 표시하고 휴가·외근만 선택한 경우 해당 날짜의 오늘 탭 명단을 엽니다. 미니창은 설정 > 유틸리티에서만 표시하며 미지원 기기는 PC 전용으로 안내합니다. 분류 설정 글자 크기와 폴더 선택 버튼을 정리하고 모바일 달력 일정 제목을 작게 표시합니다. 더보기에서 디자인 버튼을 뺐어요(설정 > 디자인에서 열어요). 더보기에서 연동 버튼을 뺐어요(설정 > 타 캘린더 연동에서 열어요). 더보기에서 미니창 버튼을 빼고 설정 > 유틸리티에서 열도록 했어요. 더보기의 휴가·외근·의견·검색도 같은 곳에서 열어요. 메인 화면에는 내 일정만 보여요(팀원 일정은 팀 탭에서만 확인). 설정 > 디자인에는 화면 구성만 남겼어요. 입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
+const RELNOTE='연도 분석에서 AI 분석을 누르면 월별 실적을 바탕으로 내년 월별 업무 수량을 추정해요. \'AI 답을 읽지 못했어요\' 오류의 원인(AI가 생각에 답 길이를 다 써서 잘림)을 고쳤어요. 연간 업무 분석에 아이콘 메뉴, 카드 내부 연도 선택, 달성률 차트와 실적 요약 아이콘을 적용했어요. 팀 일정에 아이콘과 원형 선택 버튼, 날짜 옆 회의 버튼, 일정 건수 배지를 적용했어요. 팀 일정의 회의 버튼을 탭 옆으로 옮기고 연별 분석을 한 해씩 표시하도록 정리했어요. 연간 분석에 월별 완료 건수와 완료율 복합 차트, 실적 요약 카드 및 정사각형 날짜 배치를 적용했어요. 휴가·외근 시간표의 첫 시간(08)이 잘려 \'8\'로 보이던 것을 고쳐 모든 시간이 두 자리로 보여요. 연별 업무 분석은 차트를 기본으로 표시하고 예측 일정 목록을 숨겼어요. 연간 달력의 날짜 비율과 실적 표시를 정리했어요. AI가 알려 준 참고 사항(월 1회 등)을 이해하고 분석에 반영하도록 지시와 전달 방식을 고쳤어요. AI 분석이 \'월 1회\'처럼 알려 준 주기를 지켜요(같은 달에 여러 번 예측하지 않아요). 회의 화면이 선택한 조직에 맞게 바뀌었어요: 건설사업본부는 팀별, 각 팀은 인원별로 나오고, 맨 위에 공통 일정을 바로 입력할 수 있어요. 조직도에서 건설사업본부를 누르면 산하 팀 전체 인원이 팀별로 묶여 나와요. 팀 일정은 기본으로 팀 일정만 보이고, \'내 일정\'을 켜면 내 일정이 함께 나오면서 겹침을 비교해요(끄면 사라져요). 조직도 창 제목을 통일하고, 조직도의 일정 메뉴를 없앴어요. 회의 화면 버튼은 팀 일정 화면으로 옮겼어요. 팀 일정의 \'당일 일정\' 탭을 \'오늘\'로 바꾸고 전일·명일 칸은 없앴어요(날짜 화살표로 이동). 일정 목록 위에 같은 내용이 한 번 더 나오던 칩 줄을 없앴어요. 팀 일정 탭의 구성원·초대 코드·나가기 줄도 없앴어요(조직도에서 관리). 일정 입력 시 전체 너비의 여러 줄 입력창을 표시하고 조직도 구성원 목록은 간결하게 정리했습니다. 팀 일정 탭의 코드 보내기 창을 없앴어요(초대는 조직도에서). 선택한 날짜(예: 12월 3일) 옆에 ‹ › 버튼이 생겨 하루씩 넘길 수 있어요. 팀 일정 탭 순서를 건설사업본부 › 건설솔루션팀 › 프리콘팀 › CM팀으로 바꾸고, 건설사업본부를 고르면 내 공유 일정과 산하 팀 일정이 모두 보이도록 고쳤어요. 일정 찾기 창을 작게 정리하고 날짜 이동 버튼을 한 줄에 배치하며 빠른 날짜 버튼을 전체 너비에 맞췄습니다. 달력 아래 목록에서 팀 버튼을 뺐어요(내 일정 위주, 팀 일정은 팀 탭). 일정 공유 화면을 조직도 팀·이름 검색 방식으로 정리하고 안내는 하단 NOTE로 통합했습니다. 달력 휴가·외근을 휴가와 출장 인원수로 한 줄씩 표시하고 휴가·외근만 선택한 경우 해당 날짜의 오늘 탭 명단을 엽니다. 미니창은 설정 > 유틸리티에서만 표시하며 미지원 기기는 PC 전용으로 안내합니다. 분류 설정 글자 크기와 폴더 선택 버튼을 정리하고 모바일 달력 일정 제목을 작게 표시합니다. 더보기에서 디자인 버튼을 뺐어요(설정 > 디자인에서 열어요). 더보기에서 연동 버튼을 뺐어요(설정 > 타 캘린더 연동에서 열어요). 더보기에서 미니창 버튼을 빼고 설정 > 유틸리티에서 열도록 했어요. 더보기의 휴가·외근·의견·검색도 같은 곳에서 열어요. 메인 화면에는 내 일정만 보여요(팀원 일정은 팀 탭에서만 확인). 설정 > 디자인에는 화면 구성만 남겼어요. 입력줄의 범위 버튼이 달력에서 끌어 고르거나 날짜를 직접 입력하는 방식으로 바뀌었어요(주 단위 선택창 삭제). 설정을 대분류 목록으로 정리했어요(일반·알림·팀 연동·유틸리티·계정 데이터·앱). 항목을 누르면 그 분류의 옵션만 보여요. 휴대폰 달력의 하루 목록에는 일정만 보여요(휴가·외근은 오늘 화면에서). 실적 기간은 달력에서 끌어 고르거나 날짜를 직접 입력해 정해요. 휴대폰에서 달력 날짜를 누르면 항상 그 날의 일정 목록이 열려요. 휴가·외근 인원 요약과 휴가자 펼치기를 개선했어요. 달력 상단의 일정 원본과 실적 조작부를 간결하게 정리했어요. 팀은 한 번만 고르면 휴가·외근과 팀 일정에 함께 적용돼요. 건설사업본부를 고르면 산하 모든 팀의 공개 일정이 함께 보여요. 연도·월을 바꾸면 선택한 날짜도 같은 날로 따라가서 일정이 바뀌어요. 일정이 없는 날은 "계획 일정 없음"으로 표시해요. 휴가·외근 시간표의 팀 색을 범례·이름·막대가 같은 색으로 맞췄어요. AI 분석 버튼을 상단 제목 옆으로 옮겼어요. 업무 분석 차트를 남색과 블루 그레이 계열로 개선했어요. 팀 창의 선택은 휴가·외근 칸에만 적용돼요. 화면은 내 일정 위주로 보이고, 팀 일정은 아래 팀 탭을 눌렀을 때만 보여요. 더 보기가 가벼워졌어요. 휴가·외근, 의견, 검색, 미니 창은 설정 › 유틸리티로 옮겼어요. 연간 달력의 날짜 간격과 월별 비율을 개선했어요. 검색창을 간결하게 정리하고 키워드 일정을 달력에서 강조해요. 팀 창을 하나로 합쳐, 건설사업본부를 고르면 전체 팀 일정(휴가·외근 포함)이 팀 색으로 구분돼요. 달력 칸의 휴가·외근 인원수도 팀 색으로 보여요. 달력 위에 한 일·못 한 일·미룬 일을 한 줄로 넣고, 예전 현황 화면(당일·현황·시간표·메모 탭)은 없앴어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -10498,10 +10498,42 @@ function an2AnnualPlot(a){
 }
 function an2BarIcon(){return '<svg class="tsico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="13" width="5" height="9" rx="1.5"/><rect x="10" y="8" width="5" height="14" rx="1.5"/><rect x="17" y="2" width="5" height="20" rx="1.5"/></svg>';}
 function an2YearSelect(y){const ys=new Set([y,y-1,y+1,fromYmd(TODAY).getFullYear()]);an2Items().forEach(i=>{const v=fromYmd(i.date).getFullYear();if(Number.isFinite(v))ys.add(v);});return '<select id="ayYear" aria-label="분석 연도">'+[...ys].sort((a,b)=>b-a).map(v=>'<option value="'+v+'"'+(v===y?' selected':'')+'>'+v+'년</option>').join('')+'</select>';}
+function an2VolData(){
+  const y=fromYmd(AN2.anchor).getFullYear(),cur=today.getFullYear(),cm=today.getMonth();
+  const years={};for(let k=y-2;k<=y;k++){const a=an2AnnualStats(k);if(a.n)years[k]=a.total.slice();}
+  const upto=y<cur?12:y===cur?cm:0;
+  return {y,next:y+1,years,upto};}
+function an2VolLocal(D){
+  const ks=Object.keys(D.years).map(Number).sort((a,b)=>a-b),last=ks[ks.length-1];
+  const done=(k,m)=>k<last||m<D.upto;
+  const rec=[];for(let m=0;m<12;m++)if(done(last,m)&&D.years[last][m]>0)rec.push(D.years[last][m]);
+  const base=rec.length?rec.slice(-6).reduce((a,b)=>a+b,0)/Math.min(6,rec.length):0;
+  return Array.from({length:12},(_,m)=>{const v=ks.filter(k=>done(k,m)&&D.years[k][m]>0).map(k=>D.years[k][m]);
+    return Math.round(v.length?v.reduce((a,b)=>a+b,0)/v.length:base);});}
+async function an2VolRun(){
+  const A=AN2.ai;if(A.busy)return;
+  const D=an2VolData();
+  if(!Object.keys(D.years).length){A.err='월별 실적이 부족해요';an2Render();return;}
+  A.busy=true;A.err='';an2Render();
+  let res=null;
+  if(typeof SB!=='undefined'&&SB&&session){
+    try{res=await Promise.race([SB.functions.invoke('cap-ai',{body:{mode:'volume',today:TODAY,next:D.next,upto:D.upto,years:D.years}}),new Promise(r=>setTimeout(()=>r({data:null,error:'timeout'}),30000))]);}catch(_){res=null;}}
+  A.busy=false;const d=res&&res.data;
+  if(d&&d.ok&&Array.isArray(d.months)&&d.months.length===12)A.vol={y:D.next,months:d.months,note:d.note||'',src:'ai'};
+  else{A.vol={y:D.next,months:an2VolLocal(D),note:'같은 달 실적 평균 기준 단순 추정',src:'local'};
+    if(typeof SB==='undefined'||!SB||!session)A.err='로그인 전이라 단순 추정으로 표시해요';else A.err='AI 연결이 어려워 단순 추정으로 표시해요';}
+  an2Render();}
+function an2VolCard(){
+  const A=AN2.ai,v=A&&A.vol;if(!v)return '';
+  const y0=fromYmd(AN2.anchor).getFullYear();if(v.y!==y0+1)return '';
+  const tot=v.months.reduce((a,b)=>a+b,0),max=Math.max(4,Math.ceil(Math.max(...v.months)/4)*4),X=m=>44+m*29,Y=n=>150-n/max*124;
+  let g='';for(let j=0;j<=4;j++){const yy=150-j*31;g+=`<path d="M30 ${yy}H379" stroke="currentColor" opacity=".12"/><text x="25" y="${yy+3}" text-anchor="end">${Math.round(max*j/4)}</text>`;}
+  v.months.forEach((n,m)=>{const x=X(m);g+=`<rect x="${x-8}" y="${Y(n)}" width="16" height="${150-Y(n)}" rx="3" fill="#d9b88a"><title>${m+1}월 추정 ${n}건</title></rect><text x="${x}" y="${Y(n)-4}" text-anchor="middle" style="font-size:9px">${n}</text><text x="${x}" y="168" text-anchor="middle">${m+1}월</text>`;});
+  return `<section class="aycard"><h3 class="aytitle">${v.y}년 업무 수량 추정 <em style="font-style:normal;font-size:12px;color:var(--ink-3)">${v.src==='ai'?'AI':'단순'}</em></h3><div class="aylegend"><span>■ 월별 추정 등록 건수</span></div><svg class="ayplot" viewBox="0 0 420 180" role="img" aria-label="내년 월별 업무 수량 추정">${g}</svg><div class="aystats"><div><b>${tot}건</b><small>연간 추정</small></div><div><b>${Math.round(tot/12)}건</b><small>월 평균</small></div></div>${v.note?`<div class="mono"><span>${esc(v.note)}</span></div>`:''}</section>`;}
 function an2Chart(pats){
  if(AN2.scale!=='year')return an2DayChart(pats);
  const y=fromYmd(AN2.anchor).getFullYear();
- return [y].map(v=>{const a=an2AnnualStats(v);return `<section class="aycard ref"><div class="ayhead"><h3 class="aytitle">${an2BarIcon()}연도별 실적 현황</h3>${an2YearSelect(v)}</div>${an2AnnualPlot(a)}${an2AnnualSummary(a)}</section>`;}).join('');
+ return [y].map(v=>{const a=an2AnnualStats(v);return `<section class="aycard ref"><div class="ayhead"><h3 class="aytitle">${an2BarIcon()}연도별 실적 현황</h3>${an2YearSelect(v)}</div>${an2AnnualPlot(a)}${an2AnnualSummary(a)}</section>`;}).join('')+an2VolCard();
 }
 function an2Rng(ds){ // 연속한 날짜를 '11월 1~4일, 30일' 형태로
   const o=[];let st=null,pv=null;
@@ -10617,6 +10649,7 @@ function an2AiErr(d,res){
   return 'AI 처리 오류'+(d.msg?' · '+String(d.msg).slice(0,60):'');}
 async function an2AiRun(){
   const A=AN2.ai;if(A.busy)return;
+  if(AN2.scale==='year')return an2VolRun();
   const oldCat=AN2.cat;let gs;try{AN2.cat='';gs=an2AiGroups(an2Pat());}finally{AN2.cat=oldCat;}
   if(gs.length<2){A.err='반복된 기록이 부족해요';an2Render();return;}
   if(typeof SB==='undefined'||!SB||!session){A.err='로그인 후 사용할 수 있어요';an2Render();return;}
@@ -11074,7 +11107,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v402';
+const APPVER=/*ver*/'v403';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
