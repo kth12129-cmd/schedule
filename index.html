@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v343">
+<meta name="app-ver" content="v344">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3500,7 +3500,22 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #an2 .ms{display:block}#an2 .ms>b{display:block;margin-bottom:5px}#an2 .ms p{line-height:1.65}
 #an2 .an2top{flex-wrap:wrap}#an2 .an2top .vbtn{min-height:44px}#an2 .dnl span{white-space:normal;overflow-wrap:anywhere}
 </style>
-</head>
+<style>
+#an2 .pt:not(.ghost){--c:#202124!important;color:var(--ink)!important;background:transparent!important;border-color:transparent!important}
+#an2 .pt.done:not(.ghost){opacity:1!important;color:var(--ink)!important;text-decoration:line-through}
+#an2 .band{background:#303238!important;color:white!important}
+#an2 .pt.ghost{--c:#d21f30!important;color:#c51629!important;background:transparent!important;border:1.5px dashed #d21f30!important;font-weight:750;opacity:1!important;animation:anPredPulse 1.8s ease-in-out infinite}
+@keyframes anPredPulse{0%,100%{opacity:1}50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){#an2 .pt.ghost,#an2 .mk2{animation:none!important}}
+#an2 .mk2{outline:1px dashed #d21f30!important;color:#c51629!important;animation:anPredPulse 1.8s ease-in-out infinite}
+#an2 .bs i:not(.fu),#an2 .tb i{background:#45474c!important}
+#an2 .bs i.fu{background:transparent!important;border:1px dashed #d21f30!important}
+#an2 .anPredTitle{color:#c51629;font-size:15px}
+#an2 .anPredRow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:10px 0;color:#c51629;font-size:13px}
+#an2 .anPredRow b{overflow-wrap:anywhere}#an2 .anRule{margin:16px 0;color:var(--ink-2);font-size:12px}#an2 .anRule summary{cursor:pointer;padding:8px 0}
+#an2 .an2top{margin:10px 0}#an2 .evmore i{background:#777!important}
+#an2 .wkhd .sun,#an2 .wkhd .sat{color:var(--ink-2)!important}
+</style></head>
 <body>
 
 <aside class="unified-sidebar" id="unifiedSidebar" aria-label="통합 일정 메뉴">
@@ -6867,7 +6882,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='업무 분석을 처리 우선순위, 기간별 현황, AI 예상 일정 중심으로 개선했어요.';
+const RELNOTE='업무 분석을 흑백 중심으로 정리하고 AI 예측 일정만 빨간 점선으로 강조했어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -7321,7 +7336,7 @@ function bandWeek(spans,wFrom,wTo){
     lanes[li]=c1;s._l=li;s._a=c0;s._b=c1;});
   return{hit,lanes:lanes.length};
 }
-function weekBlock(wFrom,spans,byDay,dimMonth){
+function weekBlock(wFrom,spans,byDay,dimMonth,analysis=false){
   const bw=bandWeek(spans,wFrom,addDays(wFrom,6));
   let hd='',cells='';
   for(let i=0;i<7;i++){
@@ -7332,8 +7347,8 @@ function weekBlock(wFrom,spans,byDay,dimMonth){
     if(dimMonth!==undefined&&d.getMonth()!==dimMonth)cl.push('dim');
     if(k===TODAY)cl.push('tod');
     hd+=`<span class="${cl.join(' ')}">${d.getDate()}</span>`;
-    const lst=(byDay[k]||[]);
-    cells+='<div class="daycell">'+lst.slice(0,4).map(x=>
+    const lst=analysis?(byDay[k]||[]).slice().sort((a,b)=>Number(!!b.ghost)-Number(!!a.ghost)):(byDay[k]||[]);
+    cells+='<div class="daycell">'+lst.slice(0,analysis?Math.max(4,lst.filter(x=>x.ghost).length):4).map(x=>
       `<div class="pt${x.ms?' ms':''}${x.done?' done':''}${x.ghost?' ghost':''}" style="--c:${x.c}" title="${esc(x.label)}">${
         x.time?x.time+' ':''}${esc(x.label)}</div>`).join('')
       +(lst.length>4?`<div class="evmore" title="외 ${lst.length-4}건">`+
@@ -9857,6 +9872,7 @@ function an2Ghosts(to){
   A.items.forEach((it,i)=>{if(A.added&&A.added[i])return;if(to&&it.date>to)return;if(it.date<TODAY)return;
     if(keys.some(k=>an2RuleHit(it.title,k)))return;
     const g=A.gs&&A.gs[it.g],site=an2Site(g);
+    if(AN2.cat&&!(g&&g.its&&g.its.some(x=>catsOf(x).some(c=>c.id===AN2.cat))))return;
     res.push({date:it.date,ai:true,late:false,title:an2AiTitle(it,g),site,G:{color:(g&&g.color)||'var(--moss)',label:it.title,dates:[]}});});
   return res;}
 function an2Site(g){try{const L=g&&g.its&&g.its.slice().sort((a,b)=>a.date.localeCompare(b.date)).pop();const c=L&&catsOf(L)[0];return c?c.name:'';}catch(_){return '';}}
@@ -9889,7 +9905,7 @@ function an2Cal(pats){
   if(AN2.scale==='year'){
     const y0=fromYmd(AN2.anchor).getFullYear();let h='<div class="an2y" id="an2y">';
     for(let y=y0;y<=y0+1;y++){
-      const mk={};D.points.forEach(p=>{if(p.date.startsWith(y+'-'))mk[p.date]=p.ghost&&mk[p.date]!=='mk'?'mk2':'mk';});
+      const mk={};D.points.forEach(p=>{if(p.date.startsWith(y+'-'))mk[p.date]=p.ghost||mk[p.date]==='mk2'?'mk2':'mk';});
       h+=`<div class="an2yp"><div class="an2h">${y}년${y===today.getFullYear()?' <em>올해</em>':''}</div><div class="year-wrap">`;
       for(let m=0;m<12;m++)h+=miniMonth(y,m,k=>mk[k]||null);
       h+='</div></div>';}
@@ -9898,13 +9914,13 @@ function an2Cal(pats){
   if(AN2.scale==='week'){
     const s=startOfWeek(AN2.anchor);
     [-7,0,7].forEach(o=>{const w=addDays(s,o);
-      h+=`<div class="an2h">${md(w)} ~ ${md(addDays(w,6))}${o===0?' <em>이번 주</em>':o<0?' <em>이전</em>':' <em>다음</em>'}</div>${an2Wk}${weekBlock(w,D.spans,D.byDay)}`;});}
+      h+=`<div class="an2h">${md(w)} ~ ${md(addDays(w,6))}${o===0?' <em>이번 주</em>':o<0?' <em>이전</em>':' <em>다음</em>'}</div>${an2Wk}${weekBlock(w,D.spans,D.byDay,undefined,true)}`;});}
   else{
     const a=fromYmd(AN2.anchor);
     [-1,0,1].forEach(o=>{const m0=new Date(a.getFullYear(),a.getMonth()+o,1),m1=new Date(a.getFullYear(),a.getMonth()+o+1,0);
       h+=`<div class="an2h">${m0.getFullYear()}년 ${m0.getMonth()+1}월</div>${an2Wk}`;
-      for(let k=startOfWeek(ymd(m0));k<=ymd(m1);k=addDays(k,7))h+=weekBlock(k,D.spans,D.byDay,m0.getMonth());});}
-  return h+'<div class="mono"><span>실선 = 한 일 · 점선 = 예상</span></div></div>';}
+      for(let k=startOfWeek(ymd(m0));k<=ymd(m1);k=addDays(k,7))h+=weekBlock(k,D.spans,D.byDay,m0.getMonth(),true);});}
+  return h+'<div class="mono"><span>검정 = 등록 일정 · 빨간 점선 = 예측 일정</span></div></div>';}
 function an2Chart(pats){
   const r=an2Range();
   if(AN2.scale==='year'){
@@ -9960,7 +9976,7 @@ function an2DayChart(pats){
   const PAL=['#2f5bd0','#d9822b','#2f7d6b','#a23b72','#6b5bd0','#8a8f9e'];
   let segs=Object.values(g).sort((x,y)=>y.n-x.n);
   if(segs.length>6){const rest=segs.slice(5).reduce((s,x)=>s+x.n,0);segs=segs.slice(0,5).concat([{name:'나머지 분류',col:'#8a8f9e',n:rest}]);}
-  segs.forEach((x,i)=>{if(!x.col)x.col=PAL[i%PAL.length];});
+  segs.forEach((x,i)=>{x.col=['#202124','#55575b','#77797d','#999ba0','#b7b9bd','#d0d2d5'][i%6];});
   const tot=its.length;let acc=0;
   const grad=segs.map(x=>{const a0=acc/Math.max(1,tot)*100;acc+=x.n;return `${x.col} ${a0}% ${acc/Math.max(1,tot)*100}%`;}).join(',');
   const donut=tot?`<div class="dn"><div class="dnc" style="background:conic-gradient(${grad})"><div><b>${tot}</b><span>건</span></div></div>
@@ -9998,11 +10014,11 @@ function an2DayChart(pats){
     msgs.push([nlab+' 예상',t]);}
   else msgs.push([nlab+' 예상','현재 등록된 일정과 예상 기록에서 집중일을 찾지 못했습니다. 새 업무가 생길 수 있으니 미리 확인하세요.']);
   const title=AN2.scale==='month'?`${a.getFullYear()}년 ${a.getMonth()+1}월 일별 건수`:`${md(r.from)} ~ ${md(r.to)} 일별 건수`;
-  const barCard=AN2.scale==='week'?'':`<div class="card an2c"><div class="an2h">${title} · ${tot}건</div><div class="bars dd" style="grid-template-columns:repeat(${days},1fr)">${bars}</div>
+  const barCard=`<div class="card an2c"><div class="an2h">${title} · ${tot}건</div><div class="bars dd" style="grid-template-columns:repeat(${days},1fr)">${bars}</div>
     <div class="mono"><span>막대 = 분류별 한 일</span><span>점선 = 예상</span><span>굵은 날짜 = 오늘</span></div></div>`;
   return `${barCard}
     <div class="an2s">${AN2.cat?'업무별':'분류별'} 비중 <em>선택 기간 · 건수 기준</em></div><div class="card an2c">${donut}</div>
-    <div class="an2s">업무 흐름 살펴보기 <em>기록 및 예상</em></div><div class="fl">${msgs.map(m=>`<div class="ms"><b>${m[0]}</b><p>${m[1]}</p></div>`).join('')}</div>`;}
+`;}
 /* ── 업무 분석 AI 보강: 규칙 계산 결과에 더해, Claude가 월말·분기 같은 주기까지 보고 다음 일정을 제안 (버튼을 눌렀을 때만 사용) ── */
 AN2.ai={busy:false,items:null,err:'',added:{},gs:[]};
 function an2AiGroups(pats){
@@ -10016,26 +10032,16 @@ async function an2Ping(){
     try{localStorage.setItem('an-ai-st',JSON.stringify(o));}catch(_){}
     if($('anSheet').classList.contains('open'))an2Render();}catch(_){}}
 function an2TopHTML(pats){
-  if(AN2.who!=='me')return `<div class="an2top"><button class="vbtn" id="an2Go">추정 갱신</button><span class="an2st">남의 일정은 규칙 계산으로만 추정해요</span></div>`;
-  const A=AN2.ai,st=an2AiSt(),hh=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
-  const msg=A.busy?'AI가 분석하는 중…':A.err?esc(A.err):st&&st.ready===0?'AI 연결 전(키 미등록) · 규칙 계산만 사용 중':st&&st.ok?`AI 연결됨 · ${hh(st.at)} 갱신`:st&&st.ready===1?'AI 연결됨 · 분석 갱신을 눌러 주세요':'AI 상태 확인 전 · 추정을 눌러 보세요';
-  const rs=an2Rules();
-  const rr=rs.map(r=>{const ks=an2RuleKeys(r.t),n=pats.filter(G=>G.stop===r.id).length;
-    return `<div class="an2r"><span class="t">${esc(r.t)}</span><em>${ks?(n?`추정 ${n}묶음 중지`:'해당 업무 없음'):'AI에 전달'}</em><button type="button" data-trdel="${r.id}" aria-label="삭제">✕</button></div>`;}).join('');
-  return `<div class="an2top"><button class="vbtn" id="an2Go"${A.busy?' disabled':''}>AI 분석 갱신</button><span class="an2st${A.err?' bad':''}">${msg}</span></div>
-    <div class="an2tr"><div class="an2g">업무 상황을 알려주세요. 예: 산포 월간 보고는 종료됐어요. 다음 AI 예상에 반영됩니다.</div><div class="an2ti"><input id="an2Tr" maxlength="120" placeholder="종료·변경된 업무 입력" autocomplete="off"><button type="button" class="vbtn alt" id="an2TrAdd">알려주기</button></div>${rr}</div>`;}
+  const A=AN2.ai;
+  return `<div class="an2top"><button class="vbtn" id="an2Go"${A.busy?' disabled':''}>${A.busy?'분석 중…':'AI 분석'}</button><span class="an2st" role="status">${A.err?esc(A.err):A.items?'분석 완료':''}</span></div>`;
+}
 function an2AiBox(pats){
-  if(AN2.who!=='me')return '';
-  const A=AN2.ai,gs=an2AiGroups(pats);
-  let h='<div class="an2s">AI 예상 업무 <em>확정 일정 아님 · 달력에 점선 표시</em></div>';
-  if(A.busy)return h+'<div class="an2e">AI가 지난 일정의 반복 패턴을 살펴보는 중이에요…</div>';
-  if(!A.items){return h+(gs.length>=2?`<div class="an2e">위의 <b>AI 분석 갱신</b> 버튼을 누르면 지난 반복 업무 ${gs.length}묶음을 AI가 분석해, 보고 있는 기간(${an2Label()})의 예상 일정을 현장·내용까지 적어 달력에 점선으로 보여줘요.</div>`:'<div class="an2e">반복된 기록이 쌓이면(두 묶음 이상) 사용할 수 있어요.</div>');}
-  const cf={high:'가능성 높음',mid:'가능성 보통',low:'참고용'};
-  const gh=an2Ghosts(null),idx=[];
-  A.items.forEach((it,i)=>{if(gh.some(x=>x.date===it.date&&x.title===an2AiTitle(it,A.gs&&A.gs[it.g]))||(A.added&&A.added[i]))idx.push(i);});
-  const rows=idx.sort((a,b)=>A.items[a].date.localeCompare(A.items[b].date)).map(i=>{const it=A.items[i],g=A.gs&&A.gs[it.g],dd=diffDays(it.date,TODAY);
-    return `<div class="air"><i style="background:${(g&&g.color)||'var(--ink-3)'}"></i><span class="fd">${md(it.date)}(${WD[fromYmd(it.date).getDay()]})<small>${dd===0?'오늘':dd+'일 후'}</small></span><div class="ab"><b>${esc(an2AiTitle(it,g))}</b><span class="fn">${cf[it.conf]||'보통'}${it.cycle?' · '+esc(it.cycle):''}${it.reason?' · '+esc(it.reason):''}</span></div>${A.added&&A.added[i]?'<b class="bd">추가됨</b>':`<button class="vbtn alt sm" data-aiadd="${i}">추가</button>`}</div>`;}).join('');
-  return h+(rows?`<div class="fl">${rows}</div>`:'<div class="an2e">이 기간에 예상되는 반복 업무를 찾지 못했어요.</div>');}
+  const A=AN2.ai,r=an2Range(),gh=an2Ghosts(null),idx=[];
+  if(A.items)A.items.forEach((it,i)=>{if(it.date>=r.from&&it.date<=r.to&&gh.some(x=>x.date===it.date&&x.title===an2AiTitle(it,A.gs&&A.gs[it.g])))idx.push(i);});
+  const rows=idx.sort((a,b)=>A.items[a].date.localeCompare(A.items[b].date)).map(i=>{const it=A.items[i],g=A.gs[it.g];return `<div class="anPredRow"><span>${md(it.date)}</span><b>${esc(an2AiTitle(it,g))}</b><button class="vbtn alt sm" data-aiadd="${i}">추가</button></div>`;}).join('');
+  const rs=an2Rules().map(r=>`<div class="an2r"><span class="t">${esc(r.t)}</span><button type="button" data-trdel="${r.id}" aria-label="삭제">✕</button></div>`).join('');
+  return `<div class="an2s anPredTitle">예측되는 일정 <em>${idx.length}건</em></div>${rows||'<div class="an2e">'+(A.busy?'분석 중…':A.items?'선택 기간에 예측 일정 없음':'AI 분석 전')+'</div>'}<details class="anRule"><summary>예측 제외 및 변경</summary><div class="an2ti"><input id="an2Tr" maxlength="120" placeholder="종료된 업무 입력"><button class="vbtn alt" id="an2TrAdd">저장</button></div>${rs}</details>`;
+}
 function an2AiErr(d,res){
   if(!d){const e=res&&res.error;const m=e&&e!=='timeout'&&e.message?String(e.message).slice(0,60):'';
     return e==='timeout'?'AI 응답이 늦어요(30초). 잠시 뒤 다시 눌러 주세요.':'AI 서버에 연결하지 못했어요'+(m?' · '+m:'');}
@@ -10050,13 +10056,13 @@ function an2AiErr(d,res){
   return 'AI 처리 오류'+(d.msg?' · '+String(d.msg).slice(0,60):'');}
 async function an2AiRun(){
   const A=AN2.ai;if(A.busy)return;
-  const gs=an2AiGroups(an2Pat());
+  const oldCat=AN2.cat;let gs;try{AN2.cat='';gs=an2AiGroups(an2Pat());}finally{AN2.cat=oldCat;}
   if(gs.length<2){A.err='반복된 기록이 부족해요';an2Render();return;}
   if(typeof SB==='undefined'||!SB||!session){A.err='로그인 후 사용할 수 있어요';an2Render();return;}
   let ok='';try{ok=localStorage.getItem('an-ai-ok')||'';}catch(_){}
   if(ok!=='1'){if(!await xConfirm('알림메시지',['지난 일정을 기준으로 다음 일정을 예측합니다.','일정 제목에 비밀번호·계정 같은 정보가 있다면 보내지 마세요.']))return;try{localStorage.setItem('an-ai-ok','1');}catch(_){}}
   A.busy=true;A.err='';A.gs=gs;an2Render();
-  const rg=an2Range();let to=rg.to;if(to<=TODAY)to=addDays(TODAY,21);if(diffDays(to,TODAY)>366)to=addDays(TODAY,366);
+  const rg=an2Range();let to=rg.to;if(to<addDays(TODAY,21))to=addDays(TODAY,21);if(diffDays(to,TODAY)>366)to=addDays(TODAY,366);
   let res=null;
   try{const call=SB.functions.invoke('cap-ai',{body:{mode:'plan',today:TODAY,to,scale:AN2.scale,rules:an2Rules().map(r=>r.t).slice(0,10),groups:gs.map(G=>{const L=G.its.slice().sort((x,y)=>x.date.localeCompare(y.date)).pop();return {t:(L&&L.title)||G.label,s:an2Site({its:G.its}),n:G.n||G.its.length,d:G.dates.slice(-10),r:G.iv?an2Every(G):''};})}});
     res=await Promise.race([call,new Promise(r=>setTimeout(()=>r({data:null,error:'timeout'}),45000))]);}catch(_){res=null;}
@@ -10104,16 +10110,14 @@ function an2Render(){
   if(AN2.who!=='me'&&!ow.some(o=>o.id===AN2.who))AN2.who='me';
   const whoSel=`<select id="an2Who" class="full"><option value="me">내 일정</option>${ow.map(o=>{const n=oth.filter(x=>x.owner===o.id).length;return `<option value="${o.id}"${AN2.who===o.id?' selected':''}>${esc(o.name)}${o.title?' '+esc(o.title):''} · 공개 ${n}건</option>`;}).join('')}</select>`;
   AN2._pats=pats;
-  let h=`<div class="an2ctl">${whoSel}<select id="an2Cat"${AN2.who!=='me'?' disabled':''}><option value="">분류 전체</option>${store.cats.map(c=>`<option value="${c.id}"${AN2.cat===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select>
+  let h=`<div class="an2ctl"><select id="an2Cat"${AN2.who!=='me'?' disabled':''}><option value="">분류 전체</option>${store.cats.map(c=>`<option value="${c.id}"${AN2.cat===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select>
     <div class="seg2">${sc.map(x=>`<button data-sc2="${x[0]}" class="${AN2.scale===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
     <div class="seg2 full">${md2.map(x=>`<button data-m2="${x[0]}" class="${AN2.mode===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
     <div class="pernav full"><button data-sh="-1">‹</button><span class="lb">${an2Label()}</span><button data-sh="1">›</button><button class="tb" data-sh="0">오늘</button></div></div>`;
   if(AN2.who!=='me'){const o=ow.find(x=>x.id===AN2.who);h+=`<div class="an2who">${esc(o?o.name:'팀원')} 님이 공개한 일정만으로 분석합니다 · 인수인계용 (비공개 일정은 포함되지 않음)</div>`;}
-  h+=an2Guide();
   h+=an2TopHTML(pats);
-  h+=an2AiBox(pats);
   h+=AN2.mode==='cal'?an2Cal(pats):an2Chart(pats);
-  h+=an2Forecast(pats);
+  h+=an2AiBox(pats);
   $('an2').innerHTML=h;
   const y=$('an2y');if(y)y.scrollLeft=0;
   const mw=document.querySelector('#an2 .mgw');if(mw){const r=an2Range(),W=AN2.scale==='week'?24:14,n=diffDays(TODAY,r.from);mw.scrollLeft=Math.max(0,(n-4)*W);}}
@@ -10488,7 +10492,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v343';
+const APPVER=/*ver*/'v344';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
