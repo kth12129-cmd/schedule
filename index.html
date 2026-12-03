@@ -9,7 +9,7 @@
 <script>try{var d=document.documentElement,__t=localStorage.getItem("theme2")||"light",__k=localStorage.getItem("skin")||"";d.setAttribute("data-theme",__t);if(__k&&__k!=="light"&&__k!=="dark")d.setAttribute("data-skin",__k);d.setAttribute("data-layout",localStorage.getItem("layout")||"focus");var __f=localStorage.getItem("font")||"";if(__f&&__f!=="sys")d.setAttribute("data-font",__f)}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-layout","focus")}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v311">
+<meta name="app-ver" content="v312">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -783,17 +783,17 @@ textarea.memo{flex:1;min-height:0;width:100%;resize:none;background:var(--field)
 /* 지난 일정은 옅게 · 중요 일정은 깜빡임 (1초에 1번 미만, 눈 부담 줄임) */
 .cell.past .ev,.cell.past .evmore{opacity:.5}.cell.past .num{opacity:.55}.cell.past .holname{opacity:.6}.cell.past .priflag{opacity:.4}
 /* 현황: 한 일 · 못 한 일 · 미룬 일 */
-.st-sum{border:1px solid var(--hair);border-radius:10px;background:var(--surface);padding:10px 12px 8px}
-.st-sumh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.st-sumh select{flex:1;min-width:0;background:var(--field);border:0;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:700;color:var(--ink)}
+.st-sum{border:1px solid var(--hair);border-radius:10px;background:var(--surface);padding:7px 10px 6px}
+.st-sumh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.st-sumh select{flex:1;min-width:0;background:var(--field);border:0;border-radius:8px;padding:5px 8px;font-size:13px;font-weight:700;color:var(--ink)}
 .st-sumh span{flex:none;font-size:12px;font-weight:700;color:var(--ink-2)}
 .st-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.st-b{display:flex;align-items:baseline;justify-content:space-between;gap:6px;border:1.5px solid var(--hair);border-radius:9px;background:var(--surface);padding:9px 11px;cursor:pointer;color:var(--ink);min-width:0}
-.st-b span{font-size:13.5px;font-weight:700;white-space:nowrap}.st-b b{font-size:22px;font-weight:600;letter-spacing:-.03em}
+.st-b{display:flex;align-items:baseline;justify-content:space-between;gap:6px;border:1.5px solid var(--hair);border-radius:8px;background:var(--surface);padding:5px 9px;cursor:pointer;color:var(--ink);min-width:0}
+.st-b span{font-size:12.5px;font-weight:700;white-space:nowrap}.st-b b{font-size:16px;font-weight:600;letter-spacing:-.03em}
 .st-b.done{--sc:#1e9e6a}.st-b.miss{--sc:#d93025}.st-b.pm{--sc:#6b4fd8}
 .st-b b{color:var(--sc)}.st-b.on{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,var(--surface));box-shadow:inset 0 0 0 1px var(--sc)}
 .st-b.pm.dropz,.st-b.dropz{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 14%,var(--surface))}
-.st-sumn{margin-top:7px;font-size:11.5px;color:var(--ink-3)}
+.st-sumn{margin-top:4px;font-size:11px;color:var(--ink-3)}
 .mpm{font-size:10.5px;font-weight:700;color:#6b4fd8;border:1px solid color-mix(in srgb,#6b4fd8 45%,transparent);border-radius:999px;padding:0 7px;line-height:16px;background:transparent;cursor:pointer}
 .mpm.on{background:#6b4fd8;color:#fff}
 .stf-done{--stc:30,158,106}.stf-miss{--stc:217,48,37}.stf-pm{--stc:107,79,216}
@@ -803,7 +803,7 @@ textarea.memo{flex:1;min-height:0;width:100%;resize:none;background:var(--field)
 .cell .ev.stf{animation:stPulse 1.2s ease-in-out infinite;border-radius:4px;opacity:1!important}
 .cell .num.stnum{animation:stNum 1.2s ease-in-out infinite;opacity:1!important}
 @media (prefers-reduced-motion:reduce){.cell .ev.stf{animation:none;box-shadow:0 0 0 2px rgb(var(--stc))}.cell .num.stnum{animation:none;background:rgb(var(--stc));color:#fff}}
-@media (max-width:660px){.st-b{padding:8px 8px}.st-b span{font-size:12.5px}.st-b b{font-size:19px}.st-sumh select{font-size:13px}}
+@media (max-width:660px){.st-b{padding:5px 7px}.st-b span{font-size:12px}.st-b b{font-size:15px}.st-sumh select{font-size:12.5px}}
 @keyframes priPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,176,32,0)}50%{box-shadow:0 0 0 2px rgba(255,176,32,.75),0 0 12px 2px rgba(255,176,32,.6)}}
 @keyframes priDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.9);opacity:.45}}
 @keyframes priRow{0%,100%{background-color:transparent}50%{background-color:color-mix(in srgb,var(--amber) 17%,transparent)}}
@@ -1965,7 +1965,7 @@ body.dragging .st-todo-sec{box-shadow:0 0 0 1.5px dashed var(--navy)}
 .tsc em{white-space:nowrap}
 .tsc .r2{align-self:end}
 .tsc{grid-template-rows:18px 16px auto auto}
-.tsc .who{white-space:normal;overflow:visible}.tsc .who .wl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tsc .who{white-space:normal;overflow:visible}.tsc .who .twl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tsgb{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
 .tsgb button{height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;color:var(--ink-2);background:transparent}
 .tsgb button.on{background:var(--navy);border-color:var(--navy);color:#fff}.tsgb button.add{border-style:dashed;color:var(--indigo)}
@@ -2188,8 +2188,8 @@ html .cal-pane,html .rightcol{transition:opacity .14s ease}html.lay-sw .cal-pane
 
 .tsw,.tsg{grid-template-columns:repeat(7,minmax(0,1fr))}
 .tsc{min-width:0;overflow:hidden;box-sizing:border-box}
-.tsc .who,.tsc .who .wl,.tsc .r1,.tsc .r2{min-width:0;max-width:100%}
-.tsc .who .wl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsc .who,.tsc .who .twl,.tsc .r1,.tsc .r2{min-width:0;max-width:100%}
+.tsc .who .twl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tscal{min-width:0;overflow:hidden}
 @media(max-width:700px){
   .tscal{padding:6px 4px}.tsg{gap:2px}
@@ -2763,7 +2763,7 @@ body.dragging .st-todo-sec{box-shadow:0 0 0 1.5px dashed var(--navy)}
 .tsc em{white-space:nowrap}
 .tsc .r2{align-self:end}
 .tsc{grid-template-rows:18px 16px auto auto}
-.tsc .who{white-space:normal;overflow:visible}.tsc .who .wl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tsc .who{white-space:normal;overflow:visible}.tsc .who .twl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tsgb{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
 .tsgb button{height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;color:var(--ink-2);background:transparent}
 .tsgb button.on{background:var(--navy);border-color:var(--navy);color:#fff}.tsgb button.add{border-style:dashed;color:var(--indigo)}
@@ -2986,8 +2986,8 @@ html .cal-pane,html .rightcol{transition:opacity .14s ease}html.lay-sw .cal-pane
 
 .tsw,.tsg{grid-template-columns:repeat(7,minmax(0,1fr))}
 .tsc{min-width:0;overflow:hidden;box-sizing:border-box}
-.tsc .who,.tsc .who .wl,.tsc .r1,.tsc .r2{min-width:0;max-width:100%}
-.tsc .who .wl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsc .who,.tsc .who .twl,.tsc .r1,.tsc .r2{min-width:0;max-width:100%}
+.tsc .who .twl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tscal{min-width:0;overflow:hidden}
 @media(max-width:700px){
   .tscal{padding:6px 4px}.tsg{gap:2px}
@@ -3314,6 +3314,18 @@ html.noauth:has(#authSheet.open) .logintop{display:none}
 .og-ghost{position:fixed;z-index:9999;pointer-events:none;padding:5px 10px;border-radius:8px;background:var(--ink);color:var(--page);font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
 body.pdrag-on{user-select:none;-webkit-user-select:none}
 
+.shx-b{position:fixed;inset:0;z-index:99996;background:rgba(0,0,0,.38);opacity:0;transition:opacity .2s}
+.shx-s{position:fixed;left:0;right:0;bottom:0;z-index:99997;margin:0 auto;max-width:520px;padding:6px 12px calc(12px + env(safe-area-inset-bottom,0px));background:var(--page,#f2f2f7);color:var(--ink,#111);border-radius:16px 16px 0 0;transform:translateY(105%);transition:transform .22s ease}
+#shx.on .shx-b{opacity:1}#shx.on .shx-s{transform:none}
+.shx-g{width:36px;height:5px;border-radius:3px;background:rgba(128,128,128,.4);margin:2px auto 10px}
+.shx-h{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface,#fff);border-radius:12px;margin-bottom:12px}
+.shx-h>div:nth-child(2){flex:1;min-width:0}.shx-h b{display:block;font-size:14.5px}.shx-h small{display:block;font-size:12px;color:var(--ink-3,#777);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shx-q{width:48px;height:48px;flex:none;background:#fff;border-radius:6px;padding:3px}.shx-q svg{width:100%;height:100%;display:block}
+.shx-x{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(128,128,128,.2);font-size:12px;color:var(--ink-2,#555)}
+.shx-r{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 4px;background:var(--surface,#fff);border-radius:12px;margin-bottom:12px}
+.shx-i{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}.shx-i span{width:54px;height:54px;border-radius:13px;display:flex;align-items:center;justify-content:center}.shx-i svg{width:28px;height:28px}.shx-i em{font-style:normal;font-size:11.5px;color:var(--ink-2,#555);white-space:nowrap}
+.shx-l{background:var(--surface,#fff);border-radius:12px;overflow:hidden;margin-bottom:12px}.shx-l button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;font-size:15px;color:var(--ink,#111);text-align:left}.shx-l button+button{border-top:1px solid var(--line,#e5e5ea)}.shx-l i{font-style:normal;color:var(--ink-3,#777);font-size:17px}
+.shx-c{width:100%;padding:14px;border-radius:12px;background:var(--surface,#fff);font-size:16px;font-weight:650;color:var(--ink,#111)}
 .air{display:grid;grid-template-columns:8px 78px minmax(0,1fr) auto;align-items:start;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}.air>i{width:6px;height:6px;border-radius:50%;margin-top:6px}.air .fd{color:var(--ink-2);font-weight:600;white-space:nowrap}.air .fd small{display:block;font-size:11px;font-weight:400;color:var(--ink-3)}.air .ab b{display:block;font-weight:650;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.air .fn{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}.air .vbtn{white-space:nowrap;height:28px;padding:0 10px;font-size:12.5px}
 .an2top{display:flex;align-items:center;gap:10px;margin:14px 0 8px}.an2top .vbtn{flex:none;min-width:56px;height:30px;padding:0 12px;font-size:13px;line-height:1}
 .an2st{font-size:12.5px;color:var(--ink-3);min-width:0;line-height:1.35}.an2st.bad{color:var(--ink-2);font-weight:600}
@@ -6671,7 +6683,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='업무 분석 추정을 고쳤어요. 추정을 누르기 전에는 기존 일정만 보이고, 누르면 보고 있는 기간(주별·월별·연별) 끝까지의 예상 일정을 AI가 현장·업무 내용까지 적어 달력에 점선으로 표시해요. 규칙 계산 예상(60일 이내)은 없앴고, 예상 목록은 줄이 깨지지 않게 다시 만들었어요.';
+const RELNOTE='문자·메일·QR 보내기 버튼을 "공유" 하나로 합치고, 누르면 애플식 공유 창(메시지·메일·카카오톡·더 보기, 링크 복사, QR 저장)이 떠요. 카카오톡은 휴대폰 공유 창에서 바로 보낼 수 있어요. 팀 일정 달력 칸이 길게 늘어나던 문제와 현황의 한 일·못 한 일·미룬 일 칸 크기를 줄였고, 같은 이름의 팀과 그룹은 "CM팀 그룹"으로 구분해 보여줘요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -7472,7 +7484,7 @@ function orgHead(){
   const ppl=orgVisible(),n=ppl.filter(p=>orgPh.has(p.id)).length,sel=ppl.filter(p=>orgPh.has(p.id)),has=sel.filter(p=>p.phone).length;
   const st=n===0?'':(n===ppl.length?'checked':'data-part="1"'),hm=sel.filter(p=>p.email).length;
   return `<div class="omh"><label class="om-ck" title="전체 선택 / 해제"><input type="checkbox" id="osmAll" ${st}></label>
-    ${n?`<div class="omh-a">${orgGSel2()}<span>${has<n||hm<n?`연락처 없음 ${n-has}명 · 메일 없음 ${n-hm}명`:''}</span><i></i><button class="vbtn sm" id="osmSend"${has?'':' disabled'}>문자 보내기 (${has}명)</button><button class="vbtn sm" id="osmMail"${hm?'':' disabled'}>메일 보내기 (${hm}명)</button><button class="vbtn alt sm" id="osmQr">QR 이미지 공유</button><button class="vbtn alt sm" id="osmClr">선택 해제</button></div>`
+    ${n?`<div class="omh-a">${orgGSel2()}<span>${has<n||hm<n?`연락처 없음 ${n-has}명 · 메일 없음 ${n-hm}명`:''}</span><i></i><button class="vbtn sm" id="osmShare">공유 (${n}명)</button><button class="vbtn alt sm" id="osmClr">선택 해제</button></div>`
       :`<span class="omh-l">팀 · 이름</span><span class="omh-m">메일</span><span class="omh-p">연락처</span><span class="omh-s">상태</span><span></span>`}</div>`;}
 function orgGSel2(){
   const cur=orgG(),gs=(TS2.groups||[]).filter(g=>g.id!==cur);
@@ -7684,8 +7696,34 @@ function orgRender(){
      ${!gid&&team&&orgTab==='mem'?`<div class="tmcode" style="margin-top:14px">팀 코드 <b>${esc(team.code)}</b> <button class="vbtn alt sm" id="tmCopyCode" style="margin-left:6px">코드 복사</button></div>`:''}
    </section></div>`;
 }
+function shxFire(id){const el=document.createElement('i');el.id=id;$('tmBody').appendChild(el);el.click();el.remove();}
+async function shxKakao(){const tx=orgSmsText();
+  try{if(navigator.share){await navigator.share({text:tx,title:'TY-Scheduler'});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(tx);toastMsg('초대 문구를 복사했어요. 카카오톡에 붙여넣어 보내세요');}catch(_){toastMsg('복사하지 못했어요');}}
+async function shxCopy(){try{await navigator.clipboard.writeText(orgSmsText());toastMsg('초대 문구와 링크를 복사했어요');}catch(_){toastMsg(orgSite());}}
+function shxClose(){const o=document.getElementById('shx');if(o){o.classList.remove('on');setTimeout(()=>o.remove(),220);}}
+function shxOpen(){
+  shxClose();
+  let sel=[];try{sel=orgVisible().filter(p=>orgPh.has(p.id));}catch(_){}const ph=sel.filter(p=>p.phone).length,ml=sel.filter(p=>p.email).length;
+  const ic=(k,bg,svg)=>`<button class="shx-i" data-shx="${k}"><span style="background:${bg}">${svg}</span><em>${{msg:'메시지',mail:'메일',kakao:'카카오톡',more:'더 보기'}[k]}</em></button>`;
+  const S=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const o=document.createElement('div');o.id='shx';
+  o.innerHTML=`<div class="shx-b"></div><div class="shx-s" role="dialog" aria-label="공유"><div class="shx-g"></div>
+    <div class="shx-h"><div class="shx-q">${tsQr(orgSite())}</div><div><b>TY-Scheduler 초대</b><small>${esc(orgSite().replace(/^https?:\/\//,''))}</small><small>선택 ${sel.length}명 · 문자 ${ph}명 · 메일 ${ml}명</small></div><button class="shx-x" data-shx="close" aria-label="닫기">✕</button></div>
+    <div class="shx-r">${ic('msg','#34c759',S('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'))}${ic('mail','#1a8cff',S('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'))}${ic('kakao','#fee500','<svg viewBox="0 0 24 24"><path fill="#3a1d1d" d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 6l-1 3.6c-.1.3.2.5.5.3l4.2-2.8c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7S17 4 12 4z"/></svg>')}${ic('more','#8e8e93',S('<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>'))}</div>
+    <div class="shx-l"><button data-shx="copy"><span>초대 문구·링크 복사</span><i>⧉</i></button><button data-shx="qr"><span>QR 이미지 저장 · 공유</span><i>▦</i></button></div>
+    <button class="shx-c" data-shx="close">취소</button></div>`;
+  document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
+  o.addEventListener('click',e=>{const t=e.target.closest('[data-shx]');
+    if(!t){if(e.target.classList.contains('shx-b'))shxClose();return;}
+    const k=t.dataset.shx;
+    if(k==='close'){shxClose();return;}
+    shxClose();
+    if(k==='msg')shxFire('osmSend');else if(k==='mail')shxFire('osmMail');else if(k==='kakao')shxKakao();else if(k==='more'||k==='qr')shxFire('osmQr');else if(k==='copy')shxCopy();});}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')shxClose();});
 $('tmBody').addEventListener('click',async e=>{
   const t0=e.target;let b0;
+  if(t0.id==='osmShare'){shxOpen();return;}
   const re=async()=>{await orgLoad();orgRender();};
   if(t0.id==='osmAll'){const v=orgVisible(),all=v.every(p=>orgPh.has(p.id));v.forEach(p=>all?orgPh.delete(p.id):orgPh.add(p.id));return orgRender();}
   if(t0.id==='osmClr'){orgPh.clear();return orgRender();}
@@ -9745,11 +9783,11 @@ function tsCal(){
     const tl=tsTeam(k),by={};tl.forEach(x=>{(by[x.uid]=by[x.uid]||{u:x.uid,who:x.who,n:0}).n++;});
     const pp=Object.values(by);let who='';
     if(pp.length){const sh=w=>esc(String(w).length>3?String(w).slice(0,3):w);
-      if(pp.length<=2)who=pp.map(p=>`<span class="wl"><i style="background:${ownerCol(p.u)}"></i>${sh(p.who)} ${p.n}개</span>`).join('');
+      if(pp.length<=2)who=pp.map(p=>`<span class="twl"><i style="background:${ownerCol(p.u)}"></i>${sh(p.who)} ${p.n}개</span>`).join('');
       else{const isLd=p=>['leader','owner'].includes((tsMembers().find(m=>m.user_id===p.u)||{}).role);
         const ld=pp.find(isLd)||pp.slice().sort((a,b)=>b.n-a.n)[0];
         const isL=isLd(ld);
-        who=`<span class="wl"><i style="background:${ownerCol(ld.u)}"></i>${sh(ld.who)}${isL?(tsIsGrp()?' 방장':' 팀장'):''}</span><span class="wl">외 ${pp.length-1}명</span>`;}}
+        who=`<span class="twl"><i style="background:${ownerCol(ld.u)}"></i>${sh(ld.who)}${isL?(tsIsGrp()?' 방장':' 팀장'):''}</span><span class="twl">외 ${pp.length-1}명</span>`;}}
     const cl=['tsc'];if(d.getMonth()!==m)cl.push('o');if(k===TODAY)cl.push('t');if(k===TS2.day)cl.push('s');if(d.getDay()===0||holOf(k))cl.push('su');else if(d.getDay()===6)cl.push('sa');
     const mine=TS2.ovMe?tsMineAll(k).length:0,vc=TS2.ovVac?tsVac(k).length:0;
     h+=`<button class="${cl.join(' ')}" data-tsd="${k}"><span class="n">${d.getDate()}</span>
@@ -9804,7 +9842,7 @@ function tsSendHtml(g){
   return `<div class="tsgs"><div class="tsgs-l"><div class="tsgs-h"><b>가입한 사람에게 보내기</b><input id="tsSq" placeholder="이름·직급 검색" value="${esc(TS2.send.q||'')}" autocomplete="off"></div>
     <div class="tsgs-list">${L.length?L.map(p=>`<label class="tsgs-r"><input type="checkbox" data-tssel="${p.user_id}"${sel.has(p.user_id)?' checked':''}><span class="nm">${esc(p.name)}</span><span class="tt">${esc(p.title||'')}</span></label>`).join(''):'<div class="an2e">초대할 수 있는 가입자가 없습니다.</div>'}</div>
     <div class="tsgs-a"><button data-tssend="app"${sel.size?'':' disabled'}>선택한 ${sel.size}명에게 초대 보내기</button><button data-tssend="mail"${sel.size?'':' disabled'}>메일 앱으로 보내기</button></div></div>
-   <div class="tsgs-q"><div class="qr">${tsQr(lk)}</div><div class="qc">초대 코드 <b>${esc(g.code)}</b></div><button data-tssend="share">문자·카톡으로 보내기</button><button data-tssend="copy" class="sub">링크 복사</button><em>QR을 스캔하거나 링크를 열면 바로 참여합니다</em></div></div>`;}
+   <div class="tsgs-q"><div class="qr">${tsQr(lk)}</div><div class="qc">초대 코드 <b>${esc(g.code)}</b></div><button data-tssend="share">공유 (문자·카톡·메일)</button><button data-tssend="copy" class="sub">링크 복사</button><em>QR을 스캔하거나 링크를 열면 바로 참여합니다</em></div></div>`;}
 async function tsInvChk(){
   if(backend!=='sb'||!SB||!session)return;
   try{const r=await SB.rpc('group_invites_mine');const a=r.data||[];const nw=a.filter(v=>!(TS2.inv||[]).some(o=>o.id===v.id));TS2.inv=a;
@@ -9834,7 +9872,7 @@ function tsRender(){
   try{const o=el.querySelector('#tsTable .tsscr');if(o&&o.scrollTop>0)window._tsKeep=o.scrollTop;}catch(_){}const y=TS2.mo.getFullYear(),m=TS2.mo.getMonth(),d=fromYmd(TS2.day);
   const hasTeam=!!tsTid();
   const g0=TS2.groups.find(g=>g.id===TS2.gid);
-  const gbar=`<div class="tsgb">${team&&team.id?`<button data-tsg="team" class="${TS2.gid==='team'?'on':''}">${esc(team.name||'내 팀')}</button>`:''}${TS2.groups.map(g=>`<button data-tsg="${g.id}" class="${TS2.gid===g.id?'on':''}">${esc(g.name)}</button>`).join('')}<button data-tsg="__new" class="add">+ 그룹 만들기</button><button data-tsg="__join" class="add">코드로 참여</button></div>
+  const gbar=`<div class="tsgb">${team&&team.id?`<button data-tsg="team" class="${TS2.gid==='team'?'on':''}">${esc(team.name||'내 팀')}</button>`:''}${TS2.groups.map(g=>`<button data-tsg="${g.id}" class="${TS2.gid===g.id?'on':''}">${esc(g.name)}${team&&team.name===g.name?' 그룹':''}</button>`).join('')}<button data-tsg="__new" class="add">+ 그룹 만들기</button><button data-tsg="__join" class="add">코드로 참여</button></div>
     ${TS2.form==='new'?`<div class="tsgf"><input id="tsGname" maxlength="30" placeholder="그룹 이름 (예: 가마지천 현장팀)" autocomplete="off"><button id="tsGmake">만들기</button></div>`:''}
     ${TS2.form==='join'?`<div class="tsgf"><input id="tsGcode" maxlength="12" placeholder="초대 코드 6자리" autocomplete="off"><button id="tsGjoin">참여</button></div>`:''}
     ${g0?`<div class="tsgi"><span>구성원 ${(TS2.gmem[g0.id]||[]).length}명 · ${(TS2.gmem[g0.id]||[]).map(m=>esc(m.name||'이름 없음')).join(', ')}</span><span class="cd">초대 코드 <b>${esc(g0.code)}</b></span><button data-tsg="__send" class="sd">코드 보내기</button><button data-tsg="__leave">나가기</button></div>`:''}${g0&&TS2.send?tsSendHtml(g0):''}${(TS2.inv||[]).map(v=>`<div class="tsiv"><span><b>${esc(v.from_name||'팀원')}</b>님이 <b>${esc(v.group_name)}</b> 그룹에 초대했습니다</span><button data-tsiv="${v.id}" data-y="1">참여</button><button data-tsiv="${v.id}" data-y="0" class="no">거절</button></div>`).join('')}`;
@@ -10072,7 +10110,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v311';
+const APPVER=/*ver*/'v312';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
