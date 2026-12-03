@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v409">
+<meta name="app-ver" content="v410">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -1440,7 +1440,12 @@ html:not([data-pager]) #rtTabs [data-rt="memo"],html:not([data-pager]) #layBar [
 html:not([data-pager]) .list-pane{overflow-y:auto}
 html:not([data-pager]) .list-pane .list{flex:none;overflow:visible;max-height:none;min-height:0}
 html:not([data-pager]) .list-pane .memo-pane{flex:none;display:flex;flex-direction:column;margin:6px 10px 12px;border:1px solid var(--hair);border-radius:12px;box-shadow:none}
-html:not([data-pager]) .list-pane .memo-pane textarea.memo{flex:none;min-height:150px;height:150px;resize:vertical;overflow-y:auto}
+html:not([data-pager]) .list-pane .memo-pane textarea.memo{flex:none;min-height:320px;height:320px;resize:vertical;overflow-y:auto}
+html[data-pager] #lgTeam{display:none!important}
+html:not([data-pager]) #v-cal .clegend #lgTeamGo{display:inline-flex!important;flex:1 1 0;justify-content:center;min-width:0}
+html:not([data-pager]) #rtTabs [data-rt="time"]{display:none!important}
+html:not([data-pager]) .list-pane .tl-pane{flex:none;display:block;margin:6px 10px 12px;border:1px solid var(--hair);border-radius:12px;box-shadow:none;height:auto;min-height:0}
+html:not([data-pager]) .list-pane .tl-pane .tlwrap{max-height:520px;overflow-y:auto}
 
 html[data-layout="list"] .rightcol .list>li{break-inside:auto;min-width:0}
 html[data-layout="list"] .rightcol .list>.dashbox{grid-column:1/-1;max-width:none;margin:12px 0 4px}
@@ -4064,9 +4069,9 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
     <div class="clegend" id="clegend"><span class="lgt">일정 원본</span>
       <button class="lgchip" id="lgVac" aria-pressed="false"><i style="background:#d9822b"></i>휴가·외근</button>
       <button class="lgchip" id="lgMine" aria-pressed="true"><i style="background:#3b4fb0"></i>개인</button>
-      <button class="lgchip" id="lgTeam" hidden style="display:none!important" aria-pressed="false"><i style="background:#3a63c8"></i>팀</button>
       <button class="lgchip" id="lgExt" aria-pressed="true"><i style="background:#2f7d6b"></i>연동</button>
-      <a class="lgchip lgvac" id="lgLink" href="https://tongyang-dashboard.vercel.app/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;opacity:1;color:var(--ink)">휴가ㆍ외근 ↗</a><button class="lgchip lgvac" id="lgTeamGo" type="button" style="opacity:1;color:var(--ink)" title="팀 업무 현황 창을 따로 열기">팀 일정 ↗</button><span class="lgnote" id="lgNote"></span></div>
+      <button class="lgchip" id="lgTeam" aria-pressed="false"><i style="background:#3a63c8"></i>팀 일정</button>
+      <a class="lgchip lgvac" id="lgLink" href="https://tongyang-dashboard.vercel.app/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;opacity:1;color:var(--ink)">휴가ㆍ외근 ↗</a><button class="lgchip lgvac" id="lgTeamGo" type="button" style="opacity:1;color:var(--ink)" title="팀 일정 창을 따로 열기">팀 일정 창 ↗</button><span class="lgnote" id="lgNote"></span></div>
   </div>
   <div class="rightcol" id="rc" data-rt="day">
   <div class="rc-grab" id="rcGrab"><i></i></div>
@@ -6857,7 +6862,7 @@ let viewWho=(()=>{try{if(!localStorage.getItem('vw351')){localStorage.setItem('v
 function canPick(){try{const me=session&&session.user.id,r=((tmMembers||[]).find(x=>x.user_id===me)||{}).role;return r==='leader'||r==='owner';}catch(_){return false;}}
 function tsGrpSafe(){try{return TS2.groups||[];}catch(_){return [];}}
 function grpOwn(id){try{return new Set(((TS2.gmem||{})[id]||[]).map(x=>x.user_id));}catch(_){return new Set();}}
-const showOwner=o=>false;const _showOwnerOld=o=>lgTeam?true:viewWho==='me'?false:viewWho==='all'?!viewOff.has(o.owner):/^g:/.test(viewWho)?grpOwn(viewWho.slice(2)).has(o.owner):canPick()?o.owner===viewWho:!viewOff.has(o.owner);
+const showOwner=o=>HTMLEL.hasAttribute('data-pager')?false:(viewWho==='me'?false:_showOwnerOld(o));const _showOwnerOld=o=>lgTeam?true:viewWho==='me'?false:viewWho==='all'?!viewOff.has(o.owner):/^g:/.test(viewWho)?grpOwn(viewWho.slice(2)).has(o.owner):canPick()?o.owner===viewWho:!viewOff.has(o.owner);
 const othersFor=day=>otherItems.filter(o=>showOwner(o)&&(o.date===day||(o.endDate&&o.date<=day&&day<=o.endDate)))
   .sort((a,b)=>((a.time||'99:99')<(b.time||'99:99')?-1:1));
 const hasAny=day=>othersFor(day).length>0||(typeof extOn==='function'&&extOn(day).length>0)||(typeof dashOn==='function'&&dashOn(day).length>0)||ordItems(day).length>0||deadlinesOn(day).length>0||(allMode()&&viewWho==='me'&&!!(store.memos[day]||'').trim());
@@ -7367,7 +7372,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='PC·폰 화면 모드를 직접 고르지 않아도 기기 크기에 맞춰 자동으로 적용돼요. 디자인 창의 화면 모드 선택은 없앴어요.';
+const RELNOTE='PC 모드: 달력 아래에 \'팀 일정\'(달력에 함께 표시)과 \'팀 일정 창 ↗\'(별도 창) 버튼을 추가했어요. 오른쪽 당일 칸은 일정 → 휴가·외근 → 메모 → 시간표 순이고 메모를 더 길게 했어요. 폰 화면은 그대로예요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9383,7 +9388,8 @@ $('lgVac').onclick=async()=>{lgVac=!lgVac;lgSet('lg-vac',lgVac?'1':'0');
     paint();try{renderMonth();}catch(_){}paintLegend();toastMsg(dashTL(dashTeam)+' 표시');};
   const so=document.getElementById('setBtn');if(so)so.addEventListener('click',paint);})();
 /* 팀 일정: 달력에 팀원이 공개한 일정을 함께 표시(켬/끔) · 따로 보는 '팀 업무 현황' 창은 옆의 '팀 일정 ↗' */
-$('lgTeam').onclick=()=>{viewWho='me';try{localStorage.setItem('viewWho',viewWho);}catch(_){}
+$('lgTeam').onclick=async()=>{if(HTMLEL.hasAttribute('data-pager'))return;viewWho=viewWho==='me'?'all':'me';try{localStorage.setItem('viewWho',viewWho);}catch(_){}
+  if(viewWho!=='me'&&!team&&backend==='sb'){try{await loadTeam();}catch(e){}}
   try{paintView();}catch(_){}paintLegend();try{redrawAll();}catch(_){}
   toastMsg(viewWho==='me'?'내 일정만 표시합니다':'팀원이 공개한 일정을 달력에 함께 표시합니다');};
 $('lgTeamGo').onclick=()=>{tsOpen();};
@@ -9602,10 +9608,10 @@ function pgOn(){return true;}
 function isPC(){return !pgPhone();}
 function pgActive(){return pgPhone()&&pgOn();}
 function pgTop(){try{const r=$('rc');if(!r||!pgActive())return;const t=r.getBoundingClientRect().top+scrollY;if(t>40)HTMLEL.style.setProperty('--pgTop',Math.round(t)+'px');}catch(_){}}
-function pcFix(){try{const lp=document.querySelector('.list-pane'),mp=document.querySelector('.memo-pane'),br=document.querySelector('.botrow');if(!lp||!mp||!br)return;
+function pcFix(){try{const lp=document.querySelector('.list-pane'),mp=document.querySelector('.memo-pane'),tp=document.querySelector('.tl-pane'),br=document.querySelector('.botrow');if(!lp||!mp||!tp||!br)return;
   const pg=HTMLEL.hasAttribute('data-pager');
-  if(!pg){if(mp.parentNode!==lp)lp.appendChild(mp);if(layout==='list'||layout==='split')setLayout('focus');if(rtab==='memo')setRT('day');}
-  else if(mp.parentNode!==br)br.appendChild(mp);}catch(_){}}
+  if(!pg){if(mp.parentNode!==lp)lp.appendChild(mp);if(tp.parentNode!==lp)lp.appendChild(tp);if(layout==='list'||layout==='split')setLayout('focus');if(rtab==='memo'||rtab==='time')setRT('day');}
+  else{if(tp.parentNode!==br)br.appendChild(tp);if(mp.parentNode!==br)br.appendChild(mp);}}catch(_){}}
 function pgPaint(){HTMLEL.toggleAttribute('data-pager',pgActive());pgTop();HTMLEL.setAttribute('data-pg',pgNow);
   document.querySelectorAll('#pgBar [data-pg]').forEach(b=>b.classList.toggle('on',b.dataset.pg===pgNow));pcFix();}
 async function pgGo(k,dir,day){
@@ -11131,7 +11137,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v409';
+const APPVER=/*ver*/'v410';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
