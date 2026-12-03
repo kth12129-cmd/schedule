@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v406">
+<meta name="app-ver" content="v407">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -531,6 +531,8 @@ textarea.memo{flex:1;min-height:0;width:100%;resize:none;background:var(--field)
 @media (hover:none){.catmenu .cdx{opacity:.7}}
 /* 휴가·외근: 달력 칸 요약 + 선택한 날 오른쪽 창(목록/시간별) */
 .evt .dsd{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:3px;vertical-align:1px}
+.dashsum{list-style:none;display:flex;align-items:center;gap:10px;margin:8px 10px 4px;padding:8px 12px;border:1px solid var(--hair);border-radius:10px;cursor:pointer;font-size:13px}
+.dashsum b{font-weight:700}.dashsum span{flex:1;min-width:0;color:var(--muted,#667);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dashsum em{font-style:normal;color:var(--navy);font-size:12px}
 .dashbox{column-span:all;list-style:none;margin:12px 0 4px;padding:12px 12px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff)}
 .dbh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dbh b{font-size:14.5px;font-weight:700}.dbh em{font-style:normal;font-size:12px;color:var(--ink-3)}
 .dbseg{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -7367,7 +7369,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='PC 모드: \'목록\' 보기와 메모 탭을 없애고, 당일 칸에 일정 → 휴가·외근 → 메모 순으로 보여요. 폰 화면은 그대로예요.';
+const RELNOTE='PC 모드에서 당일 칸의 휴가·외근을 큰 창 대신 한 줄 요약으로 보여요. 누르면 자세히 볼 수 있어요. 폰 화면은 그대로예요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9580,7 +9582,11 @@ renderDay=function(){_rd89.apply(this,arguments);
     xs.forEach(e=>{const li=document.createElement('li');li.className='xrow';
       li.style.cssText='list-style:none;margin:6px 0;padding:8px 11px;border:1px solid var(--line);border-left:3px solid '+e.c+';border-radius:8px;font-size:13px;color:var(--ink-2)';
       li.textContent=e.d||e.t;L.appendChild(li);});
-    const db=dashBox(sel);if(db){const li=document.createElement('li');li.className='dashbox';li.innerHTML=db;L.appendChild(li);}}catch(x){}
+    if(!document.documentElement.hasAttribute('data-pager')){
+      if(lgVac){const a=(dashLv[sel]||[]).filter(dashPick),by={};a.forEach(r=>{(by[r.status]=by[r.status]||new Set()).add(r.team+'|'+r.name);});
+        const t=Object.keys(by).map(k=>k+' '+by[k].size+'명').join(' · ')||'없음';
+        const li=document.createElement('li');li.className='dashsum';li.innerHTML='<b>휴가·외근</b><span>'+esc(t)+'</span><em>자세히 ▸</em>';li.onclick=()=>{try{vacOpen(sel);}catch(_){}};L.appendChild(li);}
+    }else{const db=dashBox(sel);if(db){const li=document.createElement('li');li.className='dashbox';li.innerHTML=db;L.appendChild(li);}}}catch(x){}
 };
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-dv]');if(!b)return;
   dashView=b.dataset.dv==='time'?'time':'list';try{localStorage.setItem('dash-view',dashView);}catch(_){}try{renderDay();}catch(_){}});
@@ -11127,7 +11133,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v406';
+const APPVER=/*ver*/'v407';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
