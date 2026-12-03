@@ -10,7 +10,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v327">
+<meta name="app-ver" content="v328">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -552,7 +552,7 @@ textarea.memo{flex:1;min-height:0;width:100%;resize:none;background:var(--field)
 .oa-row .e{color:var(--ink-3);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .oa-row.on .n{color:var(--ink)}.oa-row:not(.on) .n{color:var(--ink-3)}
 .oa-sw{width:18px;height:18px;accent-color:#1f7a4d;cursor:pointer}
-.dbtl{margin-top:8px}.dbax,.dbtrow{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center}
+.dbscr{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin:0 -4px;padding:0 4px 6px}.dbtl{margin-top:8px}.dbtrow>.dbnm,.dbax>.dbnm{position:sticky;left:0;z-index:1;background:var(--surface)}.dbax,.dbtrow{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center}
 .dbtr{position:relative;height:26px;background:color-mix(in srgb,var(--ink-3) 7%,transparent);border-radius:6px}.dbax .dbtr{height:14px;background:none}
 .dbax .dbtr span{position:absolute;transform:translateX(-50%);font-size:10.5px;color:var(--ink-3)}
 .dbtrow{padding:3px 0}.dbnm{font-size:13px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -6814,7 +6814,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='설치 안내를 쉽게 고쳤어요. 아이폰은 공유 버튼 위치(주소창의 ≡ 또는 ⋯)를 알려 주고, PC 안내도 같은 창에 탭으로 넣었어요.';
+const RELNOTE='휴가·외근 시간별 표를 좌우로 밀어 볼 수 있어요. 다른 창을 밀 때 화면이 넘어가지 않게 했고, 분류 창은 아래로 끌면 내려가요(3분의 1 넘게 끌면 닫힘).';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8707,8 +8707,8 @@ function dashBox(k){
     rows.forEach(x=>{S=Math.min(S,Math.floor(x.g[0]/60)*60);E=Math.max(E,Math.ceil(x.g[1]/60)*60);});
     rows.sort((x,y)=>x.g[0]-y.g[0]||x.g[1]-y.g[1]||x.r.name.localeCompare(y.r.name,'ko'));
     const W=E-S;let ticks='';for(let h=S/60;h<=E/60;h+=(W>600?2:1))ticks+=`<span style="left:${(h*60-S)/W*100}%">${String(h).padStart(2,'0')}</span>`;
-    body=`<div class="dbtl"><div class="dbax"><span class="dbnm"></span><div class="dbtr">${ticks}</div></div>`+rows.map(x=>{const l=(x.g[0]-S)/W*100,w=Math.max(3,(x.g[1]-x.g[0])/W*100);
-      return `<div class="dbtrow"><span class="dbnm">${nm(x.r)}</span><div class="dbtr"><i class="dbbar" style="left:${l}%;width:${w}%;--c:${col(x.r.status)}" title="${esc(x.r.name+' · '+x.r.status+' '+dashClk(x.g[0])+'~'+dashClk(x.g[1]))}">${esc(x.r.status)}${x.r.place?' · '+esc(x.r.place):''}</i></div></div>`;}).join('')+'</div>';
+    body=`<div class="dbscr"><div class="dbtl" style="min-width:${Math.round(W/60*46+100)}px"><div class="dbax"><span class="dbnm"></span><div class="dbtr">${ticks}</div></div>`+rows.map(x=>{const l=(x.g[0]-S)/W*100,w=Math.max(3,(x.g[1]-x.g[0])/W*100);
+      return `<div class="dbtrow"><span class="dbnm">${nm(x.r)}</span><div class="dbtr"><i class="dbbar" style="left:${l}%;width:${w}%;--c:${col(x.r.status)}" title="${esc(x.r.name+' · '+x.r.status+' '+dashClk(x.g[0])+'~'+dashClk(x.g[1]))}">${esc(x.r.status)}${x.r.place?' · '+esc(x.r.place):''}</i></div></div>`;}).join('')+'</div></div>';
   }else{
     body=ord.map(s=>{const rs=by[s].slice().sort((x,y)=>x.name.localeCompare(y.name,'ko'));
       return `<div class="dbg" style="--c:${col(s)}"><div class="dbgh"><i></i>${esc(s)} <b>${new Set(rs.map(r=>r.team+'|'+r.name)).size}명</b></div>`+
@@ -8972,19 +8972,21 @@ async function pgGo(k,dir){
   pgBusy=false;}
 document.getElementById('pgBar').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.dataset.pg===pgNow)return;
   pgGo(b.dataset.pg,PGS.indexOf(b.dataset.pg)>PGS.indexOf(pgNow)?1:-1);});
+function hScroll(el){try{for(let n=el;n&&n!==document.body&&n!==document.documentElement;n=n.parentElement){const o=getComputedStyle(n).overflowX;if((o==='auto'||o==='scroll')&&n.scrollWidth>n.clientWidth+2)return true;}}catch(_){}return false;}
 (function(){let t=null;
   document.addEventListener('touchstart',e=>{t=null;if(!pgActive()||e.touches.length!==1)return;
     if(document.querySelector('.sheet.open:not(#tsSheet),#welcome.on,#shx.on'))return;
     const el=e.target,x=e.touches[0].clientX,y=e.touches[0].clientY;if(!el||!el.closest)return;
     /* 입력칸은 글자를 고르는 중이거나 키보드가 열려 있을 때만 제외 (메모 화면은 대부분이 입력칸이라 평소엔 밀어서 넘어가야 함) */
     const fld=el.closest('input,textarea,select,[contenteditable]');if(fld&&(document.activeElement===fld||fld.tagName==='SELECT'||fld.type==='range'))return;
-    if(el.closest('.tlwrap,.tsscr,.tsgb,.tst,.mgw,.an2y,.wkpop,.xd-card'))return;
+    if(el.closest('.tlwrap,.tsscr,.tsgb,.tst,.mgw,.an2y,.wkpop,.xd-card,.dbscr,.clegend,.gbar'))return;
+    if(hScroll(el))return;
     const edge=x<44||x>innerWidth-44;if(el.closest('#grid')&&!edge)return;
     t={x,y,edge,ts:Date.now(),li:!!el.closest('li.item')};},{passive:true});
   document.addEventListener('touchend',e=>{if(!t)return;const o=t;t=null;
     const dx=e.changedTouches[0].clientX-o.x,dy=e.changedTouches[0].clientY-o.y,ms=Date.now()-o.ts;
-    const need=ms<260?40:56;
-    if(Math.abs(dx)<need||Math.abs(dy)>Math.abs(dx)*.75)return;
+    const need=ms<260?56:76;
+    if(Math.abs(dx)<need||Math.abs(dy)>Math.abs(dx)*.5)return;
     if(dx>0&&o.li&&!o.edge)return;
     const n=PGS.indexOf(pgNow)+(dx<0?1:-1);if(n<0||n>=PGS.length)return;
     window._pgSw=true;setTimeout(()=>{window._pgSw=false;},50);pgGo(PGS[n],dx<0?1:-1);},{passive:true,capture:true});})();
@@ -10400,7 +10402,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v327';
+const APPVER=/*ver*/'v328';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -10833,15 +10835,19 @@ document.addEventListener('keydown',e=>{
     const id=catNav()[catIdx];if(id)pickCat(id);}
 },true);
 $('catBtn').onclick=()=>openCatMenu(null,true);
-(function(){const g=$('catGrab'),p=$('catPop');let y0=null,h0=0,moved=false;
+(function(){const g=$('catGrab'),p=$('catPop'),tt=p.querySelector('.pop-title');let y0=null,h0=0,moved=false,dn=0;
   const maxH=()=>Math.round(window.innerHeight*0.86),minH=()=>Math.round(window.innerHeight*0.30);
-  g.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;h0=p.getBoundingClientRect().height;moved=false;p.style.transition='none';},{passive:true});
-  g.addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(Math.abs(dy)>4)moved=true;
-    p.style.maxHeight=Math.max(minH(),Math.min(maxH(),h0-dy))+'px';},{passive:true});
-  g.addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;y0=null;p.style.transition='';
+  const st=e=>{if(e.target.closest&&e.target.closest('.pclose'))return;y0=e.touches[0].clientY;h0=p.getBoundingClientRect().height;moved=false;dn=0;p.style.transition='none';};
+  const mv=e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(Math.abs(dy)>4)moved=true;
+    if(dy>0){dn=dy;p.style.transform='translateY('+dy+'px)';}            /* 아래로 끌면 손가락 따라 내려감 */
+    else{dn=0;p.style.transform='';p.style.maxHeight=Math.max(minH(),Math.min(maxH(),h0-dy))+'px';}};  /* 위로 끌면 늘어남 */
+  const en=e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;y0=null;p.style.transition='';
     if(!moved)return;
-    if(dy>h0*0.5&&dy>60){p.style.maxHeight='';p.classList.remove('big');closeFind();return;}
-    p.classList.add('big');},{passive:true});
+    /* 아래로 끈 거리가 창 높이의 1/3을 넘으면 닫히고, 못 미치면 제자리로 돌아옴 */
+    if(dn>h0/3){p.style.transform='';p.style.maxHeight='';p.classList.remove('big');closeFind();return;}
+    p.style.transform='';
+    if(dy<-30)p.classList.add('big');};
+  [g,tt].forEach(el=>{if(!el)return;el.addEventListener('touchstart',st,{passive:true});el.addEventListener('touchmove',mv,{passive:true});el.addEventListener('touchend',en,{passive:true});});
   g.addEventListener('click',()=>{if(moved){moved=false;return;}if(p.style.maxHeight){p.style.maxHeight='';p.classList.remove('big');}else p.classList.toggle('big');});})();
 /* 분류 삭제 (설정창·분류 선택창 공용) */
 function delCatAt(i){
