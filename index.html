@@ -1546,7 +1546,11 @@ a.hbtn{text-decoration:none;display:inline-flex;align-items:center;justify-conte
   .cell .ev.done{opacity:.45}
   .clegend{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:8px 4px 6px;border-top:0;scrollbar-width:none}
   .clegend::-webkit-scrollbar{display:none}
-  .clegend .lgt,.clegend .lgnote{display:none}
+  .clegend{order:0}
+  .weekdays{order:1}
+  #grid.grid{order:2}
+  .clegend .lgt{display:inline-block;flex:none;font-size:11px;font-weight:700;color:var(--ink-2)}
+  .clegend .lgnote{display:none}
   .lgchip{height:26px;padding:0 10px;font-size:11.5px;white-space:nowrap;flex:0 0 auto}
   .hsec-memo{margin-left:6px}
   .rtabs,#rtTabs{margin-bottom:12px}
@@ -3371,7 +3375,7 @@ body.pdrag-on{user-select:none;-webkit-user-select:none}
     <div class="hsec hsec-list"><div class="lay" id="layBar"><button data-l="focus">한눈에</button><button data-l="split">분할</button><button data-l="cal">달력</button><button data-l="list">목록</button></div></div>
     <div class="hsec hsec-memo">
       <span class="hspace"></span>
-      <button class="hbtn seg" id="moreBtn" type="button" aria-expanded="false"><span>기능 ▸</span></button>
+      <button class="hbtn seg" id="moreBtn" type="button" aria-expanded="false"><span>더 보기 ▸</span></button>
       <button class="hbtn" id="zoomOut" data-tip="원래 크기로">⤡</button>
       <button class="hbtn" id="viewBtn" data-tip="누구의 일정을 볼지 선택">👥</button>
       <button class="hbtn" id="tmBtn" data-tip="팀 업무 현황">👥</button>
@@ -3395,7 +3399,7 @@ body.pdrag-on{user-select:none;-webkit-user-select:none}
   <div class="card pane cal-pane">
     <div class="weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
     <div class="grid" id="grid"></div>
-    <div class="clegend" id="clegend"><span class="lgt">범례</span>
+    <div class="clegend" id="clegend"><span class="lgt">일정 원본</span>
       <button class="lgchip" id="lgVac" aria-pressed="false"><i style="background:#d9822b"></i>휴가 일정</button>
       <button class="lgchip" id="lgMine" aria-pressed="true"><i style="background:#3b4fb0"></i>개인 일정</button>
       <button class="lgchip" id="lgTeam" aria-pressed="false"><i style="background:#3a63c8"></i>팀 일정</button>
@@ -8135,7 +8139,7 @@ $('yearWrap').addEventListener('mouseleave',()=>{zMonth=null;});
 
 /* 폰: 기능 목록 접기/펼치기 */
 (function(){const mb=document.getElementById('moreBtn'),box=mb&&mb.parentNode;if(!mb)return;
-  const set=o=>{box.classList.toggle('open',o);if(o){box.scrollLeft=0;let i=0;box.querySelectorAll('.hbtn.seg').forEach(b=>{if(b!==mb&&b.id!=='setBtn'&&b.id!=='viewBtn')b.style.setProperty('--i',i++);});}mb.setAttribute('aria-expanded',o);mb.firstChild.textContent=o?'기능 ◂':'기능 ▸';};
+  const set=o=>{box.classList.toggle('open',o);if(o){box.scrollLeft=0;let i=0;box.querySelectorAll('.hbtn.seg').forEach(b=>{if(b!==mb&&b.id!=='setBtn'&&b.id!=='viewBtn')b.style.setProperty('--i',i++);});}mb.setAttribute('aria-expanded',o);mb.firstChild.textContent=o?'닫기 ◂':'더 보기 ▸';};
   mb.addEventListener('click',e=>{e.stopPropagation();set(!box.classList.contains('open'));});
   /* PC: 커서를 대면 스르륵 열리고, 벗어나면 잠시 뒤 접힘 */
   if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){
