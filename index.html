@@ -11,7 +11,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v342">
+<meta name="app-ver" content="v343">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -3486,6 +3486,20 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #rgBox .rgbt button.pr{background:var(--navy,#1f2a6b);border-color:var(--navy,#1f2a6b);color:#fff}
 @media(max-width:560px){#rgBack{align-items:flex-end}#rgBox{width:100%;border-radius:16px 16px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
 </style>
+<style>
+#an2 .anGuide{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}
+#an2 .anGuideHead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px}
+#an2 .anGuideHead b{font-size:17px}#an2 .anGuide small{font-size:12px;color:var(--ink-2);line-height:1.5}
+#an2 .anGuideStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+#an2 .anGuideStats>div{border:1px solid var(--line);border-radius:10px;padding:10px 5px;text-align:center}
+#an2 .anGuideStats strong{display:block;font-size:25px;line-height:1.3;color:var(--navy)}
+#an2 .anGuide .late{color:#b45309}#an2 .anGuide p{font-size:13px;line-height:1.6;margin:10px 0}
+#an2 .anGuideRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+#an2 .anGuideRow>div{min-width:0;overflow-wrap:anywhere}#an2 .anGuideRow b{font-size:14px;display:block}#an2 .anGuideRow small{display:block}#an2 .anGuideRow>span{font-size:12px;font-weight:650;white-space:nowrap}
+#an2 .anGuideFoot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-2)}
+#an2 .ms{display:block}#an2 .ms>b{display:block;margin-bottom:5px}#an2 .ms p{line-height:1.65}
+#an2 .an2top{flex-wrap:wrap}#an2 .an2top .vbtn{min-height:44px}#an2 .dnl span{white-space:normal;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 
@@ -6853,7 +6867,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='업무 분석에서 "대상:" 글자를 없앴고, 분석은 내 일정만 보이게 했어요. 다른 사람 분석은 인수인계 허가 기능과 함께 나중에 만들게요.';
+const RELNOTE='업무 분석을 처리 우선순위, 기간별 현황, AI 예상 일정 중심으로 개선했어요.';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9920,7 +9934,7 @@ function an2Rng(ds){ // 연속한 날짜를 '11월 1~4일, 30일' 형태로
   return o.join(', ');}
 function an2DayChart(pats){
   const a=fromYmd(AN2.anchor);let r;
-  if(AN2.scale==='week'){const s0=startOfWeek(AN2.anchor);r={from:addDays(s0,-7),to:addDays(s0,13)};}
+  if(AN2.scale==='week'){const s0=startOfWeek(AN2.anchor);r={from:s0,to:addDays(s0,6)};}
   else r={from:ymd(new Date(a.getFullYear(),a.getMonth(),1)),to:ymd(new Date(a.getFullYear(),a.getMonth()+1,0))};
   const days=diffDays(r.to,r.from)+1,lab={};pats.forEach(G=>lab[G.k]=G.label);
   const real={},ghost={};
@@ -9945,7 +9959,7 @@ function an2DayChart(pats){
     (g[key]=g[key]||{name,col,n:0}).n++;});
   const PAL=['#2f5bd0','#d9822b','#2f7d6b','#a23b72','#6b5bd0','#8a8f9e'];
   let segs=Object.values(g).sort((x,y)=>y.n-x.n);
-  if(segs.length>6){const rest=segs.slice(5).reduce((s,x)=>s+x.n,0);segs=segs.slice(0,5).concat([{name:'기타',col:'#8a8f9e',n:rest}]);}
+  if(segs.length>6){const rest=segs.slice(5).reduce((s,x)=>s+x.n,0);segs=segs.slice(0,5).concat([{name:'나머지 분류',col:'#8a8f9e',n:rest}]);}
   segs.forEach((x,i)=>{if(!x.col)x.col=PAL[i%PAL.length];});
   const tot=its.length;let acc=0;
   const grad=segs.map(x=>{const a0=acc/Math.max(1,tot)*100;acc+=x.n;return `${x.col} ${a0}% ${acc/Math.max(1,tot)*100}%`;}).join(',');
@@ -9967,28 +9981,28 @@ function an2DayChart(pats){
     return{ds:L.filter(x=>x[1]>=th).map(x=>x[0]),m,top:L.filter(x=>x[1]===m)[0][0],all:L};};
   const msgs=[];
   const pastEnd=r.to<TODAY?r.to:addDays(TODAY,0)<r.from?r.from:(TODAY<r.to?TODAY:r.to);
-  const hp=r.from<=TODAY?heavy(r.from,pastEnd,true):{ds:[],m:0};
+  const hp=r.from<=TODAY?heavy(r.from,pastEnd,3):{ds:[],m:0};
   if(r.from>TODAY){msgs.push(['지난 실적','아직 지나지 않은 기간입니다.']);}
   else if(hp.ds.length){const tk=kwOf(hp.top);msgs.push(['업무가 많았던 날',`${an2Rng(hp.ds)}에 업무가 가장 많았습니다. 최대 ${hp.m}건${tk?` (${an2Rng([hp.top])} ${esc(tk)} 등)`:''}.`]);}
   else msgs.push(['업무가 많았던 날','특별히 몰린 날 없이 고르게 진행됐습니다.']);
   const od=its.filter(i=>!i.done&&i.date<TODAY),odBy={};od.forEach(i=>odBy[i.date]=(odBy[i.date]||0)+1);
   if(od.length){const top=Object.entries(odBy).sort((x,y)=>y[1]-x[1]||(x[0]<y[0]?-1:1)).slice(0,3).map(x=>x[0]).sort();
-    msgs.push(['기한 내 못한 일',`완료하지 못한 일정 ${od.length}건이 있습니다. ${an2Rng(top)}에 몰려 있습니다.`]);}
+    msgs.push(['기한 지난 미완료 일정',`완료하지 못한 일정 ${od.length}건이 있습니다. ${an2Rng(top)}에 몰려 있습니다.`]);}
   else if(r.from<=TODAY)msgs.push(['기한 내 못한 일','완료하지 못한 일정이 없습니다.']);
-  const nf=AN2.scale==='month'?ymd(new Date(a.getFullYear(),a.getMonth()+1,1)):addDays(r.to,1);
-  const nt=AN2.scale==='month'?ymd(new Date(a.getFullYear(),a.getMonth()+2,0)):addDays(r.to,21);
+  const nf=addDays(TODAY,1);
+  const nt=addDays(TODAY,21);
   const hf=heavy(nf<=TODAY?addDays(TODAY,1):nf,nt,2);
-  const nlab=AN2.scale==='month'?`${fromYmd(nf).getMonth()+1}월`:'앞으로 3주';
+  const nlab='앞으로 3주';
   if(hf.ds.length){const tk=kwOf(hf.top)||'';let t=`${an2Rng(hf.ds)}에 업무가 많을 것으로 예상됩니다.`;
     if(tk)t+=` ${an2Rng([hf.top])}은 ${esc(tk)} 등이 겹쳐 ${hf.m}건입니다.`;t+=' 앞뒤 날짜로 미리 나눠 두면 부담이 줄어듭니다.';
     msgs.push([nlab+' 예상',t]);}
-  else msgs.push([nlab+' 예상','현재 기록과 반복 패턴으로는 특별히 몰리는 날이 보이지 않습니다. (추정)']);
+  else msgs.push([nlab+' 예상','현재 등록된 일정과 예상 기록에서 집중일을 찾지 못했습니다. 새 업무가 생길 수 있으니 미리 확인하세요.']);
   const title=AN2.scale==='month'?`${a.getFullYear()}년 ${a.getMonth()+1}월 일별 건수`:`${md(r.from)} ~ ${md(r.to)} 일별 건수`;
   const barCard=AN2.scale==='week'?'':`<div class="card an2c"><div class="an2h">${title} · ${tot}건</div><div class="bars dd" style="grid-template-columns:repeat(${days},1fr)">${bars}</div>
     <div class="mono"><span>막대 = 분류별 한 일</span><span>점선 = 예상</span><span>굵은 날짜 = 오늘</span></div></div>`;
   return `${barCard}
-    <div class="an2s${AN2.cat?'업무별':'분류별'} 비중</div><div class="card an2c">${donut}</div>
-    <div class="an2s">업무 배분 안내 <em>추정 포함</em></div><div class="fl">${msgs.map(m=>`<div class="ms"><b>${m[0]}</b><p>${m[1]}</p></div>`).join('')}</div>`;}
+    <div class="an2s">${AN2.cat?'업무별':'분류별'} 비중 <em>선택 기간 · 건수 기준</em></div><div class="card an2c">${donut}</div>
+    <div class="an2s">업무 흐름 살펴보기 <em>기록 및 예상</em></div><div class="fl">${msgs.map(m=>`<div class="ms"><b>${m[0]}</b><p>${m[1]}</p></div>`).join('')}</div>`;}
 /* ── 업무 분석 AI 보강: 규칙 계산 결과에 더해, Claude가 월말·분기 같은 주기까지 보고 다음 일정을 제안 (버튼을 눌렀을 때만 사용) ── */
 AN2.ai={busy:false,items:null,err:'',added:{},gs:[]};
 function an2AiGroups(pats){
@@ -10004,19 +10018,19 @@ async function an2Ping(){
 function an2TopHTML(pats){
   if(AN2.who!=='me')return `<div class="an2top"><button class="vbtn" id="an2Go">추정 갱신</button><span class="an2st">남의 일정은 규칙 계산으로만 추정해요</span></div>`;
   const A=AN2.ai,st=an2AiSt(),hh=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
-  const msg=A.busy?'AI가 분석하는 중…':A.err?esc(A.err):st&&st.ready===0?'AI 연결 전(키 미등록) · 규칙 계산만 사용 중':st&&st.ok?`AI 연결됨 · ${hh(st.at)} 갱신`:st&&st.ready===1?'AI 연결됨 · 추정을 누르면 갱신해요':'AI 상태 확인 전 · 추정을 눌러 보세요';
+  const msg=A.busy?'AI가 분석하는 중…':A.err?esc(A.err):st&&st.ready===0?'AI 연결 전(키 미등록) · 규칙 계산만 사용 중':st&&st.ok?`AI 연결됨 · ${hh(st.at)} 갱신`:st&&st.ready===1?'AI 연결됨 · 분석 갱신을 눌러 주세요':'AI 상태 확인 전 · 추정을 눌러 보세요';
   const rs=an2Rules();
   const rr=rs.map(r=>{const ks=an2RuleKeys(r.t),n=pats.filter(G=>G.stop===r.id).length;
     return `<div class="an2r"><span class="t">${esc(r.t)}</span><em>${ks?(n?`추정 ${n}묶음 중지`:'해당 업무 없음'):'AI에 전달'}</em><button type="button" data-trdel="${r.id}" aria-label="삭제">✕</button></div>`;}).join('');
-  return `<div class="an2top"><button class="vbtn" id="an2Go"${A.busy?' disabled':''}>추정</button><span class="an2st${A.err?' bad':''}">${msg}</span></div>
-    <div class="an2tr"><div class="an2g">AI는 일정을 학습합니다. 예) 00은 끝났어.</div><div class="an2ti"><input id="an2Tr" maxlength="120" placeholder="알려줄 내용" autocomplete="off"><button type="button" class="vbtn alt" id="an2TrAdd">알려주기</button></div>${rr}</div>`;}
+  return `<div class="an2top"><button class="vbtn" id="an2Go"${A.busy?' disabled':''}>AI 분석 갱신</button><span class="an2st${A.err?' bad':''}">${msg}</span></div>
+    <div class="an2tr"><div class="an2g">업무 상황을 알려주세요. 예: 산포 월간 보고는 종료됐어요. 다음 AI 예상에 반영됩니다.</div><div class="an2ti"><input id="an2Tr" maxlength="120" placeholder="종료·변경된 업무 입력" autocomplete="off"><button type="button" class="vbtn alt" id="an2TrAdd">알려주기</button></div>${rr}</div>`;}
 function an2AiBox(pats){
   if(AN2.who!=='me')return '';
   const A=AN2.ai,gs=an2AiGroups(pats);
-  let h='<div class="an2s">AI 추정 일정 <em>Claude · 추정을 누르면 달력에 점선으로 표시</em></div>';
+  let h='<div class="an2s">AI 예상 업무 <em>확정 일정 아님 · 달력에 점선 표시</em></div>';
   if(A.busy)return h+'<div class="an2e">AI가 지난 일정의 반복 패턴을 살펴보는 중이에요…</div>';
-  if(!A.items){return h+(gs.length>=2?`<div class="an2e">위의 <b>추정</b> 버튼을 누르면 지난 반복 업무 ${gs.length}묶음을 AI가 분석해, 보고 있는 기간(${an2Label()})의 예상 일정을 현장·내용까지 적어 달력에 점선으로 보여줘요.</div>`:'<div class="an2e">반복된 기록이 쌓이면(두 묶음 이상) 사용할 수 있어요.</div>');}
-  const cf={high:'확실',mid:'보통',low:'참고'};
+  if(!A.items){return h+(gs.length>=2?`<div class="an2e">위의 <b>AI 분석 갱신</b> 버튼을 누르면 지난 반복 업무 ${gs.length}묶음을 AI가 분석해, 보고 있는 기간(${an2Label()})의 예상 일정을 현장·내용까지 적어 달력에 점선으로 보여줘요.</div>`:'<div class="an2e">반복된 기록이 쌓이면(두 묶음 이상) 사용할 수 있어요.</div>');}
+  const cf={high:'가능성 높음',mid:'가능성 보통',low:'참고용'};
   const gh=an2Ghosts(null),idx=[];
   A.items.forEach((it,i)=>{if(gh.some(x=>x.date===it.date&&x.title===an2AiTitle(it,A.gs&&A.gs[it.g]))||(A.added&&A.added[i]))idx.push(i);});
   const rows=idx.sort((a,b)=>A.items[a].date.localeCompare(A.items[b].date)).map(i=>{const it=A.items[i],g=A.gs&&A.gs[it.g],dd=diffDays(it.date,TODAY);
@@ -10075,6 +10089,13 @@ $('an2').addEventListener('click',e=>{
   if(e.target.closest('#an2TrAdd')){an2TrAdd();return;}
   const td=e.target.closest('[data-trdel]');if(td){an2TrDel(td.dataset.trdel);return;}
   const ad=e.target.closest('[data-aiadd]');if(ad)an2AiAdd(+ad.dataset.aiadd);});
+function an2Guide(){
+  const all=an2Items(),r=an2Range(),period=all.filter(i=>i.date>=r.from&&i.date<=r.to),over=all.filter(i=>!i.done&&i.date<TODAY),due=all.filter(i=>!i.done&&i.date===TODAY),next=all.filter(i=>!i.done&&i.date>TODAY&&i.date<=addDays(TODAY,7));
+  const order=(a,b)=>a.date.localeCompare(b.date)||Number(!!b.pri)-Number(!!a.pri)||String(a.time||'99').localeCompare(String(b.time||'99'));
+  const queue=[...over.slice().sort(order),...due.slice().sort(order),...next.slice().sort(order)];
+  const rows=queue.slice(0,5).map(i=>`<div class="anGuideRow"><div><b>${esc(i.title||'제목 없음')}</b><small>${esc((catsOf(i)[0]||{}).name||'미분류')} · ${md(i.date)}${i.time?' · '+esc(i.time):''}${i.pri?' · 중요':''}</small></div><span class="${i.date<TODAY?'late':''}">${i.date<TODAY?'기한 지남':i.date===TODAY?'오늘':'예정'}</span></div>`).join('');
+  return `<section class="anGuide"><div class="anGuideHead"><b>지금 무엇부터 할까요?</b><small>오늘 기준 · 선택 분류</small></div><div class="anGuideStats"><div><small>기한 지남</small><strong class="late">${over.length}</strong></div><div><small>오늘 남은 일</small><strong>${due.length}</strong></div><div><small>다음 7일</small><strong>${next.length}</strong></div></div><p>${over.length?'기한이 지난 일부터 확인하고, 완료 여부와 변경된 기한을 정리하세요.':due.length?'오늘 남은 업무의 마감과 준비물을 먼저 확인하세요.':next.length?'다가오는 업무의 자료와 협의 일정을 미리 확인하세요.':'현재 등록된 긴급 업무가 없습니다. 새로운 업무가 있는지 확인하세요.'}</p>${rows||'<div class="an2e">표시할 미완료 일정이 없습니다.</div>'}${queue.length>5?'<small>우선 확인할 5건 표시 · 나머지는 일정 목록에서 확인하세요.</small>':''}<div class="anGuideFoot">선택 기간: 전체 ${period.length}건 · 완료 표시 ${period.filter(i=>i.done).length}건 · 미완료 ${period.filter(i=>!i.done).length}건</div></section>`;
+}
 function an2Render(){
   const pats=an2Pat();
   const sc=[['week','주별'],['month','월별'],['year','연별']],md2=[['cal','달력으로 보기'],['bar','차트로 보기']];
@@ -10088,10 +10109,11 @@ function an2Render(){
     <div class="seg2 full">${md2.map(x=>`<button data-m2="${x[0]}" class="${AN2.mode===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
     <div class="pernav full"><button data-sh="-1">‹</button><span class="lb">${an2Label()}</span><button data-sh="1">›</button><button class="tb" data-sh="0">오늘</button></div></div>`;
   if(AN2.who!=='me'){const o=ow.find(x=>x.id===AN2.who);h+=`<div class="an2who">${esc(o?o.name:'팀원')} 님이 공개한 일정만으로 분석합니다 · 인수인계용 (비공개 일정은 포함되지 않음)</div>`;}
-  h+=AN2.mode==='cal'?an2Cal(pats):an2Chart(pats);
+  h+=an2Guide();
   h+=an2TopHTML(pats);
-  h+=an2Forecast(pats);
   h+=an2AiBox(pats);
+  h+=AN2.mode==='cal'?an2Cal(pats):an2Chart(pats);
+  h+=an2Forecast(pats);
   $('an2').innerHTML=h;
   const y=$('an2y');if(y)y.scrollLeft=0;
   const mw=document.querySelector('#an2 .mgw');if(mw){const r=an2Range(),W=AN2.scale==='week'?24:14,n=diffDays(TODAY,r.from);mw.scrollLeft=Math.max(0,(n-4)*W);}}
@@ -10466,7 +10488,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v342';
+const APPVER=/*ver*/'v343';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
