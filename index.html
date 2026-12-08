@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v423">
+<meta name="app-ver" content="v424">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -7566,6 +7566,7 @@ function renderDay(){setTimeout(kwPaint,0);try{memoMaterialize();}catch(_){}setT
   {const nh=ordAll(sel).filter(i=>i.hid).length;
    if(nh)h+=`<li class="hidli"><button class="hidbar" data-hidtoggle="1">${showHid?'숨긴 일정 가리기':'숨긴 일정 '+nh+'건 보기'}</button></li>`;}
   $('list').innerHTML=h||'<li class="empty">아래에 한 줄로 적으면 이 날에 들어갑니다.</li>';
+  if(memoPend&&memoDay!==sel)memoSave();
   if(!memoPend)memoPaint();
   renderTL();
   const ta=$('list').querySelector('textarea[data-note]');if(ta){ta.style.height='auto';ta.style.height=ta.scrollHeight+'px';ta.focus();ta.selectionStart=ta.value.length;}
@@ -10159,29 +10160,56 @@ function memoView(day){
   if(day>TODAY){const k=memoSrc(day);if(k)return{text:store.memos[k],meta:{t:(store.memoMeta[k]||{}).t},from:k,virtual:true};}
   return{text:'',meta:{},from:null,virtual:false};}
 function memoPaint(){
-  const v=memoView(sel);
+  memoDay=sel;
+  const v=memoView(memoDay);
   $('memo').value=v.text;
   $('memoTitle').value=v.meta.t||memoDef(sel);try{$('memoDate').value=sel;}catch(_){}
   $('memoTitle').classList.toggle('def',!v.meta.t);
   $('memoCarry').checked=v.meta.c!==0;
   $('memoFrom').textContent=v.from?'↳ '+md(v.from)+' 메모에서 이어서 시작했습니다. 이 날의 내용은 따로 저장됩니다.':'';
   $('memoFrom').style.display=v.from?'block':'none';}
+function memoUpdateCopies(day,previous,now){
+  const changed=new Map([[day,previous]]);
+  const days=Object.keys(store.memos).filter(k=>k>TODAY&&k>day).sort();
+  for(const k of days){
+    const meta=store.memoMeta[k];
+    const source=meta&&meta.f;
+    const old=changed.get(source);
+    if(!old||meta.edited||store.memoMeta[source]?.c===0)continue;
+    const title=meta.t||'';
+    if(store.memos[k]!==old.text||title!==old.title)continue;
+    changed.set(k,{text:store.memos[k],title});
+    store.memos[k]=store.memos[source]??'';
+    const sourceTitle=store.memoMeta[source]?.t;
+    if(sourceTitle)meta.t=sourceTitle;else delete meta.t;
+    store.memoMt[k]=now;
+  }
+}
 function memoSave(){
-  const text=$('memo').value,t=$('memoTitle').value.trim(),def=memoDef(sel),carryOn=$('memoCarry').checked;
-  const m=Object.assign({},store.memoMeta[sel]||{});
-  if(t&&t!==def)m.t=t;else delete m.t;
+  clearTimeout(mt);
+  const day=memoDay,def=memoDef(day);
+  const text=$('memo').value,t=$('memoTitle').value.trim(),carryOn=$('memoCarry').checked;
+  const title=t&&t!==def?t:'';
+  const cur=memoView(day),previous={text:cur.text,title:cur.meta.t||''};
+  const contentChanged=text!==previous.text||title!==previous.title;
+  const m={...(store.memoMeta[day]||{})};
+  if(title)m.t=title;else delete m.t;
   if(carryOn)delete m.c;else m.c=0;
-  const cur=memoView(sel);
   if(cur.virtual&&!m.f)m.f=cur.from;
-  if(text.trim()||m.t||m.c===0){store.memos[sel]=text;}
-  else if(sel>=TODAY)store.memos[sel]='';
-  else delete store.memos[sel];
-  if(Object.keys(m).length)store.memoMeta[sel]=m;else delete store.memoMeta[sel];
-  store.memoMt[sel]=NOW();memoPend=false;
+  if(m.f&&contentChanged)m.edited=1;
+  if(text.trim()||m.t||m.c===0||day>=TODAY)store.memos[day]=text;
+  else delete store.memos[day];
+  if(Object.keys(m).length)store.memoMeta[day]=m;else delete store.memoMeta[day];
+  const now=NOW();
+  store.memoMt[day]=now;memoPend=false;
+  if(contentChanged)memoUpdateCopies(day,previous,now);
   save();renderMonth();$('memoTitle').classList.toggle('def',!m.t);
-  $('saved').classList.add('on');setTimeout(()=>$('saved').classList.remove('on'),1200);}
-let mt,memoPend=false;$('memo').oninput=()=>{memoPend=true;clearTimeout(mt);mt=setTimeout(memoSave,500);};
-$('memoTitle').oninput=()=>{memoPend=true;clearTimeout(mt);mt=setTimeout(memoSave,500);};
+  $('saved').classList.add('on');setTimeout(()=>$('saved').classList.remove('on'),1200);
+}
+let mt,memoPend=false,memoDay=TODAY;
+function memoQueueSave(){memoPend=true;clearTimeout(mt);mt=setTimeout(memoSave,500);}
+$('memo').oninput=memoQueueSave;
+$('memoTitle').oninput=memoQueueSave;
 $('memoTitle').onblur=()=>{if(!$('memoTitle').value.trim())$('memoTitle').value=memoDef(sel);};
 $('memoCarry').onchange=memoSave;
 
@@ -10223,7 +10251,9 @@ function mergeRemote(r){
   const memoMt=maxMap(store.memoMt,r.memoMt);
   const memos=pickMap(store.memos,r.memos||{},store.memoMt,r.memoMt);
   if(JSON.stringify(memos)!==JSON.stringify(store.memos))changed=true;
-  store.memoMeta=pickMap(store.memoMeta,r.memoMeta||{},store.memoMt,r.memoMt);
+  const memoMeta=pickMap(store.memoMeta,r.memoMeta||{},store.memoMt,r.memoMt);
+  if(JSON.stringify(memoMeta)!==JSON.stringify(store.memoMeta))changed=true;
+  store.memoMeta=memoMeta;
   store.memos=memos;store.memoMt=memoMt;
   const cById={};store.cases.forEach(c=>cById[c.id]=c);
   (r.cases||[]).forEach(rc=>{const lc=cById[rc.id];
@@ -11312,7 +11342,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v423';
+const APPVER=/*ver*/'v424';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
