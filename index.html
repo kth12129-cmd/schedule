@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v422">
+<meta name="app-ver" content="v423">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -4062,6 +4062,33 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
   html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] .list .title{font-size:14px}
   html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] .memo-pane textarea.memo{
     height:clamp(110px,19dvh,235px);min-height:100px
+  }
+}
+
+/* Keep the three day sections visible in the desktop overview. */
+@media (min-width:821px) and (min-height:570px){
+  html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] > .list-pane{
+    overflow:hidden;padding:8px;gap:8px;background:var(--page)
+  }
+  html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] .day-head{
+    position:static;border:1px solid var(--line);border-radius:10px
+  }
+  html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] .list{
+    max-height:26%;overflow-y:auto;padding:4px 8px;background:var(--surface);
+    border:1px solid var(--line);border-radius:10px
+  }
+  html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] :is(.memo-pane,.tl-pane){
+    min-height:0;margin:0;overflow:hidden;display:flex;flex-direction:column
+  }
+  html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] .memo-pane{
+    flex:0 0 clamp(172px,30%,248px)
+  }
+  html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] .memo-pane textarea.memo{
+    flex:1 1 auto;min-height:0;height:auto;margin-bottom:6px;resize:none
+  }
+  html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] .tl-pane{flex:1 1 0}
+  html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] .tlwrap{
+    max-height:none;min-height:0
   }
 }
 </style></head>
@@ -11285,7 +11312,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v422';
+const APPVER=/*ver*/'v423';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
