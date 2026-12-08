@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v421">
+<meta name="app-ver" content="v422">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -4044,6 +4044,26 @@ html[data-ui-version="unified"] .unified-sidebar{display:flex;position:fixed;z-i
 #an2 .an-desktop-predictions{margin-top:10px}
 #an2 .an-desktop-predictions>summary{cursor:pointer;width:fit-content}
 @media(max-width:650px){#an2 .an-desktop-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* PC 한눈에 보기: 헤더·달력·당일 패널을 같은 폭에 배치 */
+@media (min-width:821px){
+  html:not([data-pager])[data-layout="focus"]{--pc-focus-width:1680px}
+  html:not([data-pager])[data-layout="focus"] :is(.brandin,.navbar,#v-cal){max-width:var(--pc-focus-width)}
+  html:not([data-pager])[data-layout="focus"] #v-cal>.cal-pane{flex:3 1 0}
+  html:not([data-pager])[data-layout="focus"] #v-cal>#rc{flex:2 1 0;min-width:300px}
+  html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] .day-head{
+    position:sticky;top:0;z-index:2;align-items:center;gap:6px 12px;padding:10px 12px;background:var(--surface)
+  }
+  html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] .day-head h2{font-size:17px}
+  html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] .day-head button{min-height:30px}
+  html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] .list{
+    column-count:1;column-width:auto;padding-inline:8px
+  }
+  html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] .list .title{font-size:14px}
+  html:not([data-pager])[data-layout="focus"] #rc[data-rt="day"] .memo-pane textarea.memo{
+    height:clamp(110px,19dvh,235px);min-height:100px
+  }
+}
 </style></head>
 <body>
 
@@ -7667,7 +7687,7 @@ function briefHTML(d){
     <div class="bf-stats"><div><b>${q.length}</b><span>남은 일</span></div><div><b>${done.length}</b><span>완료</span></div><div><b class="${dls.length?'r':''}">${dls.length}</b><span>오늘 기한</span></div></div>
     <div class="bf-bar"><i style="width:${pct}%"></i></div></div>
   <div class="bf-sec">${head}</div>
-  ${q.length>1?`<div class="bf-sec"><h2>오늘 할 일 <small>기한 → 중요 → 시간순 → 종일</small></h2>${q.map((t,i)=>row(t,i+1)).join('')}</div>`:''}
+  ${q.length?`<div class="bf-sec"><h2>오늘 할 일 <small>기한 → 중요 → 시간순 → 종일</small></h2>${q.map((t,i)=>row(t,i+1)).join('')}</div>`:''}
   ${done.length?`<div class="bf-sec"><h2>완료 <small>${done.length}건</small></h2>${done.map(t=>row(t,0)).join('')}</div>`:''}
   ${tlsec}
   <div class="bf-foot">${e(d.foot||'')}</div></div>`;
@@ -11265,7 +11285,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v421';
+const APPVER=/*ver*/'v422';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
