@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v429">
+<meta name="app-ver" content="v430">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -7501,7 +7501,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='이어쓰기한 메모가 원본(예: 12일) 메모와 다른 내용으로 보이던 문제를 고쳤어요. 알림 받기를 누르면 처음 안내 창이 바로 닫혀요.';
+const RELNOTE='이어쓰기 메모가 원본을 고쳐도 옛 내용으로 남던 문제를 고쳤어요. 지난 날짜 메모도 원본과 같게 맞춰져요';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -10187,19 +10187,23 @@ function memoSrc(day){
     if(m.c===0)return null;
     return k;}
   return null;}
-/* 이어쓰기로 만들어진 오늘 메모(직접 고치지 않음)는 원본 메모의 최신 내용과 항상 같게 맞춤 */
+/* 이어쓰기로 만들어진 메모(직접 고치지 않음)는 날짜와 상관없이 원본 메모의 최신 내용과 항상 같게 맞춤 */
 function memoHeal(){
-  const m=store.memoMeta[TODAY];if(!m||!m.f||m.edited||store.memos[TODAY]===undefined)return;
-  let k=m.f,g=0;
-  while(g++<400){const mm=store.memoMeta[k]||{};if(mm.f&&!mm.edited&&store.memos[mm.f]!==undefined)k=mm.f;else break;}
-  if(store.memos[k]===undefined||(store.memoMeta[k]||{}).c===0)return;
-  const t=store.memos[k],title=(store.memoMeta[k]||{}).t||'';
-  if(store.memos[TODAY]===t&&(m.t||'')===title&&m.f===k)return;
-  store.memos[TODAY]=t;m.f=k;if(title)m.t=title;else delete m.t;
-  store.memoMt[TODAY]=NOW();save(false);
+  let any=false;
+  Object.keys(store.memos||{}).sort().forEach(day=>{
+    const m=store.memoMeta[day];if(!m||!m.f||m.edited||store.memos[day]===undefined)return;
+    try{if(memoPend&&day===memoDay)return;}catch(_){}
+    let k=m.f,g=0;
+    while(g++<400){const mm=store.memoMeta[k]||{};if(mm.f&&!mm.edited&&store.memos[mm.f]!==undefined)k=mm.f;else break;}
+    if(k===day||store.memos[k]===undefined||(store.memoMeta[k]||{}).c===0)return;
+    const t=store.memos[k],title=(store.memoMeta[k]||{}).t||'';
+    if(store.memos[day]===t&&(m.t||'')===title&&m.f===k)return;
+    store.memos[day]=t;m.f=k;if(title)m.t=title;else delete m.t;
+    store.memoMt[day]=NOW();any=true;});
+  if(any)save(false);
 }
 function memoMaterialize(){
-  if(store.memos[TODAY]!==undefined){memoHeal();return;}
+  memoHeal();if(store.memos[TODAY]!==undefined)return;
   const k=memoSrc(TODAY);if(!k)return;
   store.memos[TODAY]=store.memos[k];
   const m=store.memoMeta[k]||{};store.memoMeta[TODAY]={f:k};if(m.t)store.memoMeta[TODAY].t=m.t;
@@ -11392,7 +11396,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v429';
+const APPVER=/*ver*/'v430';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
