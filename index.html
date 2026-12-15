@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v432">
+<meta name="app-ver" content="v433">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -4111,6 +4111,13 @@ html:not([data-pager]) .memorow .dashslot:empty{display:none}
 html:not([data-pager]) .memorow .dashslot .dashbox{position:absolute;inset:0;margin:0;overflow:auto;list-style:none}
 html:not([data-pager]) body:not([data-zoom="memo"]) textarea.memo{font-size:calc(16px - 2pt)}
 </style>
+<style id="v433">
+.dn{grid-template-columns:156px 1fr}
+.dnc{position:relative;width:156px;height:156px}
+.dnc>div:first-child{width:76px;height:76px}
+.dnc .dnt{position:absolute;transform:translate(-50%,-50%);font-size:10.5px;font-weight:650;line-height:1;white-space:nowrap;color:#fff;text-shadow:0 0 2px rgba(0,0,0,.55);pointer-events:none}
+.dnc .dnt.dk{color:#1b2233;text-shadow:none}
+</style>
 </head>
 <body>
 
@@ -7501,7 +7508,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='팀 화면에서 팀원이 공개한 일정이 보이지 않던 문제를 고쳤어요 (예: 조재철 차장 12/14 일정)';
+const RELNOTE='업무 분석: 원형 차트 칸 위에 분류 이름 표시, 예측 일정에 월 1회 교육 즉시 적용·주말/공휴일은 직전 평일로·주기 없는 업무는 다음 1건만 표시';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -10646,10 +10653,28 @@ function an2Label(){const a=fromYmd(AN2.anchor);
   if(AN2.scale==='week'){const s=startOfWeek(AN2.anchor);return `${md(s)} ~ ${md(addDays(s,6))}`;}
   if(AN2.scale==='month')return `${a.getFullYear()}년 ${a.getMonth()+1}월`;
   return `${a.getFullYear()}년`;}
+/* 예측 결과 정리(화면에 그릴 때마다 적용): ①토·일·공휴일은 직전 평일로 ②'월 N회' 교육을 지난 기록·이미 등록한 일정까지 세어 즉시 적용
+   ③월·주·격주 같은 주기가 확인되지 않은 묶음은 다음 1건만 ④이미 같은 날 같은 일정이 있으면 제외 */
+function an2AiNorm(){
+  const A=AN2.ai;if(!A||!Array.isArray(A.items))return;
+  A.items.forEach(it=>{if(it._n)return;it._n=1;let d=it.date,g=0;
+    while(g++<10&&(fromYmd(d).getDay()===0||fromYmd(d).getDay()===6||HOLIDAYS[d]))d=addDays(d,-1);
+    if(d>=TODAY)it.date=d;});
+  A.items.forEach(it=>{it._x=0;});
+  try{const K=an2FreqApply(A.items.map((it,i)=>({...it,_i:i})),A.gs),ok=new Set(K.map(x=>x._i));
+    A.items.forEach((it,i)=>{if(!ok.has(i))it._x=1;});}catch(_){}
+  const seen={};
+  A.items.map((it,i)=>i).filter(i=>!A.items[i]._x).sort((a,b)=>A.items[a].date.localeCompare(A.items[b].date)).forEach(i=>{
+    const it=A.items[i],G=A.gs&&A.gs[it.g];
+    if(!G||['month','week','2week'].includes(G.kind))return;
+    if(seen[it.g])it._x=1;else seen[it.g]=1;});
+  A.items.forEach(it=>{if(it._x)return;
+    if(store.items.some(x=>!x.wk&&x.date===it.date&&an2Sim(an2Norm(x.title),an2Norm(it.title))>=.6))it._x=1;});}
 function an2Ghosts(to){
   const A=AN2.ai;if(AN2.who!=='me'||!A||!Array.isArray(A.items))return [];
+  try{an2AiNorm();}catch(_){}
   const keys=an2Rules().map(r=>an2RuleKeys(r.t)).filter(Boolean),res=[];
-  A.items.forEach((it,i)=>{if(A.added&&A.added[i])return;if(to&&it.date>to)return;if(it.date<TODAY)return;
+  A.items.forEach((it,i)=>{if(it._x)return;if(A.added&&A.added[i])return;if(to&&it.date>to)return;if(it.date<TODAY)return;
     if(keys.some(k=>an2RuleHit(it.title,k)))return;
     const g=A.gs&&A.gs[it.g],site=an2Site(g);
     if(AN2.cat&&!(g&&g.its&&g.its.some(x=>catsOf(x).some(c=>c.id===AN2.cat))))return;
@@ -10793,7 +10818,12 @@ function an2DayChart(pats){
   segs.forEach((x,i)=>{const key=Object.keys(g).find(k=>g[k]===x);x.col=AN2.cat?AN2PAL[i%6]:an2Color(key);});
   const tot=its.length;let acc=0;
   const grad=segs.map(x=>{const a0=acc/Math.max(1,tot)*100;acc+=x.n;return `${x.col} ${a0}% ${acc/Math.max(1,tot)*100}%`;}).join(',');
-  const donut=tot?`<div class="dn"><div class="dnc" style="background:conic-gradient(${grad})"><div><b>${tot}</b><span>건</span></div></div>
+  let dnLab='',a2=0;
+  if(tot)segs.forEach(x=>{const f=x.n/tot,mid=(a2+f/2)*2*Math.PI;a2+=f;if(f<.07)return;
+    let t=String(x.name||'').replace(/\s*(현장|공사|사업|업무)$/,'').trim()||String(x.name||'');t=t.slice(0,5);
+    const m=/^#([0-9a-f]{6})$/i.exec(x.col||''),lum=m?(parseInt(m[1].slice(0,2),16)*.299+parseInt(m[1].slice(2,4),16)*.587+parseInt(m[1].slice(4,6),16)*.114):0;
+    dnLab+=`<span class="dnt${lum>170?' dk':''}" style="left:${(78+Math.sin(mid)*58).toFixed(1)}px;top:${(78-Math.cos(mid)*58).toFixed(1)}px">${esc(t)}</span>`;});
+  const donut=tot?`<div class="dn"><div class="dnc" style="background:conic-gradient(${grad})"><div><b>${tot}</b><span>건</span></div>${dnLab}</div>
     <div class="dnl">${segs.map(x=>`<div><i style="background:${x.col}"></i><span>${esc(x.name)}</span><b>${x.n}건</b><em>${Math.round(x.n/tot*100)}%</em></div>`).join('')}</div></div>`:'<div class="an2e">이 기간에 기록된 일정이 없습니다.</div>';
   /* 안내 문구 */
   const kwOf=k=>{const m={};
@@ -11396,7 +11426,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v432';
+const APPVER=/*ver*/'v433';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
