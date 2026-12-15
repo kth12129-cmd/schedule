@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v431">
+<meta name="app-ver" content="v432">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -7501,7 +7501,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='다음날 이어쓰기 메모가 오래된 11월 메모에서 이어지던 문제를 고쳤어요. 이제 직전 메모의 최신 내용으로 이어져요';
+const RELNOTE='팀 화면에서 팀원이 공개한 일정이 보이지 않던 문제를 고쳤어요 (예: 조재철 차장 12/14 일정)';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8174,7 +8174,7 @@ async function loadTeam(){
       SB.from('shared_items').select('owner_id,item_id,data').in('owner_id',tmMembers.map(x=>x.user_id)),
       SB.from('handovers').select('*').eq('team_id',tid).order('created_at',{ascending:false}).limit(30)]);
     team=t.data;
-    teamItems=(si.data||[]).filter(r=>r.owner_id!==tmMe()&&shVis((r.data||{}).to,'team')).map(r=>({owner:r.owner_id,item_id:r.item_id,...r.data}));
+    teamItems=(si.data||[]).filter(r=>r.owner_id!==tmMe()&&shVis((r.data||{}).to,'team')).map(r=>({...r.data,owner:r.owner_id,item_id:r.item_id,owner_name:(r.data&&r.data.owner)||''}));
     handLog=h.data||[];
     try{ncAfterTeam();}catch(_){}
     if(!tmChan){const kick=()=>{clearTimeout(tmT);tmT=setTimeout(loadTeam,700);};
@@ -10399,7 +10399,7 @@ async function loadShares(){
       SB.from('shared_items').select('owner_id,item_id,data').neq('owner_id',uid)]);
     myShares=a.data||[];inShares=b.data||[];
     const nmOf={};inShares.forEach(r=>nmOf[r.owner_id]=r.owner_name);
-    otherItems=(c.data||[]).map(r=>({id:r.owner_id+':'+r.item_id,owner:r.owner_id,owner_name:(r.data&&r.data.owner)||nmOf[r.owner_id]||'',...r.data}));
+    otherItems=(c.data||[]).map(r=>({...r.data,id:r.owner_id+':'+r.item_id,owner:r.owner_id,owner_name:(r.data&&r.data.owner)||nmOf[r.owner_id]||''}));
     redrawAll();try{paintView();}catch(_){}
     if($('shSheet').classList.contains('open'))renderShare();
   }catch(e){}
@@ -11196,7 +11196,7 @@ async function tsLoadGItems(){
   const ids=hqOn?[...new Set([].concat(...Object.values(TS2.gmem||{}).map(a=>a.map(x=>x.user_id)),(tmMembers||[]).map(x=>x.user_id)).filter(Boolean))].filter(u=>u!==tsMeId())
     :(TS2.gmem[TS2.gid]||[]).map(x=>x.user_id).filter(u=>u!==tsMeId());if(!ids.length)return;
   try{const r=await SB.from('shared_items').select('owner_id,item_id,data').in('owner_id',ids);
-    TS2.gitems=(r.data||[]).map(x=>({owner:x.owner_id,item_id:x.item_id,...x.data})).filter(o=>hqOn?true:shVis(o.to,TS2.gid));}catch(e){}}
+    TS2.gitems=(r.data||[]).map(x=>({...x.data,owner:x.owner_id,item_id:x.item_id,owner_name:(x.data&&x.data.owner)||''})).filter(o=>hqOn?true:shVis(o.to,TS2.gid));}catch(e){}}
 async function tsOpen(form){
   if(backend!=='sb'||!session){toastMsg('로그인하면 볼 수 있습니다');return;}
   if(!team){try{await loadTeam();}catch(e){}}
@@ -11396,7 +11396,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v431';
+const APPVER=/*ver*/'v432';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
