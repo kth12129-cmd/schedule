@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v439">
+<meta name="app-ver" content="v440">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -4171,7 +4171,7 @@ html:not([data-pager]) #an2 .anPr2 b{font-weight:600;overflow-wrap:anywhere;line
 html:not([data-pager]) #an2 .anPr2 .vbtn{white-space:nowrap}
 
 #invLand{position:fixed;inset:0;z-index:99999;background:rgba(20,33,61,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
-#invLand .il-card{background:var(--surface,#fff);color:var(--ink,#222);border-radius:14px;width:100%;max-width:420px;padding:26px 24px 20px;text-align:center;box-sizing:border-box}
+#invLand .il-card{margin:auto;background:var(--surface,#fff);color:var(--ink,#222);border-radius:14px;width:100%;max-width:420px;padding:26px 24px 20px;text-align:center;box-sizing:border-box}
 #invLand .il-ic{font-size:34px;line-height:1}
 #invLand .il-t{font-size:23px;font-weight:700;line-height:1.4;margin:12px 0 6px;color:var(--navy,#14213d)}
 #invLand .il-s{font-size:14px;line-height:1.7;color:var(--ink-2,#555)}
@@ -4182,6 +4182,9 @@ html:not([data-pager]) #an2 .anPr2 .vbtn{white-space:nowrap}
 #invLand .il-n{font-size:12px;color:var(--ink-3,#777);margin-top:9px}
 #invLand .il-c{margin-top:12px;background:var(--field,#f3f4f8);border-radius:8px;padding:9px;font-size:12px;color:var(--ink-2,#555)}
 #invLand .il-c b{font-size:16px;letter-spacing:2px;color:var(--navy,#14213d);margin-left:4px}
+#invLand .il-i{margin-top:12px;text-align:left;font-size:12px;line-height:1.65;color:var(--ink-2,#555);border-top:1px solid var(--line,#e6e8ef);padding-top:10px}
+#invLand .il-i b{display:block;font-size:13px;color:var(--navy,#14213d);margin-bottom:3px}
+#invLand .il-i em{font-style:normal;font-weight:700;color:var(--ink,#222);margin-right:6px}
 </style>
 </head>
 <body>
@@ -7583,7 +7586,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='초대 메일을 카드 모양으로 보낼 수 있어요. 그룹 초대에서 메일을 고르면 카드로 보내기가 생겨, 카드를 복사해 메일 본문에 붙여 넣으면 돼요. 초대 링크를 처음 열면 가입 전에 초대 카드 화면이 먼저 나와요';
+const RELNOTE='초대 카드(메일·링크 첫 화면) 아래에 휴대폰과 PC 설치 방법을 간단히 넣었어요';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8391,7 +8394,9 @@ const invCardHtml=(who,link,gname,code)=>{const E=x=>String(x==null?'':x).replac
 ${row('✔ 팀원 휴가·외근이 한눈에')}${row('✔ 잊기 전에 알려주는 일정 알림')}${row('✔ PC와 휴대폰이 자동으로 같아져요')}</table></td></tr>
 <tr><td style="padding:14px 24px 4px;text-align:center;"><a href="${E(link)}" style="${F}display:inline-block;background:#14213d;color:#ffffff;text-decoration:none;font-size:15px;font-weight:bold;padding:13px 28px;border-radius:8px;">초대 수락하고 시작하기</a>
 <div style="${F}font-size:12px;color:#6b7080;margin-top:8px;">1분이면 끝나요${code?' · 코드는 자동으로 입력돼요':''}</div></td></tr>
-<tr><td style="padding:8px 24px 20px;"><div style="${F}background:#f3f4f8;border-radius:8px;padding:10px;text-align:center;font-size:12px;color:#555b6e;line-height:1.7;">${code?'버튼이 안 열리면 코드 직접 입력 <b style="font-size:15px;letter-spacing:2px;color:#14213d;">'+E(code)+'</b><br>':''}아이폰은 사파리, 안드로이드는 크롬으로 열어 주세요<br>가입 후 공유 버튼 → "홈 화면에 추가"하면 앱처럼 열려요</div></td></tr></table>`;};
+<tr><td style="padding:8px 24px 6px;"><div style="${F}background:#f3f4f8;border-radius:8px;padding:8px 10px;text-align:center;font-size:12px;color:#555b6e;line-height:1.7;">${code?'버튼이 안 열리면 코드 직접 입력 <b style="font-size:15px;letter-spacing:2px;color:#14213d;">'+E(code)+'</b>':'버튼을 눌러 시작하세요'}</div></td></tr>
+<tr><td style="padding:6px 24px 20px;"><div style="${F}font-size:13px;font-weight:bold;color:#14213d;margin-bottom:4px;">설치 방법 (앱처럼 쓰기)</div>
+<div style="${F}font-size:12px;color:#444a5c;line-height:1.75;"><b>휴대폰</b> · 아이폰은 사파리, 안드로이드는 크롬으로 링크를 연 뒤<br>&nbsp;&nbsp;아이폰: 공유 버튼 → "홈 화면에 추가"<br>&nbsp;&nbsp;안드로이드: 메뉴(⋮) → "앱 설치" 또는 "홈 화면에 추가"<br><b>PC</b> · 크롬·엣지로 링크를 연 뒤 주소창 오른쪽 설치 아이콘(⊕) → "설치"<br>&nbsp;&nbsp;(안 보이면 메뉴(⋮) → "앱 설치" 또는 "바로가기 만들기")</div></td></tr></table>`;};
 
 const orgG=()=>typeof orgSel==='string'&&orgSel.startsWith('g:')?orgSel.slice(2):null;
 function orgGPeople(gid){
@@ -11304,7 +11309,8 @@ function invLanding(){
   const d=document.createElement('div');d.id='invLand';
   d.innerHTML=`<div class="il-card"><div class="il-ic">📅</div><div class="il-t">팀 일정에<br>함께해요</div><div class="il-s">팀원 휴가·외근·회의를 한 화면에서 보고,<br>내 일정은 나만 볼 수 있게 지켜져요.</div>
   <ul><li>팀원 휴가·외근이 한눈에</li><li>잊기 전에 알려주는 일정 알림</li><li>PC와 휴대폰이 자동으로 같아져요</li></ul>
-  <button type="button" id="ilGo">초대 수락하고 시작하기</button><div class="il-n">1분이면 끝나요 · 초대 코드는 자동으로 입력돼요</div><div class="il-c">초대 코드 <b></b></div></div>`;
+  <button type="button" id="ilGo">초대 수락하고 시작하기</button><div class="il-n">1분이면 끝나요 · 초대 코드는 자동으로 입력돼요</div><div class="il-c">초대 코드 <b></b></div>
+  <div class="il-i"><b>설치 방법 (앱처럼 쓰기)</b><div><em>휴대폰</em> 아이폰은 사파리 공유 버튼 → "홈 화면에 추가", 안드로이드는 크롬 메뉴(⋮) → "앱 설치"</div><div><em>PC</em> 크롬·엣지 주소창 오른쪽 설치 아이콘(⊕) → "설치"</div></div></div>`;
   d.querySelector('.il-c b').textContent=c;
   document.body.appendChild(d);d.querySelector('#ilGo').onclick=()=>d.remove();}
 setTimeout(()=>{try{if(typeof session==='undefined'||!session)invLanding();}catch(_){}},1500);
@@ -11580,7 +11586,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v439';
+const APPVER=/*ver*/'v440';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
