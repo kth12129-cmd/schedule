@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v436">
+<meta name="app-ver" content="v437">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -4136,6 +4136,44 @@ html:not([data-pager]) body:not([data-zoom="memo"]) textarea.memo{font-size:calc
 .dnc>div:first-child{width:76px;height:76px}
 .dnc .dnt{position:absolute;transform:translate(-50%,-50%);font-size:10.5px;font-weight:650;line-height:1;white-space:nowrap;color:#fff;text-shadow:0 0 2px rgba(0,0,0,.55);pointer-events:none}
 .dnc .dnt.dk{color:#1b2233;text-shadow:none}
+
+/* ── 업무 분석 · PC 전용 (휴대폰 html[data-pager] 은 건드리지 않음) ── */
+html:not([data-pager]) #anSheet .sheet-body{max-width:none;padding:0 clamp(16px,2vw,32px) 24px}
+html:not([data-pager]) #an2 .an2ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}
+html:not([data-pager]) #an2 .an2ctl select{flex:0 1 200px;min-width:140px;width:auto}
+html:not([data-pager]) #an2 .an2ctl .seg2{flex:0 1 210px;min-width:170px}
+html:not([data-pager]) #an2 .an2ctl .seg2.full{flex:0 1 260px;min-width:200px}
+html:not([data-pager]) #an2 .an2ctl .pernav{flex:1 1 300px;min-width:260px;max-width:440px}
+html:not([data-pager]) #an2 .an2who{margin-top:8px}
+html:not([data-pager]) #an2.an2yrpc{max-width:1100px;margin:0 auto}
+html:not([data-pager]) #an2 .an2pc{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;margin-top:12px}
+html:not([data-pager]) #an2 .an2main{min-width:0}
+html:not([data-pager]) #an2 .an2main>.card:first-child,html:not([data-pager]) #an2 .an2main>.annual-chart>.card:first-child{margin-top:0}
+html:not([data-pager]) #an2 .an2main .an2c{padding:14px clamp(10px,1.4vw,22px)}
+html:not([data-pager]) #an2 .an2side{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:6px 14px 12px}
+html:not([data-pager]) #an2 .an2side .an2s:first-child{margin-top:8px}
+@media(min-width:1180px){
+  html:not([data-pager]) #an2 .an2pc{grid-template-columns:minmax(0,1fr) clamp(320px,25vw,420px)}
+  html:not([data-pager]) #an2 .an2side{position:sticky;top:8px;max-height:calc(100vh - 150px);overflow-y:auto}
+}
+/* 달력 칸: 넓어진 만큼 글씨도 읽기 좋게 */
+html:not([data-pager]) #an2 .wkhd span{font-size:12px;padding:3px 0}
+html:not([data-pager]) #an2 .dayrow{gap:3px}
+html:not([data-pager]) #an2 .daycell{min-height:30px;gap:3px;min-width:0}
+html:not([data-pager]) #an2 .pt{font-size:12px;line-height:1.4;padding:2px 6px;min-width:0}
+html:not([data-pager]) #an2 .band{font-size:11px;padding:0 8px}
+html:not([data-pager]) #an2 .wkblock{margin-bottom:14px}
+/* 예측 일정: 날짜별 묶음 */
+html:not([data-pager]) #an2 .anDgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px 18px}
+@media(min-width:1180px){html:not([data-pager]) #an2 .anDgs{grid-template-columns:minmax(0,1fr)}}
+html:not([data-pager]) #an2 .anDg{min-width:0;margin-top:8px}
+html:not([data-pager]) #an2 .anDh{display:flex;align-items:baseline;gap:8px;padding:6px 2px 4px;border-bottom:1px solid var(--line);color:#c51629;font-size:13px}
+html:not([data-pager]) #an2 .anDh em{font-style:normal;font-size:11.5px;color:var(--ink-3)}
+html:not([data-pager]) #an2 .anPr2{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--line);color:#c51629;font-size:13px}
+html:not([data-pager]) #an2 .anPr2 .k{font-size:11px;font-weight:700;color:#c51629;border:1px dashed #d21f30;border-radius:4px;text-align:center;padding:1px 0}
+html:not([data-pager]) #an2 .anPr2 .k.c{color:var(--ink-2);border-color:var(--ink-3);border-style:solid}
+html:not([data-pager]) #an2 .anPr2 b{font-weight:600;overflow-wrap:anywhere;line-height:1.4}
+html:not([data-pager]) #an2 .anPr2 .vbtn{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -7527,7 +7565,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='달력 사진 읽기를 고도화했어요: 화살표·이번주/다음주로 표시한 기간 일정을 기간(월~금)으로 읽고, 정밀 AI가 더 큰 사진으로 읽어요. 글씨가 불확실한 곳은 주황색으로 표시하고 다른 읽기 후보를 눌러 고칠 수 있어요';
+const RELNOTE='PC 업무 분석 창을 화면 폭에 맞게 넓혔어요. 달력 칸이 옆으로 늘어나 일정이 더 길게 보이고, 예측·미룬 일정은 오른쪽에 날짜별로 묶어 보여요. 창을 줄이거나 반으로 나누면 칸이 자연스럽게 줄고 예측 목록은 아래로 내려가요. 휴대폰 화면은 그대로예요';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -10547,6 +10585,7 @@ $('shBtn').onclick=async()=>{closeFind();renderShare();$('shSheet').classList.ad
 
 /* ── 업무 분석 : 지난 일정으로 앞으로의 업무를 예상 ── */
 const AN2={scale:'week',mode:'cal',cat:'',anchor:TODAY,who:'me'};
+let an2LastPC=null;
 const an2Desktop={week:TODAY,month:TODAY,year:fromYmd(TODAY).getFullYear(),predictions:false};
 const AN2SYN=[[/기성금?/g,'기성'],[/전표/g,'전표'],[/자금\s*집행(\s*요청)?|집행\s*요청/g,'자금집행'],[/자금\s*계획(\s*변경)?/g,'자금계획'],[/투입\s*공사비|투입비/g,'투입비'],[/품의서?|기안서?/g,'품의'],[/정산서?/g,'정산'],[/보고서?/g,'보고'],[/회의|미팅|협의/g,'회의'],[/집계표?/g,'집계'],[/증빙서?/g,'증빙']];
 function an2Strip(t){
@@ -10905,7 +10944,7 @@ function an2TopHTML(pats){
   const A=AN2.ai;
   return `<button type="button" id="an2Go" aria-label="AI 분석${A.items?' 다시 실행':''}"${A.busy?' disabled aria-busy="true"':''}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/></svg><span>${A.busy?'분석 중…':A.items?'다시 분석':'AI 분석'}</span></button>`;
 }
-function an2AiBox(pats,r=an2Range()){
+function an2AiBox(pats,r=an2Range(),byDate=false){
   const A=AN2.ai,gh=an2Ghosts(null),idx=[];
   if(A.items)A.items.forEach((it,i)=>{if(it.date>=r.from&&it.date<=r.to&&gh.some(x=>x.date===it.date&&x.title===an2AiTitle(it,A.gs&&A.gs[it.g])))idx.push(i);});
   const row=i=>{const it=A.items[i],g=A.gs[it.g];return `<div class="anPredRow"><span>${md(it.date)}</span><b>${esc(an2AiTitle(it,g))}</b><button class="vbtn alt sm" data-aiadd="${i}">추가</button></div>`;};
@@ -10913,6 +10952,14 @@ function an2AiBox(pats,r=an2Range()){
   const cyc=srt(idx.filter(i=>A.items[i].kind!=='carry')),car=srt(idx.filter(i=>A.items[i].kind==='carry'));
   const outside=!!(A.items&&A.to&&r.from>A.to);
   const empty=txt=>'<div class="an2e">'+txt+'</div>';
+  if(byDate){
+    const WD=['일','월','화','수','목','금','토'],all=idx.slice(),grp={};
+    all.forEach(i=>{(grp[A.items[i].date]=grp[A.items[i].date]||[]).push(i);});
+    const rows2=i=>{const it=A.items[i],g=A.gs[it.g],car=it.kind==='carry';return `<div class="anPr2"><span class="k${car?' c':''}">${car?'미룬 일':'예측'}</span><b>${esc(an2AiTitle(it,g))}</b><button class="vbtn alt sm" data-aiadd="${i}">추가</button></div>`;};
+    const gh2=Object.keys(grp).sort().map(d=>`<div class="anDg"><div class="anDh"><b>${md(d)} (${WD[fromYmd(d).getDay()]})</b><em>${grp[d].length}건</em></div>${grp[d].sort((x,y)=>(A.items[x].kind==='carry')-(A.items[y].kind==='carry')).map(rows2).join('')}</div>`).join('');
+    const rs2=an2Rules().map(r=>`<div class="an2r"><span class="t">${esc(r.t)}</span><button type="button" data-trdel="${r.id}" aria-label="삭제">✕</button></div>`).join('');
+    return `<div class="an2s anPredTitle">예측 · 미룬 일정 <em>${all.length}건 (예측 ${cyc.length} · 미룬 일 ${car.length})</em></div>${gh2?`<div class="anDgs">${gh2}</div>`:empty(A.busy?'분석 중…':outside?'예측 범위(오늘부터 약 2개월) 밖입니다. 먼 날짜는 기록이 더 쌓이면 분석합니다.':A.items?'선택 기간에 예측 일정 없음':'AI 분석 전')}<details class="anRule"><summary>예측 제외 및 변경</summary><div class="an2ti"><input id="an2Tr" maxlength="120" placeholder="종료된 업무 입력"><button class="vbtn alt" id="an2TrAdd">저장</button></div>${rs2}</details>`;
+  }
   const rs=an2Rules().map(r=>`<div class="an2r"><span class="t">${esc(r.t)}</span><button type="button" data-trdel="${r.id}" aria-label="삭제">✕</button></div>`).join('');
   return `<div class="an2s anPredTitle">예측되는 일정 <em>${cyc.length}건</em></div>${cyc.map(row).join('')||empty(A.busy?'분석 중…':outside?'예측 범위(오늘부터 약 2개월) 밖입니다. 먼 날짜는 기록이 더 쌓이면 분석합니다.':A.items?'선택 기간에 예측 일정 없음':'AI 분석 전')}${car.length?`<div class="an2s anPredTitle">미룬 일 · 다시 잡을 일정 <em>${car.length}건</em></div>${car.map(row).join('')}`:''}<details class="anRule"><summary>예측 제외 및 변경</summary><div class="an2ti"><input id="an2Tr" maxlength="120" placeholder="종료된 업무 입력"><button class="vbtn alt" id="an2TrAdd">저장</button></div>${rs}</details>`;
 }
@@ -11051,8 +11098,12 @@ function an2Render(){
   if(AN2.who!=='me'){const o=ow.find(x=>x.id===AN2.who);h+=`<div class="an2who">${esc(o?o.name:'팀원')} 님이 공개한 일정만으로 분석합니다 · 인수인계용 (비공개 일정은 포함되지 않음)</div>`;}
   $('an2HeadAction').innerHTML=an2TopHTML(pats);
   if(AN2.ai.err&&(AN2.scale!=='year'||AN2.ayDetail))h+=`<div class="an2st" role="alert">${esc(AN2.ai.err)}</div>`;
-  h+=AN2.mode==='cal'?an2Cal(pats):AN2.scale==='year'?'<div class="annual-chart">'+an2Chart(pats)+'</div>':an2Chart(pats);
-  if(AN2.scale!=='year')h+=an2AiBox(pats);
+  const mainH=AN2.mode==='cal'?an2Cal(pats):AN2.scale==='year'?'<div class="annual-chart">'+an2Chart(pats)+'</div>':an2Chart(pats);
+  const pcw=isPC()&&AN2.scale!=='year';
+  an2LastPC=isPC();
+  if(pcw)h+='<div class="an2pc"><div class="an2main">'+mainH+'</div><aside class="an2side">'+an2AiBox(pats,an2Range(),true)+'</aside></div>';
+  else{h+=mainH;if(AN2.scale!=='year')h+=an2AiBox(pats);}
+  $('an2').classList.toggle('an2yrpc',isPC()&&AN2.scale==='year');
   $('an2').innerHTML=h;
   const y=$('an2y');if(y)y.scrollLeft=0;
   const mw=document.querySelector('#an2 .mgw');if(mw){const r=an2Range(),W=AN2.scale==='week'?24:14,n=diffDays(TODAY,r.from);mw.scrollLeft=Math.max(0,(n-4)*W);}}
@@ -11080,7 +11131,9 @@ runQuery=function(){an2Render();};
 let an2ResizeFrame;
 window.addEventListener('resize',()=>{
   const sheet=$('anSheet');
-  if(!sheet.classList.contains('open')||(!isPC()&&!sheet.classList.contains('an-desktop')))return;
+  if(!sheet.classList.contains('open'))return;
+  if(!isPC()&&an2LastPC===true){cancelAnimationFrame(an2ResizeFrame);an2ResizeFrame=requestAnimationFrame(an2Render);return;}
+  if(!isPC()&&!sheet.classList.contains('an-desktop'))return;
   cancelAnimationFrame(an2ResizeFrame);
   an2ResizeFrame=requestAnimationFrame(an2Render);
 });
@@ -11463,7 +11516,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v436';
+const APPVER=/*ver*/'v437';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
