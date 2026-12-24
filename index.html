@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v441">
+<meta name="app-ver" content="v442">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -4185,6 +4185,26 @@ html:not([data-pager]) #an2 .anPr2 .vbtn{white-space:nowrap}
 #invLand .il-i{margin-top:12px;text-align:left;font-size:12px;line-height:1.65;color:var(--ink-2,#555);border-top:1px solid var(--line,#e6e8ef);padding-top:10px}
 #invLand .il-i b{display:block;font-size:13px;color:var(--navy,#14213d);margin-bottom:3px}
 #invLand .il-i em{font-style:normal;font-weight:700;color:var(--ink,#222);margin-right:6px}
+
+.ncp{padding:12px 14px 14px}
+.ncp .ncp-in{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 12px;height:44px}
+.ncp #ncpMsg{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-size:15px;outline:0;height:100%}
+.ncp #ncpCnt{flex:none;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ncp .ncp-ch{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.ncp .ncp-ch button{height:30px;padding:0 11px;border-radius:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:12.5px}
+.ncp .ncp-h{display:flex;align-items:center;justify-content:space-between;margin:14px 0 2px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.ncp .lnk{background:none;border:0;padding:4px 0;color:var(--navy);font-size:12.5px;font-weight:600}
+.ncp .ncp-r{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:44px;border-top:1px solid var(--hair);font-size:14.5px}
+.ncp .ncp-r:first-of-type{border-top:0}
+.ncp .ncp-r input{width:18px;height:18px;margin:0}
+.ncp .ncp-r .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ncp .ncp-r em{font-style:normal;font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.ncp .ncp-r em.ok{color:#1b7a46;font-weight:600}
+.ncp .ncp-r.off .n{color:var(--ink-3)}
+.ncp .ncp-w{margin:6px 0 2px;font-size:12.5px;color:var(--ink-3);line-height:1.5}
+.ncp .ncp-go{width:100%;min-height:46px;margin-top:12px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-size:15px;font-weight:700}
+.ncp .ncp-res{margin-top:10px;font-size:13px;line-height:1.6;color:var(--ink-2);text-align:center}
+.ncp .ncp-res b{display:block}.ncp .ncp-res .good{color:#1b7a46}.ncp .ncp-res .bad{color:#c0392b}.ncp .ncp-res .sub{font-size:12px;color:var(--ink-3)}
 </style>
 </head>
 <body>
@@ -4445,7 +4465,7 @@ html:not([data-pager]) #an2 .anPr2 .vbtn{white-space:nowrap}
 </div>
 <div class="sheet" id="ncSheet">
   <div class="sheet-bar"><h2>팀원 알림</h2><button data-close="ncSheet">닫기</button></div>
-  <div class="sheet-body"><p class="nc-p">내 일정 알림을 팀원에게 보내려면 그 팀원이 허용해야 해요. 요청이 오면 앱을 열 때 허용창이 자동으로 떠요.</p><div id="ncBox"></div></div>
+  <div class="sheet-body"><p class="nc-p">알림은 팀원이 허용한 사람에게만 가요. 내 일정 알림을 보내려면 그 팀원이 허용해야 해요. 요청이 오면 앱을 열 때 허용창이 자동으로 떠요.</p><div id="ncBox"></div></div>
 </div>
 <div id="ntAsk" class="nt-back"><div class="nt-box" role="alertdialog" aria-modal="true"><div class="nt-t" id="ntT"></div><div class="nt-b" id="ntB"></div><div class="nt-btns"><button id="ntNo"></button><button id="ntYes"></button></div></div></div>
 <!-- 설정 팝오버 -->
@@ -4461,7 +4481,7 @@ html:not([data-pager]) #an2 .anPr2 .vbtn{white-space:nowrap}
   </div></div>
   <div class="sg"><div class="sg-h">알림</div><div class="sg-b">
   <div class="setrow"><label>아침 알림 시각</label><button id="briefOpen">설정</button></div>
-  <div class="setrow"><label>팀원 알림 관리</label><button id="ncOpen">관리</button></div>
+  <div class="setrow"><label>팀원 알림 보내기·관리</label><button id="ncOpen">열기</button></div>
   <div class="setrow"><label>중요 일정 알림</label><select id="impRem"><option value="0">끔</option><option value="10">10분 전</option><option value="30">30분 전</option><option value="60">1시간 전</option><option value="120">2시간 전</option></select></div>
   <div class="setrow"><label>팀원 중요 알림</label><input type="checkbox" id="impTeam" style="width:22px;height:22px;accent-color:var(--navy)"></div>
   <div class="setrow"><label>하루 전 알림</label><select id="alertH"></select></div>
@@ -7586,7 +7606,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='예측이 비어 보이던 문제를 고쳤어요. 매주·매월이 아니어도 3~14일 간격으로 5번 이상 반복된 일정(예 자금 집행)은 다음 4번까지 예측하고, PC 예측 목록은 보고 있는 주와 관계없이 오늘부터 2개월 전체를 날짜별로 보여 줘요';
+const RELNOTE='팀원에게 지금 바로 알림을 보낼 수 있어요. 설정 → 팀원 알림 보내기·관리에서 내용을 적고 받는 사람을 골라 보내요. 허용한 팀원에게만 가고, 하루 10번까지 보낼 수 있어요';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -9904,6 +9924,35 @@ try{if(pgActive()&&rtab!=='day')setRT('day');}catch(_){}
 addEventListener('resize',()=>{const was=HTMLEL.hasAttribute('data-pager');pgPaint();if(!was&&pgActive())pgGo('today');});
 
 /* ── 팀원 알림 동의: 내가 보내는 알림(일정 직전 알림)을 팀원이 받으려면 그 팀원이 승인해야 함 (notify_consent: requester=보내는 사람, target=받는 사람) ── */
+const NCP={sel:new Set(),msg:'',init:0,res:'',busy:false};
+async function ncpSend(){
+  if(NCP.busy)return;
+  const inp=$('ncpMsg'),msg=(inp?inp.value:NCP.msg).trim();NCP.msg=inp?inp.value:NCP.msg;
+  const res=t=>{NCP.res=t;const r=$('ncpRes');if(r)r.innerHTML=t;};
+  if(!msg){res('<b class="bad">보낼 내용을 적어 주세요</b>');return;}
+  if(!NCP.sel.size){res('<b class="bad">받는 사람을 선택해 주세요</b>');return;}
+  if(!SB||!session){res('<b class="bad">로그인 후 사용할 수 있어요</b>');return;}
+  NCP.busy=true;const btn=$('ncpGo');if(btn)btn.textContent='보내는 중…';
+  let d=null,err=null;
+  try{const r=await Promise.race([SB.functions.invoke('team-ping',{body:{to:[...NCP.sel],msg}}),new Promise(x=>setTimeout(()=>x({error:'timeout'}),25000))]);d=r&&r.data;err=r&&r.error;
+    if(!d&&err&&err.context&&err.context.json){try{d=await err.context.json();}catch(_){}}}catch(e){err=e;}
+  NCP.busy=false;
+  if(d&&d.ok){
+    const okN=d.results.filter(x=>x.ok>0),bad=d.results.filter(x=>!x.ok);
+    let t=`<b class="good">${okN.length}명에게 보냈어요</b>`;
+    if(bad.length)t+=`<div>${bad.map(x=>esc(x.name)+' · '+(x.subs?'전달하지 못했어요':'알림을 받을 기기가 없어요')).join('<br>')}</div>`;
+    t+=`<div class="sub">오늘 ${d.left}번 더 보낼 수 있어요</div>`;
+    NCP.msg='';if(inp)inp.value='';res(t);ncLoad();toastMsg(`${okN.length}명에게 알림을 보냈어요`);return;}
+  const c=d&&d.error;
+  res(`<b class="bad">${c==='limit'?'오늘은 '+d.limit+'번까지 보낼 수 있어요':c==='no_target'?'받을 수 있는 팀원이 없어요':c==='no_team'?'팀에 가입한 뒤 사용할 수 있어요':c==='empty'?'보낼 내용을 적어 주세요':err==='timeout'?'응답이 늦어요. 잠시 뒤 다시 눌러 주세요':'보내지 못했어요. 잠시 뒤 다시 시도해 주세요'}</b>`);
+  ncLoad();}
+document.addEventListener('click',e=>{
+  const t=e.target&&e.target.closest?e.target:null;if(!t)return;
+  const q=t.closest('[data-ncpq]');if(q){const i=$('ncpMsg');if(i){i.value=q.dataset.ncpq;NCP.msg=i.value;$('ncpCnt').textContent=[...i.value].length+'/60';i.focus();}return;}
+  if(t.closest('[data-ncpall]')){const ids=[...document.querySelectorAll('#ncBox [data-ncpc]:not(:disabled)')].map(x=>x.dataset.ncpc);NCP.sel=NCP.sel.size===ids.length?new Set():new Set(ids);ncLoad();return;}
+  if(t.closest('#ncpGo')){ncpSend();}});
+document.addEventListener('change',e=>{const c=e.target&&e.target.dataset&&e.target.dataset.ncpc;if(c){e.target.checked?NCP.sel.add(c):NCP.sel.delete(c);const n=NCP.sel.size,g=$('ncpGo');if(g)g.textContent=n?n+'명에게 보내기':'받는 사람을 선택해 주세요';}});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='ncpMsg'){NCP.msg=e.target.value;$('ncpCnt').textContent=[...e.target.value].length+'/60';}});
 let ncRows=[];
 async function ncLoad(){
   const box=$('ncBox');if(!box)return;
@@ -9914,7 +9963,21 @@ async function ncLoad(){
   const mine=ncRows.filter(x=>x.target===me&&x.status==='approved');
   const others=tmMembers.filter(m=>m.user_id!==me);
   const st=id=>{const x=ncRows.find(y=>y.requester===me&&y.target===id);return x?x.status:'';};
-  box.innerHTML=`<div class="bp-h">팀원 알림</div><div class="card nc-card">
+  const cur=$('ncpMsg');if(cur)NCP.msg=cur.value;
+  const okIds=others.filter(m=>st(m.user_id)==='approved').map(m=>m.user_id);
+  NCP.sel=new Set([...NCP.sel].filter(x=>okIds.includes(x)));
+  if(!NCP.init){okIds.forEach(x=>NCP.sel.add(x));NCP.init=1;}
+  const stTxt=t=>t==='approved'?'<em class="ok">받을 수 있음</em>':t==='pending'?'<em>승인 대기</em>':t==='declined'?'<em>거절함</em>':'<em>요청 전</em>';
+  const pingH=`<div class="bp-h">지금 알림 보내기</div><div class="card nc-card ncp">
+    <div class="ncp-in"><input id="ncpMsg" maxlength="60" autocomplete="off" placeholder="보낼 내용을 적어 주세요" value="${esc(NCP.msg)}"><span id="ncpCnt">${[...NCP.msg].length}/60</span></div>
+    <div class="ncp-ch">${['회의 시작합니다','자료 확인 부탁드립니다','공지 확인해 주세요'].map(t=>`<button type="button" data-ncpq="${t}">${t}</button>`).join('')}</div>
+    <div class="ncp-h"><span>받는 사람</span>${okIds.length?`<button type="button" data-ncpall="1" class="lnk">${NCP.sel.size===okIds.length?'전체 해제':'전체 선택'}</button>`:''}</div>
+    ${others.length?others.map(m=>{const t=st(m.user_id),can=t==='approved';return `<label class="ncp-r${can?'':' off'}"><input type="checkbox" data-ncpc="${m.user_id}"${NCP.sel.has(m.user_id)?' checked':''}${can?'':' disabled'}><span class="n">${esc(tmName(m))}</span>${stTxt(t)}</label>`;}).join(''):'<div class="nc-r"><span>팀원이 없어요</span></div>'}
+    ${okIds.length?'':'<div class="ncp-w">받을 수 있는 팀원이 없어요. 아래 "내 일정 알림을 보낼 팀원"에서 허용을 요청해 주세요.</div>'}
+    <button type="button" class="ncp-go" id="ncpGo">${NCP.sel.size?NCP.sel.size+'명에게 보내기':'받는 사람을 선택해 주세요'}</button>
+    <div class="ncp-res" id="ncpRes" aria-live="polite">${NCP.res||''}</div></div>
+  `;
+  box.innerHTML=pingH+`<div class="bp-h">팀원 알림</div><div class="card nc-card">
     ${inc.length?`<div class="nc-h">받기 요청</div>${inc.map(x=>`<div class="nc-r"><span>${esc(nm(x.requester))}님이 일정 알림을 보내려 해요</span><button data-nc="ok" data-id="${x.requester}">승인</button><button data-nc="no" data-id="${x.requester}" class="alt">거절</button></div>`).join('')}`:''}
     ${mine.length?`<div class="nc-h">내가 받기로 한 사람</div>${mine.map(x=>`<div class="nc-r"><span>${esc(nm(x.requester))}</span><button data-nc="del" data-id="${x.requester}" data-from="1" class="alt">끊기</button></div>`).join('')}`:''}
     <div class="nc-h">내 일정 알림을 보낼 팀원</div>
@@ -11589,7 +11652,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v441';
+const APPVER=/*ver*/'v442';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
