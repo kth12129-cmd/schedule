@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v435">
+<meta name="app-ver" content="v436">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -915,6 +915,25 @@ html[data-pager][data-pg="cal"] .dashbox{display:none}
 .calg .d.has{background:color-mix(in srgb,var(--navy) 9%,var(--surface))}
 .calg .d.sel{outline:2px solid var(--navy);outline-offset:-2px}
 .calg .d.emp{background:var(--field);cursor:default}
+.calg .d{position:relative;overflow:visible}
+.calg .d.lo{box-shadow:inset 0 0 0 1px #e0a458}
+.calg .rb{display:block;flex:none;height:15px;margin:1px -3px 0;background:color-mix(in srgb,var(--navy) 18%,var(--surface))}
+.calg .rb.s{border-radius:4px 0 0 4px}.calg .rb.e{border-radius:0 4px 4px 0}.calg .rb.s.e{border-radius:4px}
+.calg .rb.lo{background:color-mix(in srgb,#e0a458 30%,var(--surface))}
+.calg .rb u{display:block;position:relative;left:3px;z-index:3;height:15px;line-height:15px;font-size:10px;font-weight:700;font-style:normal;text-decoration:none;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.cale .alts{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:6px 0 0}
+.cale .alts em{font-style:normal;font-size:11.5px;color:var(--ink-3)}
+.cale .alts button{font-size:12.5px;padding:4px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}
+.cale .rgs{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.cale .rgh{font-size:13px;font-weight:700;margin-bottom:6px}.cale .rgh small{font-weight:400;font-size:11.5px;color:var(--ink-3);margin-left:6px}
+.cale .rgr{padding:8px 0;border-bottom:1px dashed var(--line)}
+.cale .rr1,.cale .rr2{display:flex;gap:6px;align-items:center}.cale .rr2{margin-top:6px}
+.cale .rt{flex:1;min-width:0;font-size:16px;padding:6px 8px;border:1px solid var(--fieldline);border-radius:8px;background:var(--field);color:var(--ink)}
+.cale .ra,.cale .rbb{flex:1;min-width:0;font-size:15px;padding:5px 6px;border:1px solid var(--fieldline);border-radius:8px;background:var(--field);color:var(--ink)}
+.cale .rx{flex:none;font-size:12.5px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink-2)}
+.cale .rr2 em{flex:none;font-style:normal;font-size:11px;color:#b36b00}
+.cale .rgadd{margin-top:8px;font-size:13px;font-weight:700;padding:7px 12px;border:1px solid var(--line);border-radius:16px;color:var(--navy)}
+
 .cale{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .cale .t{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:14px}
 .cale .t i{font-style:normal;font-size:11.5px;color:var(--ink-3)}
@@ -7508,7 +7527,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='휴가·외근 버튼을 켜거나 팀을 바꿔도 오른쪽 당일 칸의 휴가·외근 현황이 바로 안 나오던 문제를 고쳤어요';
+const RELNOTE='달력 사진 읽기를 고도화했어요: 화살표·이번주/다음주로 표시한 기간 일정을 기간(월~금)으로 읽고, 정밀 AI가 더 큰 사진으로 읽어요. 글씨가 불확실한 곳은 주황색으로 표시하고 다른 읽기 후보를 눌러 고칠 수 있어요';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -11444,7 +11463,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v435';
+const APPVER=/*ver*/'v436';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
@@ -12663,13 +12682,13 @@ function capAiAsk(){return new Promise(res=>{
   d.classList.add('on');});}
 function capAiPref(){try{return localStorage.getItem('cap-ai-img');}catch(_){return null;}}
 function capAiSet(v){try{localStorage.setItem('cap-ai-img',v);}catch(_){}}
-function capFromItems(items){return items.map(x=>({on:true,raw:x.title,date:x.date,endDate:null,time:x.time||null,endTime:null,pri:false,note:x.note||'',cat:addCats()[0]||store.cats[0].id,cats:[],title:x.title}));}
+function capFromItems(items){return items.map(x=>({on:true,raw:x.title,date:x.date,endDate:(x.end&&x.end>x.date)?x.end:null,time:x.time||null,endTime:null,pri:false,note:x.note||'',cat:addCats()[0]||store.cats[0].id,cats:[],title:x.title}));}
 function capImgB64(file){return new Promise(res=>{
   const r=new FileReader();r.onerror=()=>res(null);
   r.onload=()=>{const im=new Image();im.onerror=()=>res(null);
-    im.onload=()=>{let w=im.width,h=im.height;const m=Math.max(w,h);if(m>1600){const k=1600/m;w=Math.round(w*k);h=Math.round(h*k);}
+    im.onload=()=>{let w=im.width,h=im.height;const m=Math.max(w,h);if(m>2000){const k=2000/m;w=Math.round(w*k);h=Math.round(h*k);}
       const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.imageSmoothingQuality='high';x.drawImage(im,0,0,w,h);
-      try{res((c.toDataURL('image/jpeg',0.85).split(',')[1])||null);}catch(_){res(null);}};
+      try{res((c.toDataURL('image/jpeg',0.9).split(',')[1])||null);}catch(_){res(null);}};
     im.src=r.result;};
   r.readAsDataURL(file);});}
 async function capAiImage(file){
@@ -12680,10 +12699,10 @@ async function capAiImage(file){
     p=a?'1':'0';capAiSet(p);}
   if(p!=='1')return null;
   const b64=await capImgB64(file);if(!b64)return null;
-  capSay('AI가 이미지를 읽는 중…');
+  capSay('AI가 사진 속 글씨를 꼼꼼히 읽는 중… (10~30초)');
   let res=null;
   try{const call=SB.functions.invoke('cap-ai',{body:{mode:'image',image:{type:'image/jpeg',data:b64},today:(typeof sel!=='undefined'&&sel)||ymd(new Date()),name:capUserName(),sites:capSites()}});
-    res=await Promise.race([call,new Promise(r=>setTimeout(()=>r({data:null,error:'timeout'}),30000))]);}catch(_){res=null;}
+    res=await Promise.race([call,new Promise(r=>setTimeout(()=>r({data:null,error:'timeout'}),70000))]);}catch(_){res=null;}
   capSay('');
   return (res&&res.data)||null;}
 let capPhoto=false;
@@ -12696,10 +12715,18 @@ async function capRun(file){
     if(ai&&ai.ok&&Array.isArray(ai.items)){
       if(ai.kind==='calendar'&&ai.items.length){
         const cnt={};ai.items.forEach(x=>{const k=x.date.slice(0,7);cnt[k]=(cnt[k]||0)+1;});
-        const ym=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],ev={};
-        ai.items.filter(x=>x.date.slice(0,7)===ym).forEach(x=>{const d=+x.date.slice(8);ev[d]=(ev[d]?ev[d]+'\n':'')+(x.time?x.time+' ':'')+x.title;});
+        const ym=(/^\d{4}-\d{2}$/.test(ai.ym||'')&&cnt[ai.ym])?ai.ym:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+        const ev={},rg=[],alt={},lo=new Set();let rid=0;
+        ai.items.forEach(x=>{
+          const low=x.conf==='low'||/\?$/.test(x.title||'');
+          if(x.end&&x.end>x.date){rg.push({id:'r'+(++rid),a:x.date,b:x.end,t:x.title,wk:!!x.wk,note:x.note||'',alt:(x.alt||[]).slice(0,2),lo:low});return;}
+          if(x.date.slice(0,7)!==ym)return;
+          const d=+x.date.slice(8),line=(x.time?x.time+' ':'')+x.title;
+          ev[d]=(ev[d]?ev[d]+'\n':'')+line;
+          if(x.alt&&x.alt.length)alt[line]=x.alt.slice(0,2);
+          if(low)lo.add(String(d));});
         capShown=URL.createObjectURL(file);
-        calSt={img:capShown,ym,ev,sel:null,guessed:new Set(Object.keys(ev))};
+        calSt={img:capShown,ym,ev,rg,alt,lo,rid,sel:null,guessed:new Set(Object.keys(ev))};
         $('capCard').style.display='none';$('calPhoto').style.display='';calRender();capBusy=false;return;}
       if(ai.items.length){
         capLast={text:ai.text||''};capRaw=ai.text||'(AI가 이미지를 직접 읽었어요)';capSkipped=0;
@@ -12817,25 +12844,49 @@ function calGuess(d){
   return out;
 }
 function calDim(){const [y,m]=calSt.ym.split('-').map(Number);return {y,m,n:new Date(y,m,0).getDate(),w0:new Date(y,m-1,1).getDay()};}
-function calCnt(){const {n}=calDim();let k=0;Object.keys(calSt.ev).forEach(d=>{if(+d<=n)k+=calSt.ev[d].split('\n').filter(x=>x.trim()).length;});return k;}
+function calCnt(){const {n}=calDim();let k=0;Object.keys(calSt.ev).forEach(d=>{if(+d<=n)k+=calSt.ev[d].split('\n').filter(x=>x.trim()).length;});
+  return k+(calSt.rg||[]).filter(r=>r.t&&r.t.trim()).length;}
 function calBar(){const k=calCnt(),b=$('calSave');if(!b)return;b.textContent=k?`${k}건 등록`:'등록';b.disabled=!k;}
+const calDs=d=>{const {y,m}=calDim();return y+'-'+pad(m)+'-'+pad(d);};
+const calMd=ds=>{const a=ds.split('-');return +a[1]+'/'+(+a[2]);};
+/* 기간 일정 막대: 칸마다 얇은 막대를 이어 그리고, 글씨는 주(줄)가 시작되는 칸에서 오른쪽 칸 위로 펼친다 */
+function calBars(d,dow,n){
+  const ds=calDs(d);let h='';
+  (calSt.rg||[]).filter(r=>r.a<=ds&&ds<=r.b).sort((x,y)=>x.a<y.a?-1:x.a>y.a?1:(x.id<y.id?-1:1)).forEach(r=>{
+    const st=r.a===ds,en=r.b===ds,first=st||dow===0||d===1;
+    let lab='';
+    if(first){const last=(r.b<calDs(n)?+r.b.slice(8):n),k=Math.min(last-d,6-dow)+1;
+      lab=`<u style="width:calc(${k*100}% + ${k-1}px - 6px)">${esc(r.t||'')}${r.lo?' ?':''}</u>`;}
+    h+=`<i class="rb${st?' s':''}${en?' e':''}${r.lo?' lo':''}" data-r="${r.id}">${lab}</i>`;});
+  return h;}
 function calCell(d){const c=document.querySelector('#calPhoto .d[data-d="'+d+'"]');if(!c)return;
   const t=(calSt.ev[d]||'').split('\n').filter(x=>x.trim()).join(' · ');
-  c.classList.toggle('has',!!t);const sp=c.querySelector('span');
+  c.classList.toggle('has',!!t);c.classList.toggle('lo',calSt.lo&&calSt.lo.has(String(d)));const sp=c.querySelector('span');
   if(t){if(sp)sp.textContent=t;else{const e=document.createElement('span');e.textContent=t;c.appendChild(e);}}else if(sp)sp.remove();}
+function calAltHtml(line,key,arr){const a=arr||(calSt.alt&&calSt.alt[line]);if(!a||!a.length)return '';
+  return `<div class="alts"><em>다른 읽기</em>${a.map((v,i)=>`<button type="button" data-alt="${key}" data-i="${i}">${esc(v)}</button>`).join('')}</div>`;}
 function calEdit(){
-  const box=$('calEd');if(!box)return;const {y,m}=calDim(),d=calSt.sel;
-  if(!d){box.innerHTML='<div class="h">달력에서 날짜를 눌러 그 날의 일정을 입력하세요. 한 줄에 일정 하나씩, 시간은 앞에 "14:00 회의"처럼 쓰면 됩니다.</div>';return;}
-  const wd='일월화수목금토'[new Date(y,m-1,d).getDay()];
-  box.innerHTML=`<div class="t"><b>${m}월 ${d}일 (${wd})</b><i>${calSt.guessed.has(String(d))?'사진에서 추정한 내용 · 틀리면 고치세요':''}</i></div>
-    <textarea id="calTx" placeholder="일정 입력 (한 줄에 하나)">${esc(calSt.ev[d]||'')}</textarea>`;
-  const tx=$('calTx');tx.oninput=()=>{calSt.ev[d]=tx.value;calSt.guessed.delete(String(d));calCell(d);calBar();};
+  const box=$('calEd');if(!box)return;const {y,m,n}=calDim(),d=calSt.sel;
+  if(!d){box.innerHTML='<div class="h">달력에서 날짜를 눌러 그 날의 일정을 입력하세요. 한 줄에 일정 하나씩, 시간은 앞에 "14:00 회의"처럼 쓰면 됩니다.'+((calSt.rg||[]).length?'<br>막대로 보이는 것은 사진에서 화살표·“이번주/다음주”로 읽은 <b>기간 일정</b>입니다. 주황색은 글씨가 흐려 읽기가 불확실한 곳이에요.':'')+'</div>';return;}
+  const wd='일월화수목금토'[new Date(y,m-1,d).getDay()],ds=calDs(d);
+  const lines=(calSt.ev[d]||'').split('\n').filter(x=>x.trim());
+  const lo=calSt.lo&&calSt.lo.has(String(d));
+  const hint=lo?'글씨가 흐려 읽기가 불확실해요 · 사진과 맞는지 확인하세요':(calSt.guessed.has(String(d))?'사진에서 추정한 내용 · 틀리면 고치세요':'');
+  const rs=(calSt.rg||[]).filter(r=>r.a<=ds&&ds<=r.b);
+  box.innerHTML=`<div class="t"><b>${m}월 ${d}일 (${wd})</b><i>${hint}</i></div>
+    <textarea id="calTx" placeholder="일정 입력 (한 줄에 하나)">${esc(calSt.ev[d]||'')}</textarea>
+    ${lines.map(l=>calAltHtml(l,'l:'+l)).join('')}
+    <div class="rgs"><div class="rgh">기간 일정<small>화살표·이번주처럼 여러 날에 걸친 일정</small></div>
+    ${rs.map(r=>`<div class="rgr" data-r="${r.id}"><div class="rr1"><input class="rt" value="${esc(r.t||'')}" placeholder="기간 일정 이름"><button type="button" class="rx" data-rx="${r.id}">삭제</button></div>
+      <div class="rr2"><input type="date" class="ra" value="${r.a}"><span>~</span><input type="date" class="rbb" value="${r.b}">${r.lo?'<em>글씨 불확실</em>':''}</div>${calAltHtml(r.t,'r:'+r.id,r.alt)}</div>`).join('')||'<div class="h">이 날을 지나는 기간 일정이 없어요.</div>'}
+    <button type="button" class="rgadd" id="rgAdd">이 날부터 기간 일정 추가</button></div>`;
+  const tx=$('calTx');tx.oninput=()=>{calSt.ev[d]=tx.value;calSt.guessed.delete(String(d));if(calSt.lo)calSt.lo.delete(String(d));calCell(d);calBar();};
 }
 function calRender(){
   const {y,m,n,w0}=calDim();
   let cells='';for(let i=0;i<w0;i++)cells+='<div class="d emp"></div>';
-  for(let d=1;d<=n;d++){const t=(calSt.ev[d]||'').split('\n').filter(x=>x.trim()).join(' · ');
-    cells+=`<div class="d${t?' has':''}${calSt.sel===d?' sel':''}" data-d="${d}"><b>${d}</b>${t?'<span>'+esc(t)+'</span>':''}</div>`;}
+  for(let d=1;d<=n;d++){const t=(calSt.ev[d]||'').split('\n').filter(x=>x.trim()).join(' · '),dow=(w0+d-1)%7;
+    cells+=`<div class="d${t?' has':''}${calSt.lo&&calSt.lo.has(String(d))?' lo':''}${calSt.sel===d?' sel':''}" data-d="${d}"><b>${d}</b>${calBars(d,dow,n)}${t?'<span>'+esc(t)+'</span>':''}</div>`;}
   $('calPhoto').innerHTML=`<div class="calp">
     <img class="ph" id="calImg" src="${calSt.img}" alt="">
     <div class="hd"><input type="month" id="calMo" value="${calSt.ym}"><span>사진을 보면서 날짜를 눌러 입력·수정하세요. 사진 글씨 인식이 부족하면 직접 적으면 됩니다.</span><button id="calAgain">다시 캡처</button></div>
@@ -12846,39 +12897,78 @@ function calRender(){
 }
 function calOpen(img,data){
   const g=calGuess(data),n=new Date();
-  calSt={img,ym:g.ym||(n.getFullYear()+'-'+pad(n.getMonth()+1)),ev:g.ev,sel:null,guessed:new Set(Object.keys(g.ev))};
+  calSt={img,ym:g.ym||(n.getFullYear()+'-'+pad(n.getMonth()+1)),ev:g.ev,rg:[],alt:{},lo:new Set(),rid:0,sel:null,guessed:new Set(Object.keys(g.ev))};
   $('capCard').style.display='none';$('capList').innerHTML='';$('capBar').style.display='none';
   $('calPhoto').style.display='';calRender();
 }
+function calRgRefresh(keepSel){const sel=calSt.sel;calRender();if(keepSel&&sel){calSt.sel=sel;}}
 $('calPhoto').addEventListener('click',e=>{
   const t=e.target;if(!calSt)return;
   if(t.id==='calImg'){t.classList.toggle('big');return;}
   if(t.id==='calAgain'){capReset();return;}
   if(t.id==='calCancel'){capReset();return;}
+  const ab=t.closest('[data-alt]');
+  if(ab){const key=ab.dataset.alt,i=+ab.dataset.i;
+    if(key.startsWith('r:')){const r=(calSt.rg||[]).find(x=>x.id===key.slice(2));
+      if(r&&r.alt&&r.alt[i]!=null){const o=r.t;r.t=r.alt[i];r.alt[i]=o;r.lo=false;calRender();}}
+    else{const d=calSt.sel,old=key.slice(2),a=calSt.alt[old];
+      if(d&&a&&a[i]!=null){const ls=(calSt.ev[d]||'').split('\n'),k=ls.indexOf(old);
+        if(k>=0){const mt=old.match(/^(\d{1,2}:\d{2}\s+)/),nw=(mt?mt[1]:'')+a[i];ls[k]=nw;calSt.ev[d]=ls.join('\n');
+          calSt.alt[nw]=a.map((v,j)=>j===i?old.replace(/^\d{1,2}:\d{2}\s+/,''):v);delete calSt.alt[old];
+          if(calSt.lo)calSt.lo.delete(String(d));calRender();}}}
+    return;}
+  const rx=t.closest('[data-rx]');
+  if(rx){calSt.rg=(calSt.rg||[]).filter(r=>r.id!==rx.dataset.rx);calRender();return;}
+  if(t.id==='rgAdd'){const d=calSt.sel;if(!d)return;const a=calDs(d),{n}=calDim(),b=calDs(Math.min(n,d+4));
+    calSt.rid=(calSt.rid||0)+1;calSt.rg=calSt.rg||[];calSt.rg.push({id:'r'+calSt.rid,a,b:b>a?b:a,t:'',wk:false,note:'',alt:[],lo:false});calRender();
+    setTimeout(()=>{const ins=document.querySelectorAll('#calEd .rgr .rt');const l=ins[ins.length-1];if(l&&!capTouch)l.focus();},0);return;}
+  if(t.closest('.rgs')||t.closest('#calEd'))return;
+  const bar=t.closest('.rb[data-r]');
   const c=t.closest('.d[data-d]');
   if(c){const d=+c.dataset.d;
     document.querySelectorAll('#calPhoto .d.sel').forEach(x=>x.classList.remove('sel'));
-    calSt.sel=d;c.classList.add('sel');calEdit();const tx=$('calTx');if(tx&&!capTouch)tx.focus();return;}
+    calSt.sel=d;c.classList.add('sel');calEdit();const tx=$('calTx');if(tx&&!capTouch&&!bar)tx.focus();return;}
   if(t.id==='calSave')calSave();
 });
+$('calPhoto').addEventListener('input',e=>{
+  const t=e.target;if(!calSt||!t.classList.contains('rt'))return;
+  const row=t.closest('.rgr'),r=(calSt.rg||[]).find(x=>x.id===row.dataset.r);if(!r)return;
+  r.t=t.value;r.lo=false;calBar();
+  document.querySelectorAll('#calPhoto .rb[data-r="'+r.id+'"] u').forEach(u=>{u.textContent=r.t;});});
 $('calPhoto').addEventListener('change',e=>{
-  if(e.target.id==='calMo'&&calSt&&/^\d{4}-\d{2}$/.test(e.target.value)){calSt.ym=e.target.value;calSt.sel=null;calRender();}});
+  const t=e.target;
+  if(t.id==='calMo'&&calSt&&/^\d{4}-\d{2}$/.test(t.value)){calSt.ym=t.value;calSt.sel=null;calRender();return;}
+  if(calSt&&(t.classList.contains('ra')||t.classList.contains('rbb'))){
+    const row=t.closest('.rgr'),r=(calSt.rg||[]).find(x=>x.id===row.dataset.r);if(!r||!t.value)return;
+    if(t.classList.contains('ra'))r.a=t.value;else r.b=t.value;
+    if(r.b<r.a){if(t.classList.contains('ra'))r.b=r.a;else r.a=r.b;}
+    r.wk=r.wk&&new Date(r.a+'T00:00').getDay()===1&&new Date(r.b+'T00:00').getDay()===5&&(Date.parse(r.b)-Date.parse(r.a))===4*864e5;
+    calRender();}});
 function calSave(){
   const {y,m,n}=calDim(),made=[];let dup=0;
+  const mk=(ds,end,p,title,wk)=>{
+    if(store.items.some(i=>i.date===ds&&(i.endDate||null)===(end||null)&&i.title===title)){dup++;return;}
+    made.push({id:(Date.now()+made.length).toString(36)+Math.random().toString(36).slice(2,6),
+      date:ds,endDate:end||null,wk:wk?1:0,time:p.time||null,endTime:p.endTime||null,title,pri:!!p.pri,
+      cats:(p.cats&&p.cats.length?p.cats:[p.cat||addCats()[0]||store.cats[0].id]),cat:p.cat||addCats()[0]||store.cats[0].id,
+      note:'',done:false,doneAt:null,mt:NOW()});};
   for(let d=1;d<=n;d++){
     const ds=y+'-'+pad(m)+'-'+pad(d);
     (calSt.ev[d]||'').split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{
       ensureSites(line);const p=parseInput(line,ds);const title=(p.title||line).trim();
-      if(store.items.some(i=>i.date===ds&&i.title===title)){dup++;return;}
-      made.push({id:(Date.now()+made.length).toString(36)+Math.random().toString(36).slice(2,6),
-        date:ds,endDate:null,time:p.time||null,endTime:p.endTime||null,title,pri:!!p.pri,
-        cats:(p.cats&&p.cats.length?p.cats:[p.cat||addCats()[0]||store.cats[0].id]),cat:p.cat||addCats()[0]||store.cats[0].id,
-        note:'',done:false,doneAt:null,mt:NOW()});});}
+      mk(ds,null,p,title,false);});}
+  /* 기간 일정: 이번주·다음주 같은 글자는 사진 속 날짜 기준이므로 오늘 기준으로 다시 해석하지 않고 고른 기간 그대로 등록 */
+  (calSt.rg||[]).forEach(r=>{
+    const raw=(r.t||'').trim().replace(/^(이번\s*주|금주|다음\s*주|담주|차주)\s*/,'');if(!raw)return;
+    ensureSites(raw);const p=parseInput(raw,r.a);
+    const title=(p.title||raw).trim(),wk=!!r.wk&&new Date(r.a+'T00:00').getDay()===1&&new Date(r.b+'T00:00').getDay()===5;
+    mk(r.a,r.b>r.a?r.b:null,p,title,wk);});
   if(!made.length){toastMsg(dup?'이미 등록된 일정이에요':'입력된 일정이 없어요');return;}
+  made.sort((a,b)=>a.date<b.date?-1:1);
   store.items.push(...made);save();
   $('capSheet').classList.remove('open');capReset();
   goto(made[0].date);renderBanner();
-  toastMsg(made.length+'건 등록했어요'+(dup?' · 중복 '+dup+'건 제외':''));
+  toastMsg(made.length+'건 등록했어요'+(made.some(i=>i.endDate)?' · 기간 일정 '+made.filter(i=>i.endDate).length+'건 포함':'')+(dup?' · 중복 '+dup+'건 제외':''));
 }
 
 
