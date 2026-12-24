@@ -12,7 +12,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){try{__errs.push((e.message||'')+' @'+(e.lineno||''));}catch(_){}});addEventListener('unhandledrejection',function(e){try{__errs.push('P:'+String((e.reason&&e.reason.message)||e.reason).slice(0,80));}catch(_){}});</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<meta name="app-ver" content="v438">
+<meta name="app-ver" content="v439">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <title>TY-Scheduler</title>
@@ -4169,6 +4169,19 @@ html:not([data-pager]) #an2 .anPr2 .k{font-size:11px;font-weight:700;color:#c516
 html:not([data-pager]) #an2 .anPr2 .k.c{color:var(--ink-2);border-color:var(--ink-3);border-style:solid}
 html:not([data-pager]) #an2 .anPr2 b{font-weight:600;overflow-wrap:anywhere;line-height:1.4}
 html:not([data-pager]) #an2 .anPr2 .vbtn{white-space:nowrap}
+
+#invLand{position:fixed;inset:0;z-index:99999;background:rgba(20,33,61,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#invLand .il-card{background:var(--surface,#fff);color:var(--ink,#222);border-radius:14px;width:100%;max-width:420px;padding:26px 24px 20px;text-align:center;box-sizing:border-box}
+#invLand .il-ic{font-size:34px;line-height:1}
+#invLand .il-t{font-size:23px;font-weight:700;line-height:1.4;margin:12px 0 6px;color:var(--navy,#14213d)}
+#invLand .il-s{font-size:14px;line-height:1.7;color:var(--ink-2,#555)}
+#invLand ul{list-style:none;margin:14px 0;padding:0;text-align:left}
+#invLand li{padding:9px 2px;border-top:1px solid var(--line,#e6e8ef);font-size:14px}
+#invLand li::before{content:"✔";color:var(--navy,#14213d);margin-right:9px;font-weight:700}
+#invLand #ilGo{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--navy,#14213d);color:#fff;font-size:16px;font-weight:700}
+#invLand .il-n{font-size:12px;color:var(--ink-3,#777);margin-top:9px}
+#invLand .il-c{margin-top:12px;background:var(--field,#f3f4f8);border-radius:8px;padding:9px;font-size:12px;color:var(--ink-2,#555)}
+#invLand .il-c b{font-size:16px;letter-spacing:2px;color:var(--navy,#14213d);margin-left:4px}
 </style>
 </head>
 <body>
@@ -7525,12 +7538,13 @@ function xConfirm(title,lines,okLabel){return new Promise(res=>{
   d.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();end(false);}};
   d.classList.add('on');const g=d.querySelector('.go');if(g)g.focus();});}
 /* 메일 보내기: 메일 프로그램 열기 또는 그룹웨어 메일에 붙여 넣도록 복사 */
-function mailPick(to,subj,body,people){
+function mailPick(to,subj,body,people,html){
   let d=document.getElementById('mailDlg');if(!d){d=document.createElement('div');d.id='mailDlg';d.className='xdlg';document.body.appendChild(d);}
   const P=(people&&people.length?people:to.split(/[;,]/).filter(Boolean).map(x=>({name:x,email:x})));
   const done=new Set(),sep=/Windows/i.test(navigator.userAgent)?';':',';
   const paint=()=>{d.innerHTML=`<div class="xd-card mdcard"><div class="rmh"><b>메일 보내기</b><span>받는 사람 ${P.length}명</span></div>
     <div class="mdl">${P.map((p,i)=>`<div class="mdr"><span>${esc(p.name||'')}<i>${esc(p.email)}</i></span><button data-mdi="${i}" class="${done.has(i)?'on':''}">${done.has(i)?'열었음 ✓':'Gmail로'}</button></div>`).join('')}</div>
+    ${html?'<button class="mdo" data-md="card"><b>카드로 보내기 · 메일 앱(Outlook 등)</b><span>예쁜 초대 카드를 복사하고 메일 쓰기 창을 열어요 · 본문에 Ctrl+V</span></button><button class="mdo" data-md="cardg"><b>카드로 보내기 · Gmail(웹)</b><span>카드를 복사하고 Gmail 쓰기 창을 열어요 · 본문에 Ctrl+V</span></button>':''}
     <button class="mdo" data-md="gmail"><b>Gmail로 쓰기 (웹)</b><span>새 탭에서 Gmail 쓰기 창이 열려요 · 받는 사람은 숨은참조</span></button>
     <button class="mdo" data-md="open"><b>기본 메일 앱으로 열기</b><span>맥 메일·Outlook처럼 컴퓨터에 설정된 메일 앱</span></button>
     <button class="mdo" data-md="copy"><b>내용 복사 (회사 메일용)</b><span>받는 사람·제목·본문을 복사해요</span></button>
@@ -7542,6 +7556,15 @@ function mailPick(to,subj,body,people){
   d.onclick=async e=>{if(e.target===d){d.classList.remove('on');return;}
     const one=e.target.closest('[data-mdi]');if(one){const i=+one.dataset.mdi;if(done.has(i))return;done.add(i);gopen(gm(P[i].email,false));paint();return;}
     const bt=e.target.closest('[data-md]');if(!bt)return;const k=bt.dataset.md;
+    if(k==='card'||k==='cardg'){let ok=false;
+      try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([body],{type:'text/plain'})})]);ok=true;}catch(_){}
+      if(!ok){try{const t=document.createElement('div');t.contentEditable='true';t.style.cssText='position:fixed;left:-9999px;top:0';t.innerHTML=html;document.body.appendChild(t);const r=document.createRange();r.selectNodeContents(t);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);ok=document.execCommand('copy');sl.removeAllRanges();t.remove();}catch(_){}}
+      if(!ok){toastMsg('카드를 복사하지 못했어요. 글자 메일로 보내 주세요');return;}
+      toastMsg('카드를 복사했어요. 열린 메일 쓰기 창 본문에 붙여 넣으세요 (Ctrl+V)');
+      const em=P.map(p=>p.email);
+      if(k==='cardg')gopen('https://mail.google.com/mail/?view=cm&fs=1&'+(em.length===1?'to=':'bcc=')+encodeURIComponent(em.join(','))+'&su='+encodeURIComponent(subj));
+      else location.href='mailto:?bcc='+encodeURIComponent(em.join(sep))+'&subject='+encodeURIComponent(subj);
+      d.classList.remove('on');return;}
     if(k==='gmail'){if(P.length===1)gopen(gm(P[0].email,false));else gopen(gm(P.map(p=>p.email).join(','),true));d.classList.remove('on');return;}
     if(k==='open'){location.href=mt(P.map(p=>p.email).join(sep),true);d.classList.remove('on');return;}
     if(k==='copy'){const txt=`받는 사람: ${P.map(p=>p.email).join(';')}\n제목: ${subj}\n\n${body}`;
@@ -7560,7 +7583,7 @@ function ntcShow(title,msg,act,actLabel){
   const x=document.createElement('button');x.textContent='확인';x.onclick=close;r.appendChild(x);
   d.append(b,p,r);box.appendChild(d);box.classList.add('on');
 }
-const RELNOTE='AI 버튼을 누르지 않아도 최근 약 3~4개월 기록에서 매주·격주·매월 반복이 3번 이상 확인된 일정은 앞으로 약 2개월을 자동으로 예측해요. PC에서는 예측·미룬 일정 목록을 오른쪽이 아니라 달력 아래 전체 폭에 날짜별로 보여요';
+const RELNOTE='초대 메일을 카드 모양으로 보낼 수 있어요. 그룹 초대에서 메일을 고르면 카드로 보내기가 생겨, 카드를 복사해 메일 본문에 붙여 넣으면 돼요. 초대 링크를 처음 열면 가입 전에 초대 카드 화면이 먼저 나와요';
 function verNotice(){
   let last=null;try{last=localStorage.getItem('tyLastVer');localStorage.setItem('tyLastVer',APPVER);}catch(_){return;}
   if(last&&last!==APPVER)ntcShow('최신 버전으로 업데이트되었습니다',APPVER+' · '+RELNOTE);
@@ -8357,6 +8380,18 @@ const fmtPh=v=>{const d=String(v||'').replace(/\D/g,'');return d.length===11?`${
 let orgPh=new Set(),orgGForm=null,orgGSel=new Set(),orgGSelMode=false,orgGReq=[];
 const orgSite=()=>location.origin+location.pathname.replace(/index\.html$/,'');
 const invText=(who,link,gname,code)=>`[TY-Scheduler] ${who?who+'님이 ':''}일정 앱에 초대했습니다\n${gname?`그룹: ${gname}\n`:''}\n① 아래 링크를 누르세요 (아이폰은 사파리, 안드로이드는 크롬)\n${link}\n② 가입하면 ${code?'초대 코드가 자동으로 입력돼요':'바로 사용할 수 있어요'}\n③ 공유 버튼 → "홈 화면에 추가"하면 앱처럼 열려요${code?`\n\n(코드가 안 들어가면 직접 입력: ${code})`:''}`;
+const invCardHtml=(who,link,gname,code)=>{const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const F="font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;";
+  const row=t=>`<tr><td style="${F}padding:9px 0;border-top:1px solid #e6e8ef;font-size:14px;color:#222;">${t}</td></tr>`;
+  return `<table role="presentation" cellpadding="0" cellspacing="0" width="480" style="width:480px;max-width:100%;border:1px solid #d9dce6;border-radius:12px;background:#ffffff;">
+<tr><td style="${F}padding:22px 24px 6px;text-align:center;"><div style="${F}font-size:12px;color:#6b7080;">TY-Scheduler${who?' · '+E(who)+'님의 초대':''}</div>
+<div style="${F}font-size:22px;font-weight:bold;color:#14213d;line-height:1.4;margin-top:10px;">${gname?E(gname)+' 일정에<br>함께해요':'팀 일정에<br>함께해요'}</div>
+<div style="${F}font-size:14px;color:#555b6e;line-height:1.7;margin-top:8px;">팀원 휴가·외근·회의를 한 화면에서 보고,<br>내 일정은 나만 볼 수 있게 지켜져요.</div></td></tr>
+<tr><td style="padding:12px 24px 0;"><table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+${row('✔ 팀원 휴가·외근이 한눈에')}${row('✔ 잊기 전에 알려주는 일정 알림')}${row('✔ PC와 휴대폰이 자동으로 같아져요')}</table></td></tr>
+<tr><td style="padding:14px 24px 4px;text-align:center;"><a href="${E(link)}" style="${F}display:inline-block;background:#14213d;color:#ffffff;text-decoration:none;font-size:15px;font-weight:bold;padding:13px 28px;border-radius:8px;">초대 수락하고 시작하기</a>
+<div style="${F}font-size:12px;color:#6b7080;margin-top:8px;">1분이면 끝나요${code?' · 코드는 자동으로 입력돼요':''}</div></td></tr>
+<tr><td style="padding:8px 24px 20px;"><div style="${F}background:#f3f4f8;border-radius:8px;padding:10px;text-align:center;font-size:12px;color:#555b6e;line-height:1.7;">${code?'버튼이 안 열리면 코드 직접 입력 <b style="font-size:15px;letter-spacing:2px;color:#14213d;">'+E(code)+'</b><br>':''}아이폰은 사파리, 안드로이드는 크롬으로 열어 주세요<br>가입 후 공유 버튼 → "홈 화면에 추가"하면 앱처럼 열려요</div></td></tr></table>`;};
 
 const orgG=()=>typeof orgSel==='string'&&orgSel.startsWith('g:')?orgSel.slice(2):null;
 function orgGPeople(gid){
@@ -11263,6 +11298,16 @@ async function tsInvChk(){
   try{const r=await SB.rpc('group_invites_mine');const a=r.data||[];const nw=a.filter(v=>!(TS2.inv||[]).some(o=>o.id===v.id));TS2.inv=a;
     if(nw.length)toastMsg(`${nw[0].from_name||'팀원'}님이 '${nw[0].group_name}' 그룹에 초대했습니다`,'보기',()=>tsOpen());
     if($('tsSheet')&&$('tsSheet').classList.contains('open'))tsRender();}catch(e){}}
+/* 초대 링크로 처음 열었을 때(로그인 전) 보여 주는 초대 카드 */
+function invLanding(){
+  let c=null;try{c=new URLSearchParams(location.search).get('g');}catch(_){}if(!c||document.getElementById('invLand'))return;
+  const d=document.createElement('div');d.id='invLand';
+  d.innerHTML=`<div class="il-card"><div class="il-ic">📅</div><div class="il-t">팀 일정에<br>함께해요</div><div class="il-s">팀원 휴가·외근·회의를 한 화면에서 보고,<br>내 일정은 나만 볼 수 있게 지켜져요.</div>
+  <ul><li>팀원 휴가·외근이 한눈에</li><li>잊기 전에 알려주는 일정 알림</li><li>PC와 휴대폰이 자동으로 같아져요</li></ul>
+  <button type="button" id="ilGo">초대 수락하고 시작하기</button><div class="il-n">1분이면 끝나요 · 초대 코드는 자동으로 입력돼요</div><div class="il-c">초대 코드 <b></b></div></div>`;
+  d.querySelector('.il-c b').textContent=c;
+  document.body.appendChild(d);d.querySelector('#ilGo').onclick=()=>d.remove();}
+setTimeout(()=>{try{if(typeof session==='undefined'||!session)invLanding();}catch(_){}},1500);
 async function tsJoinLink(){
   let c=null;try{c=new URLSearchParams(location.search).get('g');}catch(_){}if(!c)return;
   if(backend!=='sb'||!SB||!session){return;}
@@ -11501,7 +11546,7 @@ $('ts').addEventListener('click',async e=>{
       const r=await SB.rpc('group_invite_emails',{p_gid:g.id,p_uids:ids});const to=(r.data||[]).join(',');
       const body=invText(tsNameOf(tsMeId()),tsLink(g.code),g.name,g.code)+`\n\nQR로 열기(휴대폰 카메라): ${orgSite().replace(/\/?$/,'/')}qr.png`;
       if(!to){toastMsg('선택한 사람의 메일 주소가 없어요');return;}
-      mailPick(to,`[TY-Scheduler] '${g.name}' 그룹 초대`,body);return;}}
+      mailPick(to,`[TY-Scheduler] ${tsNameOf(tsMeId())}님이 '${g.name}' 일정에 초대했어요`,body,null,invCardHtml(tsNameOf(tsMeId()),tsLink(g.code),g.name,g.code));return;}}
   const gb=e.target.closest('[data-tsg]');
   if(gb){const v=gb.dataset.tsg;
     if(v==='__send'){if(!orgD){try{await orgLoad();}catch(_){}}TS2.send=TS2.send?null:{sel:new Set(),q:''};tsRender();return;}
@@ -11535,7 +11580,7 @@ async function tsSaveMemo(inp){const b=inp.value.trim();if(!b||!tsTid())return;i
   if(r.error){toastMsg('메모를 저장하지 못했습니다');inp.value=b;return;}tsLoadMemos();}
 $('ts').addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tsSaveMemo(e.target);}});
 $('ts').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('tsqi')&&e.target.value.trim())tsSaveMemo(e.target);});
-const APPVER=/*ver*/'v438';
+const APPVER=/*ver*/'v439';
 (function(){const e=$('verTxt');if(e)e.textContent=APPVER;})();
 /* GitHub 에 올라온 파일을 직접 읽어 새 버전이 있는지 확인한다 */
 let updSeen=null;
